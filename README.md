@@ -1,16 +1,25 @@
-# Nom du Projet
+# Traducteur
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white) ![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white)    
 
 ## Auteurs
 
 - Groupe D111
-- g12345 Alice
-- g54321 Bob
+- g58091 Salim Benseddiq
+- g58497 Cédric Timmermans
 
 ## Description du Projet
 
-Ce projet est une application Java permettant de gérer ... 
+Un utilisateur se connecte (création de l'utilisateur s'il n'existe pas).
+Dans une nouvelle fenêtre il peut sélectionner une image et traduire le contenu ou reprendre une traduction déjà faite.
+Dans une dernière fenêtre, l'image originale est affichée avec sa traduction. 
+La traduction peut être sauvée avec un nom de fichier.
+
+La base de données sauvegarde la liste des fichiers sauvés par l'utilisateur et associe chaque traduction à l'image originale.
+
+Base de données
+1 table utiliateur (id, nom)
+1 table fichiers traduits (id, user(utilisateur(id)), nom, lien fichier traduit, nom fichier original)
 
 
 ## Diagramme de Classe
@@ -36,9 +45,9 @@ Les tests fonctionnels élémentaires pour le projet sont les suivants :
 
 | Qui       | Description  
 |--         | --
-|Tous       | Analyse du projet.
-|Alice      | Initialisation de Git
-|Bob        | Configuration de l'environnement de développement
+|Tous       | Analyse du projet. Diagramme de classe.
+|Cédric     | Initialisation de Git. Plan de test fonctionnels.
+|Salim      | Diagramme de classe. 
 
 ### Semaine 2 - 6H
 
@@ -49,6 +58,9 @@ Les tests fonctionnels élémentaires pour le projet sont les suivants :
 
 
 ### Semaine 3 - 6H
+### Semaine 4 - 6H
+### Semaine 5 - 6H
+### Semaine 6 - 6H
 
 ...
 
