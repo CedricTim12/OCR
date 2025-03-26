@@ -19,7 +19,7 @@ La base de données sauvegarde la liste des fichiers sauvés par l'utilisateur e
 
 Base de données
 1 table utiliateur (id, nom)
-1 table fichiers traduits (id, user(utilisateur(id)), nom, cheming fichier traduit, nom fichier original)
+1 table fichiers traduits (id, user(utilisateur(id)), nom, chemin fichier traduit, nom fichier original)
 
 
 ## Diagramme de Classe
@@ -37,7 +37,20 @@ L'architecture retenue pour ce projet est _model-view-controller_.
 
 Les tests fonctionnels élémentaires pour le projet sont les suivants :
 
-- ...
+# Plan de test fonctionnel
+| ID  | TEST | VUE | Données d’entrée | Résultat attendu
+| -------------|--------| ------------- | ------------- | ------------- |
+| T1  |  Utilisateur éxistant | Login |  Utilisateur: Jean  |  Connexion réussie  |
+| T2  |  Utilisateur inexistant | Login |  Utilisateur: Toto  |  Connexion réussie + création de l'utilisateur  |
+| T3  |   Sélection langue, image et appuie sur traduire | Principale |  image: hello.png, langue français  |  Affichage de l'image originale et sa traduction sous forme de texte  |
+| T4  |  Pas de fichier sélectionné et/ou pas de langue pour une traduction | Principale | / |  Appartition d'un message d'erreur  |
+| T5  |  Utilisateur ouvre une traduction sauvée | Principale |  fichier sauvé  |  Affichage de l'image originale et sa traduction sous forme de texte |
+| T6  |  Pas de fichier sélectionné pour ouvrir une traduction sauvée | Principale |  /  |  Appartition d'un message d'erreur  |
+| T7  |  Utilisateur appuie sur le bouton retour | Resultat |  /  |  Redirection vers la page principale  |
+| T8  | Sauvegarde de la traduction | Resultat |  nom du fichier  |  le fichier est sauvegardé et apparition d'une alerte de confirmation |
+| T9  |  Sauvegarde de la traduction   |  Resultat  |  /  | Fichier non sauvegardé et apprition d'une alerte d'erreur
+| T10 | Sauvegarde de la traduction | Resultat | nom d'un fichier déjà existant | Fichier non sauvegardé et apprition d'une alerte d'erreur
+| T11 | Sauvegarde de la traduction | Resultat | utilisation de caractère illégal | Fichier non sauvegardé et apprition d'une alerte d'erreur
 
 ## Calendrier Hebdomadaire des Tâches
 
