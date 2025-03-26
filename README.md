@@ -63,6 +63,12 @@ Les tests fonctionnels élémentaires pour le projet sont les suivants :
 |Salim      | Plan de test fonctionnels.
 
 ### Semaine 2 - 6H
+| Qui       | Description  
+|--         | --
+|Tous       | 
+|Cédric     | 
+|Salim      | 
+
 ### Semaine 3 - 6H
 ### Semaine 4 - 6H
 ### Semaine 5 - 6H
