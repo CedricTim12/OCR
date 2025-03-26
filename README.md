@@ -19,7 +19,7 @@ La base de données sauvegarde la liste des fichiers sauvés par l'utilisateur e
 
 Base de données
 1 table utiliateur (id, nom)
-1 table fichiers traduits (id, user(utilisateur(id)), nom, lien fichier traduit, nom fichier original)
+1 table fichiers traduits (id, user(utilisateur(id)), nom, cheming fichier traduit, nom fichier original)
 
 
 ## Diagramme de Classe
@@ -46,17 +46,10 @@ Les tests fonctionnels élémentaires pour le projet sont les suivants :
 | Qui       | Description  
 |--         | --
 |Tous       | Analyse du projet. Diagramme de classe.
-|Cédric     | Initialisation de Git. Plan de test fonctionnels.
-|Salim      | Diagramme de classe. 
+|Cédric     | Initialisation de Git. Readme. Description du projet.
+|Salim      | Plan de test fonctionnels.
 
 ### Semaine 2 - 6H
-
-| Qui       | Description  
-|--         | --
-|Alice      | Implémentation de la partie OCR
-|Bob        | Implémentation de la base de données
-
-
 ### Semaine 3 - 6H
 ### Semaine 4 - 6H
 ### Semaine 5 - 6H
