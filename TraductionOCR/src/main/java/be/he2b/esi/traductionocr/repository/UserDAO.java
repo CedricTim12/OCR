@@ -12,10 +12,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class userDAO {
+public class UserDAO {
     private final Connection connection;
 
-    public userDAO(Connection connection) {
+    public UserDAO(Connection connection) {
         this.connection = Objects.requireNonNull(connection, "Connexion requise");
     }
 
