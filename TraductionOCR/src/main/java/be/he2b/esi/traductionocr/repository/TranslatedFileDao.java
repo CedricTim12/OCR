@@ -1,47 +1,46 @@
 package be.he2b.esi.traductionocr.repository;
 
-import be.he2b.esi.traductionocr.dto.UserDto;
+import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 
-import java.nio.file.Path;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
+import java.sql.Connection;
 
-public class userDAO {
+public class TranslatedFileDao {
     private final Connection connection;
 
-    public userDAO(Connection connection) {
-        this.connection = Objects.requireNonNull(connection, "Connexion requise");
+    public TranslatedFileDao(Connection connection) {
+        this.connection = connection;
     }
 
-    List<UserDto> findAll() {
-        List<UserDto> users = new ArrayList<>();
-        String sql = "SELECT * FROM users";
+    List<TranslatedFileDto> findAllTranslatedFiles() {
+        List<TranslatedFileDto> files = new ArrayList<>();
+        String sql = "SELECT * FROM TranslatedFiles";
         try (PreparedStatement stmt = connection.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 int id = rs.getInt("id");
-                String name = rs.getString("name");
+                int user = rs.getInt("user");
+                String path = rs.getString("path");
 
-                UserDto user = new UserDto(id, name);
-                users.add(user);
+                TranslatedFileDto file = new TranslatedFileDto(id, user, path);
+                files.add(file);
             }
         } catch (SQLException e) {
-            throw new RepositoryException("Selection impossible", e);
+            throw new RepositoryException("findAll error", e);
         }
-        return users;
+        return files;
     }
 
-    Optional <UserDto> findById(int id) {
+    Optional<TranslatedFileDto> findTranslatedFileById(int id) {
         String sql = """
                 SELECT 
                     * 
                 FROM 
-                    users 
+                    TranslatedFiles 
                 WHERE 
                     id = ?
                 """.stripIndent();
@@ -49,46 +48,49 @@ public class userDAO {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    String name = rs.getString("name");
+                    int user = rs.getInt("user");
+                    String path = rs.getString("path");
 
-                    UserDto user = new UserDto(id, name);
+                    TranslatedFileDto file = new TranslatedFileDto(id, user, path);
 
-                    return Optional.of(user);
+                    return Optional.of(file);
                 }
             }
         } catch (SQLException e) {
-            throw new RepositoryException("Selection impossible", e);
+            throw new RepositoryException("findById error", e);
         }
         return Optional.empty();
     }
 
-    private int insert(UserDto user) {
+    private int insertTranslatedFile(TranslatedFileDto file) {
         String sql = """
                 INSERT INTO 
-                    users (id, name) 
+                    TranslatedFiles (id, user, name, path, fileName) 
                 VALUES 
-                    (?, ?)
+                    (?, ?, ?)
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-            stmt.setInt(1, user.id());
+            stmt.setInt(1, file.id());
+            stmt.setInt(2, file.user());
+            stmt.setString(3, file.path());
 
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
-                    return rs.getInt(1); // Retourne l'ID généré
+                    return rs.getInt(1);
                 }
             }
 
         } catch (SQLException e) {
-            throw new RepositoryException("Insertion impossible", e);
+            throw new RepositoryException("insertUser error", e);
         }
         return -1;
     }
 
-    private int update(UserDto user) {
+    private int updateTranslatedFile(TranslatedFileDto user) {
         String sql = """
-                UPDATE users
+                UPDATE TranslatedFiles
                 SET
                     name = ?
                 WHERE id = ?
@@ -100,45 +102,38 @@ public class userDAO {
             updatedRows = stmt.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RepositoryException("Sauvegarde impossible", e);
+            throw new RepositoryException("updateUser error", e);
         }
         return updatedRows; // Retourne le nombre de lignes affectées
     }
 
-    public int save(UserDto user) {
+    public int saveTranslatedFile(TranslatedFileDto user) {
         int result = -1;
-        String sql = "SELECT COUNT(*) FROM users WHERE id = ?";
+        String sql = "SELECT COUNT(*) FROM TranslatedFiles WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, user.id());
             ResultSet rs = stmt.executeQuery();
             boolean found = rs.next() && rs.getInt(1) > 0;
             if (found) {
-                if (this.update(user) > 0) {
+                if (this.updateUser(user) > 0) {
                     result = user.id();
                 }
             } else {
-                result = this.insert(user);
+                result = this.insertUser(user);
             }
             return result;
         } catch (SQLException e) {
-            throw new RepositoryException("Recherche impossible", e);
+            throw new RepositoryException("saveUser error", e);
         }
     }
 
-    void delete(int id) {
-        String sql = "DELETE FROM users WHERE id = ?";
+    void deleteTranslatedFile(int id) {
+        String sql = "DELETE FROM TranslatedFiles WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RepositoryException("Suppression impossible", e);
+            throw new RepositoryException("deleteUser error", e);
         }
-    }
-
-    Optional<Path> getTranslation(int id){
-        String sql = """
-                """.stripIndent();
-
-        return Optional.empty();
     }
 }
