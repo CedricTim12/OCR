@@ -64,15 +64,41 @@ public class UserDao {
         return Optional.empty();
     }
 
+    Optional<UserDto> findUserByName(String name) {
+        String sql = """
+                SELECT 
+                    * 
+                FROM 
+                    Users 
+                WHERE 
+                    name = ?
+                """.stripIndent();
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, name);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    int id = rs.getInt("id");
+
+                    UserDto user = new UserDto(id, name);
+
+                    return Optional.of(user);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RepositoryException("findById error", e);
+        }
+        return Optional.empty();
+    }
+
     private int insertUser(UserDto user) {
         String sql = """
                 INSERT INTO 
-                    Users (id, name) 
+                    Users (name) 
                 VALUES 
-                    (?, ?)
+                    (?)
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-            stmt.setInt(1, user.id());
+            stmt.setString(1, user.name());
 
             stmt.executeUpdate();
 
@@ -158,22 +184,22 @@ public class UserDao {
         return Optional.empty();
     }
 
-    List<Path> getAllTranslationByUserId(int id) {
+    public List<Path> getAllTranslationByUserId(int id) {
         List<Path> paths = new ArrayList<>();
-        String sql = """
-                SELECT *
-                FROM TranslatedFiles tf
-                WHERE tf.user = ?
-                """.stripIndent();
-        try (PreparedStatement stmt = connection.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
-            stmt.setInt(1, id);
-            while (rs.next()) {
-                String path = rs.getString("path");
-                paths.add(Paths.get(path));
+        String sql = "SELECT path FROM translated_files WHERE user_id = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, id); // Correction : placement correct de setInt()
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    paths.add(Paths.get(rs.getString("path")));
+                }
             }
         } catch (SQLException e) {
-            throw new RepositoryException("getAllTranslationByUserId error", e);
+            throw new RuntimeException("getAllTranslationByUserId error", e);
         }
+
         return paths;
     }
+
 }
