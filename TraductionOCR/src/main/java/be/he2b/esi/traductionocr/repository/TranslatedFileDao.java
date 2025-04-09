@@ -27,8 +27,8 @@ public class TranslatedFileDao {
         return files;
     }
 
-    public Optional<TranslatedFileDto> findTranslatedFileById(int id) {
-        String sql = "SELECT * FROM TranslatedFiles WHERE id = ?";
+    public Optional<TranslatedFileDto> findTranslatedFilesById(int id) {
+        String sql = "SELECT * FROM TranslatedFiles WHERE user = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {

@@ -12,10 +12,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class UserDAO {
+public class UserDao {
     private final Connection connection;
 
-    public UserDAO(Connection connection) {
+    public UserDao(Connection connection) {
         this.connection = Objects.requireNonNull(connection, "Connexion requise");
     }
 
@@ -35,6 +35,7 @@ public class UserDAO {
         }
         return users;
     }
+
 
     Optional <UserDto> findById(int id) {
         String sql = """

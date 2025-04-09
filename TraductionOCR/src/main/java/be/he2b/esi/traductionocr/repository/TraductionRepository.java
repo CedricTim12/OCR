@@ -39,25 +39,17 @@ public class TraductionRepository {
     }
 
     private void loadUserCache() {
-        userDao.findAllUsers().forEach(user -> userCache.put(user.id(), user));
+        userDao.findAll().forEach(user -> userCache.put(user.id(), user));
     }
 
     public Optional<TranslatedFileDto> findFileById(int id) {
         return Optional.ofNullable(fileCache.get(id))
                 .or(() -> {
-                    Optional<TranslatedFileDto> file = translatedFileDao.findTranslatedFileById(id);
+                    Optional<TranslatedFileDto> file = translatedFileDao.findTranslatedFilesById(id);
                     file.ifPresent(f -> fileCache.put(f.id(), f)); // Mise à jour du cache
                     return file;
                 });
     }
-
-    public Optional<UserDto> findByName(String name) {
-        return userCache.values().stream()
-                .filter(u -> u.name().equals(name))
-                .findFirst()
-                .or(() -> userDao.findUserByName(name));
-    }
-
 
     public List<TranslatedFileDto> findAllFiles() {
         return new ArrayList<>(fileCache.values());
@@ -65,7 +57,7 @@ public class TraductionRepository {
 
     public Optional<UserDto> findUserById(int id) {
         return Optional.ofNullable(userCache.get(id))
-                .or(() -> userDao.findUserById(id));
+                .or(() -> userDao.findById(id));
     }
 
     public List<UserDto> findAllUsers() {
@@ -81,7 +73,7 @@ public class TraductionRepository {
     }
 
     public int saveUser(UserDto user) {
-        int generatedId = userDao.saveUser(user);
+        int generatedId = userDao.save(user);
         if (generatedId != -1) {
             userCache.put(generatedId, user);
         }
@@ -94,7 +86,7 @@ public class TraductionRepository {
     }
 
     public void deleteUser(int id) {
-        userDao.deleteUser(id);
+        userDao.delete(id);
         userCache.remove(id);
     }
 
