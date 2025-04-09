@@ -70,8 +70,8 @@ Les tests fonctionnels du projet sont décrits ci-dessous :
 | Qui       | Description  |
 |-----------|-------------|
 | Tous      | Vérification de la cohérence entre les différentes parties du projet. |
-| Cédric    | Développement des classes métiers (model et utils) et intégration du module OCR. |
-| Salim     | Conception et implémentation des interfaces graphiques avec JavaFX. |
+| Cédric    | Intégration de SonarQube. |
+| Salim     | Développement des classes métiers (model et utils) et intégration du module OCR. |
 
 ### Semaine 4 - 6H
 | Qui       | Description  |
@@ -85,7 +85,7 @@ Les tests fonctionnels du projet sont décrits ci-dessous :
 |-----------|-------------|
 | Tous      | Exécution et validation des tests fonctionnels définis précédemment. Correction des anomalies détectées lors des tests. |
 | Cédric    |  |
-| Salim     |  |
+| Salim     | Conception et implémentation des interfaces graphiques avec JavaFX. |
 
 ### Semaine 6 - 6H
 | Qui       | Description  |
