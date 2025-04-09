@@ -10,85 +10,107 @@
 
 ## Description du Projet
 
-Un utilisateur se connecte (création de l'utilisateur s'il n'existe pas).
-Dans une nouvelle fenêtre il peut sélectionner une image et traduire le contenu ou reprendre une traduction déjà faite.
-Dans une dernière fenêtre, l'image originale est affichée avec sa traduction. 
-La traduction peut être sauvée avec un nom de fichier.
+Un utilisateur peut se connecter (création d'un compte si inexistant).  
+Dans une nouvelle fenêtre, il peut importer une image pour en traduire le contenu ou consulter une traduction enregistrée.  
+Enfin, une dernière fenêtre affiche l’image originale accompagnée de sa traduction.  
+Les traductions peuvent être sauvegardées sous un nom de fichier.  
 
-La base de données sauvegarde la liste des fichiers sauvés par l'utilisateur et associe chaque traduction à l'image originale.
+La base de données conserve la liste des fichiers enregistrés par l'utilisateur et associe chaque traduction à l'image d'origine.  
 
-Base de données
-1 table utiliateur (id, nom)
-1 table fichiers traduits (id, user(utilisateur(id)), nom, chemin fichier traduit, nom fichier original)
-
+### Base de données
+- **Table utilisateur** : (id, nom)  
+- **Table fichiers traduits** : (id, utilisateur(id), nom, chemin du fichier traduit, nom du fichier original)  
 
 ## Diagramme de Classe
 
-Le diagramme de classe ci-dessous illustre la structure du modèle de l'application. 
+Le diagramme de classe ci-dessous illustre la structure du modèle de l'application.  
 
-![Diagramme de classe](./images/diagramme_classe.png)
+![Diagramme de classe](./images/classDiagram.svg)  
 
 ## Choix de l'Architecture
 
-L'architecture retenue pour ce projet est _model-view-controller_. 
-
+L'architecture retenue pour ce projet est _Model-View-Controller (MVC)_.  
 
 ## Plan de Tests Fonctionnels
 
-Les tests fonctionnels élémentaires pour le projet sont les suivants :
+Les tests fonctionnels du projet sont décrits ci-dessous :  
 
-# Plan de test fonctionnel
-| ID  | TEST | VUE | Données d’entrée | Résultat attendu
-| -------------|--------| ------------- | ------------- | ------------- |
-| T1  |  Utilisateur éxistant | Login |  Utilisateur: Jean  |  Connexion réussie  |
-| T2  |  Utilisateur inexistant | Login |  Utilisateur: Toto  |  Connexion réussie + création de l'utilisateur  |
-| T3  |   Sélection langue, image et appuie sur traduire | Principale |  image: hello.png, langue français  |  Affichage de l'image originale et sa traduction sous forme de texte  |
-| T4  |  Pas de fichier sélectionné et/ou pas de langue pour une traduction | Principale | / |  Appartition d'un message d'erreur  |
-| T5  |  Utilisateur ouvre une traduction sauvée | Principale |  fichier sauvé  |  Affichage de l'image originale et sa traduction sous forme de texte |
-| T6  |  Pas de fichier sélectionné pour ouvrir une traduction sauvée | Principale |  /  |  Appartition d'un message d'erreur  |
-| T7  |  Utilisateur appuie sur le bouton retour | Resultat |  /  |  Redirection vers la page principale  |
-| T8  | Sauvegarde de la traduction | Resultat |  nom du fichier  |  le fichier est sauvegardé et apparition d'une alerte de confirmation |
-| T9  |  Sauvegarde de la traduction   |  Resultat  |  /  | Fichier non sauvegardé et apprition d'une alerte d'erreur
-| T10 | Sauvegarde de la traduction | Resultat | nom d'un fichier déjà existant | Fichier non sauvegardé et apprition d'une alerte d'erreur
-| T11 | Sauvegarde de la traduction | Resultat | utilisation de caractère illégal | Fichier non sauvegardé et apprition d'une alerte d'erreur
+### Plan de test fonctionnel
+| ID  | Test | Vue | Données d’entrée | Résultat attendu |
+|-----|------|-----|------------------|------------------|
+| T1  | Connexion avec un utilisateur existant | Login | Utilisateur : Jean  | Connexion réussie |
+| T2  | Connexion avec un utilisateur inexistant | Login | Utilisateur : Toto  | Connexion réussie + création du compte |
+| T3  | Sélection d'une langue et d'une image, puis traduction | Principale | Image : hello.png, langue : français | Affichage de l’image originale et de sa traduction |
+| T4  | Aucune image ou langue sélectionnée avant traduction | Principale | / | Affichage d'un message d’erreur |
+| T5  | Ouverture d'une traduction enregistrée | Principale | Fichier sauvegardé | Affichage de l’image originale et de sa traduction |
+| T6  | Aucune sélection de fichier pour ouvrir une traduction | Principale | / | Affichage d'un message d’erreur |
+| T7  | Retour à la page principale | Résultat | / | Redirection vers la page principale |
+| T8  | Sauvegarde d'une traduction | Résultat | Nom du fichier | Le fichier est enregistré et un message de confirmation s'affiche |
+| T9  | Tentative de sauvegarde sans nom de fichier | Résultat | / | Fichier non sauvegardé + message d'erreur |
+| T10 | Tentative de sauvegarde avec un nom de fichier déjà existant | Résultat | Nom d’un fichier existant | Fichier non sauvegardé + message d'erreur |
+| T11 | Tentative de sauvegarde avec des caractères non autorisés | Résultat | Nom contenant des caractères illégaux | Fichier non sauvegardé + message d'erreur |
 
 ## Calendrier Hebdomadaire des Tâches
 
 ### Semaine 1 - 6H
-
-| Qui       | Description  
-|--         | --
-|Tous       | Analyse du projet. Diagramme de classe.
-|Cédric     | Initialisation de Git. Readme. Description du projet.
-|Salim      | Plan de test fonctionnels.
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Analyse du projet et conception du diagramme de classes. |
+| Cédric    | Initialisation du dépôt Git et rédaction du README avec la description du projet. |
+| Salim     | Élaboration du plan de test fonctionnel. |
 
 ### Semaine 2 - 6H
-| Qui       | Description  
-|--         | --
-|Tous       | 
-|Cédric     | 
-|Salim      | 
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Recherches techniques et validation des choix technologiques. |
+| Cédric    | Intégration et configuration de l'API de traduction. |
+| Salim     | Conception et mise en place de la base de données et du repository. |
 
 ### Semaine 3 - 6H
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Vérification de la cohérence entre les différentes parties du projet. |
+| Cédric    | Développement des classes métiers (model et utils) et intégration du module OCR. |
+| Salim     | Conception et implémentation des interfaces graphiques avec JavaFX. |
+
 ### Semaine 4 - 6H
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Développement et intégration du contrôleur principal. |
+| Cédric    | Optimisation et finalisation du module OCR. |
+| Salim     | Affinement de l'interface utilisateur et correction des premiers retours. |
+
 ### Semaine 5 - 6H
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Exécution et validation des tests fonctionnels définis précédemment. Correction des anomalies détectées lors des tests. |
+| Cédric    |  |
+| Salim     |  |
+
 ### Semaine 6 - 6H
-
-...
-
+| Qui       | Description  |
+|-----------|-------------|
+| Tous      | Finalisation correction des bugs et dépôt du projet. |
+| Cédric    | Création de la vidéo présentant les principales fonctionnalités de l'application. |
+| Salim     | Mise à jour du README.md avec la liste des éventuels bugs restants. |
 
 ## Installation et utilisation
 
-Pour utiliser l'application, suivez les étape suivantes : 
+Pour utiliser l'application, suivez les étapes suivantes :  
 
-1. Clonez ce repository :
+1. Clonez ce repository :  
    ```bash
-   git clone ...
+   git clone https://git.esi-bru.be/58497/4-prj-1-d-d-111-58091-58497.git
+
+2. Accédez au dossier du projet :
+   ```bash
+   cd 4-prj-1-d-d-111-58091-58497/TraductionOCR/
    ```
 
-2. Démarrez le projet en exécutant la commande 
+3. Démarrez le projet en exécutant la commande 
    ```bash
-   mvn ...
+   mvn clean install
+   mvn javafx:run
    ```
 
 
