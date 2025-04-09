@@ -9,8 +9,5 @@
         <module name="TraductionOCR" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="TraductionOCR" target="19" />
-    </bytecodeTargetLevel>
   </component>
 </project>
