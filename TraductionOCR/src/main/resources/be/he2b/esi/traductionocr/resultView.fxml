@@ -33,18 +33,17 @@
 -->
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.FXController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -66,33 +65,15 @@
         </Menu>
       </menus>
     </MenuBar>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="439.0" prefWidth="640.0">
-      <children>
-            <ScrollPane layoutX="74.0" layoutY="37.0" prefHeight="135.0" prefWidth="200.0">
-              <content>
-                <AnchorPane fx:id="scrollFile" minHeight="0.0" minWidth="0.0" prefHeight="136.0" prefWidth="200.0">
-                     <children>
-                        <ListView prefHeight="194.0" prefWidth="200.0" />
-                     </children>
-                  </AnchorPane>
-              </content>
-            </ScrollPane>
-            <ChoiceBox fx:id="choiceLangage" layoutX="346.0" layoutY="79.0" prefWidth="150.0" />
-            <Button fx:id="buttonTranslate" layoutX="346.0" layoutY="129.0" mnemonicParsing="false" text="Traduire" />
-            <Label layoutX="346.0" layoutY="47.0" text="Langue" />
-            <ScrollPane layoutX="74.0" layoutY="267.0" prefHeight="125.0" prefWidth="200.0">
-              <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="124.0" prefWidth="200.0">
-                     <children>
-                        <ListView prefHeight="200.0" prefWidth="200.0" />
-                     </children>
-                  </AnchorPane>
-              </content>
-            </ScrollPane>
-            <Button fx:id="buttonOpen" layoutX="351.0" layoutY="317.0" mnemonicParsing="false" text="Ouvrir" />
-            <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
-            <Label layoutX="106.0" layoutY="240.0" text="Traductions sauvées" />
-      </children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+         <children>
+            <ImageView fx:id="imageView" fitHeight="273.0" fitWidth="229.0" layoutX="75.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="336.0" />
+            <Label fx:id="labelTranslation" layoutX="352.0" layoutY="27.0" prefHeight="290.0" prefWidth="230.0" text="Traduction ici" />
+            <Button layoutX="141.0" layoutY="328.0" mnemonicParsing="false" onAction="#buttonBack" text="Retour" />
+            <Label layoutX="150.0" layoutY="18.0" text="Image scannée" />
+            <Button layoutX="531.0" layoutY="328.0" mnemonicParsing="false" onAction="#saveTranslation" text="Sauvegarder" />
+            <TextField fx:id="textFieldFileName" layoutX="352.0" layoutY="328.0" promptText="Nom du fichier" />
+         </children>
     </AnchorPane>
   </children>
 </VBox>

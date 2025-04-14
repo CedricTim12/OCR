@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="" />
+    <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/OCRApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/HelloController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/hello-view.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../loginView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mainMenuView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../resultView.fxml" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -62,6 +71,9 @@
     </key>
     <key name="CreateTestDialog.RecentsKey">
       <recent name="be.he2b.esi.traductionocr.model" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="be.he2b.esi.traductionocr" />
     </key>
   </component>
   <component name="RunManager">

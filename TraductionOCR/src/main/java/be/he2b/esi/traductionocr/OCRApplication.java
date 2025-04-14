@@ -7,10 +7,10 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class OCRApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(OCRApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         stage.setTitle("Hello!");
         stage.setScene(scene);
@@ -21,3 +21,6 @@ public class HelloApplication extends Application {
         launch();
     }
 }
+
+//todo: fenetre alerte si fichier traduction pas présent. Dans l'alerte: proposer de télécharger
+//todo: anglais par défaut pour langue d'origine, détection par la suite avec une bibliothèque

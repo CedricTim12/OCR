@@ -42,7 +42,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.FXController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -66,9 +66,9 @@
     </MenuBar>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="269.0" prefWidth="436.0" VBox.vgrow="ALWAYS">
          <children>
-            <TextField layoutX="245.0" layoutY="144.0" />
+            <TextField fx:id="textFieldLogin" layoutX="245.0" layoutY="144.0" />
             <Label layoutX="303.0" layoutY="116.0" text="Login:" />
-            <Button layoutX="292.0" layoutY="187.0" mnemonicParsing="false" text="Valider" />
+            <Button layoutX="292.0" layoutY="187.0" mnemonicParsing="false" onAction="#login" text="Valider" />
          </children>
     </AnchorPane>
   </children>
