@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/external-data/traductionDB.db" beforeDir="false" afterPath="$PROJECT_DIR$/external-data/traductionDB.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/HelloApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/dto/TranslatedFileDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/dto/TranslatedFileDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TranslatedFileDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TranslatedFileDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" afterDir="false" />
-    </list>
+    <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -22,6 +14,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Record" />
+        <option value="JUnit5 Test Class" />
         <option value="Class" />
       </list>
     </option>
@@ -29,12 +22,8 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="MavenImportPreferences">
-    <option name="generalSettings">
-      <MavenGeneralSettings>
-        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
-      </MavenGeneralSettings>
-    </option>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -47,17 +36,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Model&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;Z:/Bloc2V2/4-prj-1-d-d-111-58091-58497/TraductionOCR&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "create.test.in.the.same.root": "true",
+    "git-widget-placeholder": "Merging main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/siegf/OneDrive/Bureau/Syllabi/Year 4/4PRJ/projet 2/4-prj-1-d-d-111-58091-58497/TraductionOCR",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\test\java" />
+      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\test" />
+      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="be.he2b.esi.traductionocr.model" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="TranslationTest.testEmptyString" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TraductionOCR" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="TranslationTest" />
+      <option name="METHOD_NAME" value="testEmptyString" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.TranslationTest.testEmptyString" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

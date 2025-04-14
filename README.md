@@ -127,3 +127,19 @@ Nous avons constaté les différences suivantes entre le diagramme de classes im
 - ...
 
 
+## SonarQube
+
+Un premier network docker
+```docker network create sonar-network```
+
+Un conteneur docker SQ
+```docker run -d --name sonarqube --network sonar-network -p 9000:9000 sonarqube:lts-community```
+
+Exécuter les tests avec Jacoco qui génère un rapport utilisé par SQ
+```mvn jacoco:report```
+
+Lancer l'analyse SQ avec la commande suivante.
+Adapter le dossier source (pwd avec le path complet de \traductionOCR)
+```docker run --rm --network sonar-network -v "${pwd}:/usr/src" -e SONAR_HOST_URL="http://sonarqube:9000" -e SONAR_TOKEN="sqa_fe00cdb97dc378e7bdb00bf68fb84ba42d2576ed" sonarsource/sonar-scanner-cli ```
+
+Consulter le rapport SQ sur http://localhost:9000 (s'assurer que le conteneur docker SQ tourne)

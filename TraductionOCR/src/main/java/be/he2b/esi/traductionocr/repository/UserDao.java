@@ -3,10 +3,7 @@ package be.he2b.esi.traductionocr.repository;
 import be.he2b.esi.traductionocr.dto.UserDto;
 
 import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -70,7 +67,8 @@ public class UserDao {
                 VALUES 
                     (?, ?)
                 """;
-        try (PreparedStatement stmt = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setInt(1, user.id());
 
             stmt.executeUpdate();
@@ -134,12 +132,5 @@ public class UserDao {
         } catch (SQLException e) {
             throw new RepositoryException("Suppression impossible", e);
         }
-    }
-
-    Optional<Path> getTranslation(int id){
-        String sql = """
-                """.stripIndent();
-
-        return Optional.empty();
     }
 }

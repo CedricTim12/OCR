@@ -13,7 +13,6 @@ import org.json.JSONObject;
 
 //lecto api key NYAA33K-SC4MEVB-NVMX8KP-08SVMXY
 
-
 public class Translation extends Thread {
 
     private PropertyChangeSupport observable;
@@ -52,35 +51,12 @@ public class Translation extends Thread {
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException | InterruptedException e) {
-            throw new RuntimeException(e);
+            throw new HTTPException("Error translation API", e);
         }
         JSONObject jo = new JSONObject(response.body());
         String translation = jo.getJSONArray("translations").getJSONObject(0).getJSONArray("translated").get(0).toString();
         observable.firePropertyChange("Translation", translation, null);
     }
-
-//    public static void main(String[] args) throws InterruptedException, IOException {
-//        HttpClient client = HttpClient.newHttpClient();
-//
-//        String jsonBody = "{\n" +
-//                          "  \"texts\": [\"Just try it mate.\", \"What are you waiting for?\"],\n" +
-//                          "  \"to\": [\"de\"],\n" +
-//                          "  \"from\": \"en\"\n" +
-//                          "}";
-//
-//        HttpRequest request = HttpRequest.newBuilder()
-//                .uri(URI.create("https://api.lecto.ai/v1/translate/text"))
-//                .header("Content-Type", "application/json")
-//                .header("Accept", "application/json")
-//                .header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY")
-//                .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
-//                .build();
-//
-//        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-//        JSONObject jo = new JSONObject(response.body());
-//        System.out.println(jo.getJSONArray("translations").getJSONObject(0).getJSONArray("translated").get(0));
-//
-//    }
 
 
     @Override

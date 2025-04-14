@@ -9,10 +9,10 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 class ConnectionManager {
-    private static Properties properties = null;
-
     private static Connection connection;
 
+    //Private constructor to hide public implicit one
+    private ConnectionManager(){}
     private static Properties loadProperties() {
         Properties properties = new Properties();
         try (InputStream input = ConnectionManager.class.getClassLoader().getResourceAsStream("database.properties")) {
