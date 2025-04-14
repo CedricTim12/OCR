@@ -24,3 +24,4 @@ public class OCRApplication extends Application {
 
 //todo: fenetre alerte si fichier traduction pas présent. Dans l'alerte: proposer de télécharger
 //todo: anglais par défaut pour langue d'origine, détection par la suite avec une bibliothèque
+// TODO:verifier la présence des trained data et l'installer si manquant

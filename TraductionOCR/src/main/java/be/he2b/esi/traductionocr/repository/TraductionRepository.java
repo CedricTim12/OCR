@@ -45,12 +45,11 @@ public class TraductionRepository {
     public Optional<TranslatedFileDto> findFileById(int id) {
         return Optional.ofNullable(fileCache.get(id))
                 .or(() -> {
-                    Optional<TranslatedFileDto> file = translatedFileDao.findTranslatedFileById(id);
+                    Optional<TranslatedFileDto> file = translatedFileDao.findTranslatedFilesById(id);
                     file.ifPresent(f -> fileCache.put(f.id(), f)); // Mise à jour du cache
                     return file;
                 });
     }
-
 
     public List<TranslatedFileDto> findAllFiles() {
         return new ArrayList<>(fileCache.values());

@@ -33,6 +33,7 @@ public class UserDao {
         return users;
     }
 
+
     Optional <UserDto> findById(int id) {
         String sql = """
                 SELECT 

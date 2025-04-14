@@ -27,8 +27,8 @@ public class TranslatedFileDao {
         return files;
     }
 
-    public Optional<TranslatedFileDto> findTranslatedFileById(int id) {
-        String sql = "SELECT * FROM TranslatedFiles WHERE id = ?";
+    public Optional<TranslatedFileDto> findTranslatedFilesById(int id) {
+        String sql = "SELECT * FROM TranslatedFiles WHERE user = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
@@ -64,14 +64,13 @@ public class TranslatedFileDao {
 
     private int insertTranslatedFile(TranslatedFileDto file) {
         String sql = """
-                INSERT INTO TranslatedFiles (user, name, path, originalFileName) 
+                INSERT INTO TranslatedFiles (user, name, originalImage) 
                 VALUES (?, ?, ?, ?)
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setInt(1, file.user());
             stmt.setString(2, file.name());
-            stmt.setString(3, file.path());
-            stmt.setString(4, file.originalFileName());
+            stmt.setString(3, file.originalImage());
 
             stmt.executeUpdate();
 
@@ -90,13 +89,12 @@ public class TranslatedFileDao {
     private int updateTranslatedFile(TranslatedFileDto file) {
         String sql = """
                 UPDATE TranslatedFiles
-                SET name = ?, path = ?, originalFileName = ?
+                SET name = ?, originalImage = ?
                 WHERE id = ?
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, file.name());
-            stmt.setString(2, file.path());
-            stmt.setString(3, file.originalFileName());
+            stmt.setString(3, file.originalImage());
             stmt.setInt(4, file.id());
             return stmt.executeUpdate();
         } catch (SQLException e) {
@@ -115,6 +113,6 @@ public class TranslatedFileDao {
     }
 
     private TranslatedFileDto mapRowToFile(ResultSet rs) throws SQLException {
-        return new TranslatedFileDto(rs.getInt("id"), rs.getInt("user"), rs.getString("name"), rs.getString("path"), rs.getString("originalFileName"));
+        return new TranslatedFileDto(rs.getInt("id"), rs.getInt("user"), rs.getString("name"), rs.getString("originalImage"));
     }
 }
