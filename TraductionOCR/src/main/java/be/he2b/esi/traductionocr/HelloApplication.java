@@ -21,3 +21,4 @@ public class HelloApplication extends Application {
         launch();
     }
 }
+// TODO:verifier la présence des trained data et l'installer si manquant

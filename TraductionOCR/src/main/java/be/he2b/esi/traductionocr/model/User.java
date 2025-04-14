@@ -18,7 +18,7 @@ public class User {
     public List<String> getTranslations() {
         List<String> translations = new ArrayList<>();
         for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
-            translations.add(translation.path());
+            translations.add(translation.originalImage());
         }
         return translations;
     }
@@ -35,8 +35,8 @@ public class User {
         return FileUtils.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String originalName, Path file){
-        TranslatedFileDto translatedFileDto = new TranslatedFileDto(1, this.id, name, file.toString(), originalName);
+    public void saveTranslation(String name, String originalName){
+        TranslatedFileDto translatedFileDto = new TranslatedFileDto(1, this.id, name, originalName);
         traductionRepository.saveFile(translatedFileDto);
     }
 

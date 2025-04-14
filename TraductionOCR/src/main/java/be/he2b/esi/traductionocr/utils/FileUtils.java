@@ -11,13 +11,18 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class FileUtils {
-    public static boolean isFileFound(String fileName){
+    static String imagesFolder = "./external-data/images/";
+    static String translationsFolder = "./external-data/translations";
+
+
+    public static boolean isFileFound(String fileName) {
         return new File(fileName).exists();
     }
 
-    public static void writeTo(String results, Path filePath){
+    public static void writeTo(String results, Path filePath) {
         try {
             Files.write(filePath, results.getBytes(), StandardOpenOption.WRITE, StandardOpenOption.APPEND);
         } catch (IOException e) {
@@ -33,26 +38,23 @@ public class FileUtils {
         }
     }
 
-    public static String getTranslation(Path path){
-        return null;
+    public static String getTranslation(String name) {
+        return Paths.get(translationsFolder + "/" + name).toString();
     }
 
-    public static List<Path> getImagesToScan(){
+    public static List<Path> getImagesToScan() {
         List<Path> images = new ArrayList<>();
-        try {
-            for (Path img : Paths.get(FileUtils.class.getResource("be/he2b/esi/traductionocr/images").toURI())){
-                images.add(img);
-            }
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
+        for (Path img : Paths.get(imagesFolder)) {
+            images.add(img);
         }
         return images;
     }
 
-    public static Path getImage(String file){
-        if (isFileFound(file)){
+    public static Path getImage(String file) {
+        if (isFileFound(file)) {
             return Paths.get(file);
         }
         return null;
     }
+
 }
