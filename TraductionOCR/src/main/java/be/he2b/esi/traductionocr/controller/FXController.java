@@ -1,4 +1,4 @@
-package be.he2b.esi.traductionocr;
+package be.he2b.esi.traductionocr.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
