@@ -1,7 +1,9 @@
 package be.he2b.esi.traductionocr.model;
 
+import be.he2b.esi.traductionocr.utils.Languages;
 import net.sourceforge.tess4j.Tesseract;
 
+import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.File;
 import java.nio.file.FileSystems;
@@ -11,51 +13,50 @@ import java.nio.file.Paths;
 import static be.he2b.esi.traductionocr.utils.FileUtils.getTraineddataDirectory;
 import static be.he2b.esi.traductionocr.utils.FileUtils.writeTo;
 
-public class OCRScanner {
+public class OCRScanner extends Thread {
     private Path fileToScan;
     private Tesseract tesseract;
     private PropertyChangeSupport observable;
 
-    public OCRScanner(Path fileToScan, Tesseract tesseract, PropertyChangeSupport observable) {
+    public OCRScanner() {
+        this.observable = new PropertyChangeSupport(this);
         this.fileToScan = fileToScan;
-        this.tesseract = tesseract;
+        this.tesseract = new Tesseract();
         this.observable = observable;
     }
 
     public void setFileToScan(String imageName) {
-
         this.fileToScan = Paths.get(imageName);
     }
 
-    public String scan() {
+    public void addObserver(PropertyChangeListener observer){
+        observable.addPropertyChangeListener(observer);
+    }
+
+    public void run() {
         if (fileToScan == null) {
             //view.printError("Erreur : Aucun fichier valide à scanner.");
-            return null;
+            return;
         }
 
         try {
             String dataDirectory = getTraineddataDirectory();
             tesseract.setDatapath(dataDirectory);
-            tesseract.setLanguage("fra");
 
             File imageFile = new File(fileToScan.toUri());
-            return tesseract.doOCR(imageFile);
+
+            observable.firePropertyChange("resultOCR", null, tesseract.doOCR(imageFile));
 
             //view.printResult("Scan en cours...\nRésultat sauvegardé dans : " + externalPath.getFileName());
-            //fireproperty et enlever le type de retour
+
         } catch (Exception e) {
             //view.printError("Erreur lors de l'OCR: " + e.getMessage());
         }
-        return null;
 
     }
 
-    public Path getFileToScan() {
-        return fileToScan;
-    }
-
-    void setTesseract(Tesseract tesseract) {
-        this.tesseract = tesseract;
+    void setLanguage (Languages lang){
+        this.tesseract.setLanguage(lang.ocrName);
     }
 
 }

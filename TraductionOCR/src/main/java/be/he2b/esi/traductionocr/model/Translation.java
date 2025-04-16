@@ -21,11 +21,9 @@ public class Translation extends Thread {
     private Languages dest;
 
 
-    public Translation(String text, Languages origin, Languages dest) {
+    public Translation() {
         this.observable = new PropertyChangeSupport(this);
-        this.toTranslate = text;
-        this.origin = origin;
-        this.dest = dest;
+
     }
     public void addObserver(PropertyChangeListener observer){
         observable.addPropertyChangeListener(observer);
@@ -55,9 +53,20 @@ public class Translation extends Thread {
         }
         JSONObject jo = new JSONObject(response.body());
         String translation = jo.getJSONArray("translations").getJSONObject(0).getJSONArray("translated").get(0).toString();
-        observable.firePropertyChange("Translation", translation, null);
+        observable.firePropertyChange("Translation", null, translation);
     }
 
+    public void setToTranslate(String toTranslate) {
+        this.toTranslate = toTranslate;
+    }
+
+    public void setOrigin(Languages origin) {
+        this.origin = origin;
+    }
+
+    public void setDest(Languages dest) {
+        this.dest = dest;
+    }
 
     @Override
     public void run() {

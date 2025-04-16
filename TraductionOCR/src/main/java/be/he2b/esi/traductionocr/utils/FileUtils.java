@@ -42,10 +42,10 @@ public class FileUtils {
         return Paths.get(translationsFolder + "/" + name).toString();
     }
 
-    public static List<Path> getImagesToScan() {
-        List<Path> images = new ArrayList<>();
+    public static List<String> getImagesToScan() {
+        List<String> images = new ArrayList<>();
         for (Path img : Paths.get(imagesFolder)) {
-            images.add(img);
+            images.add(img.getFileName().toString());
         }
         return images;
     }

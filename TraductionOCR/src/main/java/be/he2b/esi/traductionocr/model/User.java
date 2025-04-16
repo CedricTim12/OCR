@@ -13,7 +13,11 @@ import java.util.Objects;
 
 public class User {
     private int id;
-    private final TraductionRepository traductionRepository = new TraductionRepository();
+    private final TraductionRepository traductionRepository;
+
+    public User(TraductionRepository traductionRepository) {
+        this.traductionRepository = traductionRepository;
+    }
 
     public List<String> getTranslations() {
         List<String> translations = new ArrayList<>();
@@ -23,7 +27,7 @@ public class User {
         return translations;
     }
 
-    public List<Path> getImagesToScan() {
+    public List<String> getImagesToScan() {
         /*
         List<Path> images = new ArrayList<>();
         for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
@@ -49,7 +53,7 @@ public class User {
         }
         createUser(name);
     }
-    public void createUser(String name){
+    private void createUser(String name){
         UserDto user = new UserDto(1, name);
         traductionRepository.saveUser(user);
         this.id = user.id();
