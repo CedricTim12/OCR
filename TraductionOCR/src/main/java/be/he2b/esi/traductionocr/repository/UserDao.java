@@ -34,13 +34,13 @@ public class UserDao {
     }
 
 
-    Optional <UserDto> findById(int id) {
+    Optional<UserDto> findById(int id) {
         String sql = """
-                SELECT 
-                    * 
-                FROM 
-                    users 
-                WHERE 
+                SELECT
+                    *
+                FROM
+                    users
+                WHERE
                     id = ?
                 """.stripIndent();
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {

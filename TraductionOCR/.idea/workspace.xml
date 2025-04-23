@@ -5,13 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/FXController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/FXController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/loginView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/loginView.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/mainMenuView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/mainMenuView.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/resultView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/resultView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/ConnectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/ConnectionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TraductionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TraductionRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/UserRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/Languages.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/Languages.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,16 +26,20 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Record" />
-        <option value="JUnit5 Test Class" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="MarkdownSettingsMigration">
-    <option name="stateVersion" value="1" />
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -44,43 +52,113 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;create.test.in.the.same.root&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Merging main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/siegf/OneDrive/Bureau/Syllabi/Year 4/4PRJ/projet 2/4-prj-1-d-d-111-58091-58497/TraductionOCR&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.TraductionRepositoryTest.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findAllFiles.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findAllUsers.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findFileByIdDoesNotExist.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findFileByIdExist.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findUserByIdDoesNotExists.executor": "Run",
+    "JUnit.TraductionRepositoryTest.findUserByIdExists.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "testRepository",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "Z:/Bloc2V2/4PRJL/prjl/JDBC",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\test\java" />
-      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\test" />
-      <recent name="C:\Users\siegf\OneDrive\Bureau\Syllabi\Year 4\4PRJ\projet 2\4-prj-1-d-d-111-58091-58497\TraductionOCR\src" />
+      <recent name="Z:\Bloc2V2\4PRJL\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\main\resources\be\he2b\esi\traductionocr" />
+      <recent name="Z:\Bloc2V2\4PRJL\4-prj-1-d-d-111-58091-58497\TraductionOCR\src\main\resources" />
     </key>
     <key name="CreateTestDialog.RecentsKey">
-      <recent name="be.he2b.esi.traductionocr.model" />
-    </key>
-    <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="be.he2b.esi.traductionocr" />
+      <recent name="be.he2b.esi.traductionocr.repository" />
     </key>
   </component>
-  <component name="RunManager">
-    <configuration name="TranslationTest.testEmptyString" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.TraductionRepositoryTest.findAllUsers">
+    <configuration name="TraductionRepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="TraductionOCR" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="TranslationTest" />
-      <option name="METHOD_NAME" value="testEmptyString" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.he2b.esi.traductionocr.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.he2b.esi.traductionocr.repository" />
+      <option name="MAIN_CLASS_NAME" value="be.he2b.esi.traductionocr.repository.TraductionRepositoryTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TraductionRepositoryTest.findAllFiles" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TraductionOCR" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.he2b.esi.traductionocr.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.he2b.esi.traductionocr.repository" />
+      <option name="MAIN_CLASS_NAME" value="be.he2b.esi.traductionocr.repository.TraductionRepositoryTest" />
+      <option name="METHOD_NAME" value="findAllFiles" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TraductionRepositoryTest.findAllUsers" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TraductionOCR" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.he2b.esi.traductionocr.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.he2b.esi.traductionocr.repository" />
+      <option name="MAIN_CLASS_NAME" value="be.he2b.esi.traductionocr.repository.TraductionRepositoryTest" />
+      <option name="METHOD_NAME" value="findAllUsers" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TraductionRepositoryTest.findFileByIdDoesNotExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TraductionOCR" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.he2b.esi.traductionocr.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.he2b.esi.traductionocr.repository" />
+      <option name="MAIN_CLASS_NAME" value="be.he2b.esi.traductionocr.repository.TraductionRepositoryTest" />
+      <option name="METHOD_NAME" value="findFileByIdDoesNotExist" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TraductionRepositoryTest.findFileByIdExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TraductionOCR" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.he2b.esi.traductionocr.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="be.he2b.esi.traductionocr.repository" />
+      <option name="MAIN_CLASS_NAME" value="be.he2b.esi.traductionocr.repository.TraductionRepositoryTest" />
+      <option name="METHOD_NAME" value="findFileByIdExist" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -88,7 +166,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.TranslationTest.testEmptyString" />
+        <item itemvalue="JUnit.TraductionRepositoryTest.findAllUsers" />
+        <item itemvalue="JUnit.TraductionRepositoryTest.findAllFiles" />
+        <item itemvalue="JUnit.TraductionRepositoryTest" />
+        <item itemvalue="JUnit.TraductionRepositoryTest.findFileByIdDoesNotExist" />
+        <item itemvalue="JUnit.TraductionRepositoryTest.findFileByIdExist" />
       </list>
     </recent_temporary>
   </component>

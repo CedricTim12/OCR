@@ -93,4 +93,5 @@ public class TraductionRepository {
     public void close() {
         ConnectionManager.close();
     }
+
 }

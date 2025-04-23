@@ -58,4 +58,5 @@ public class OCRScanner {
         this.tesseract = tesseract;
     }
 
+
 }

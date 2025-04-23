@@ -8,7 +8,7 @@ module be.he2b.esi.traductionocr {
     requires json;
 
 
-    opens be.he2b.esi.traductionocr to javafx.fxml, json;
+    opens be.he2b.esi.traductionocr;
     exports be.he2b.esi.traductionocr;
     exports be.he2b.esi.traductionocr.controller;
     opens be.he2b.esi.traductionocr.controller to javafx.fxml, json;
