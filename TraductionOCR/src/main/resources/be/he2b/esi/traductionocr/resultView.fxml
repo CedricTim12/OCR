@@ -69,7 +69,7 @@
          <children>
             <ImageView fx:id="imageView" fitHeight="273.0" fitWidth="229.0" layoutX="75.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="336.0" />
             <Label fx:id="labelTranslation" layoutX="352.0" layoutY="27.0" prefHeight="290.0" prefWidth="230.0" text="Traduction ici" />
-            <Button layoutX="141.0" layoutY="328.0" mnemonicParsing="false" onAction="#buttonBack" text="Retour" />
+            <Button fx:id="buttonBack" layoutX="141.0" layoutY="328.0" mnemonicParsing="false" onAction="#buttonBack" text="Retour" />
             <Label layoutX="150.0" layoutY="18.0" text="Image scannée" />
             <Button layoutX="531.0" layoutY="328.0" mnemonicParsing="false" onAction="#saveTranslation" text="Sauvegarder" />
             <TextField fx:id="textFieldFileName" layoutX="352.0" layoutY="328.0" promptText="Nom du fichier" />

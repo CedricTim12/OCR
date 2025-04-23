@@ -21,8 +21,9 @@ public class FXController implements PropertyChangeListener{
     }
 
     public void initialize() {
-        this.choiceLangFrom.getItems().setAll(Arrays.stream(Languages.values()).toString());
-        this.choiceLangTranslate.getItems().setAll(Arrays.stream(Languages.values()).toString());
+        this.choiceLangFrom.getItems().setAll(Languages.values());
+        this.choiceLangTranslate.getItems().setAll(Languages.values());
+
     }
 
     //Vue login
@@ -33,21 +34,27 @@ public class FXController implements PropertyChangeListener{
         this.controller.login(textFieldLogin.getText());
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
         this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
+
     }
 
     //Vue Main
     @FXML
-    private ListView<String> listViewImagestoTranslate;
+    private ListView<String> listViewImagestoTranslate = new ListView<>();
     @FXML
-    private ChoiceBox<String> choiceLangFrom;
+    private ChoiceBox<Languages> choiceLangFrom = new ChoiceBox<>();
     @FXML
-    private ChoiceBox<String> choiceLangTranslate;
+    private ChoiceBox<Languages> choiceLangTranslate = new ChoiceBox<>();
     @FXML
-    private ListView<String> listViewTranslations;
+    private ListView<String> listViewTranslations = new ListView<>();
 
     @FXML
     protected void translate(){
-        
+        this.controller.setOrigin(this.choiceLangFrom.getValue());
+        this.controller.setLangOCR(this.choiceLangFrom.getValue());
+        this.controller.setDest(this.choiceLangTranslate.getValue());
+        this.controller.runOCR();
+
+
     }
     @FXML
     protected void openTranslation(){
@@ -55,15 +62,15 @@ public class FXController implements PropertyChangeListener{
     }
 
     //Vue Result
-    @FXML
-    private Button buttonBack;
+//    @FXML
+//    private Button buttonBack;
     @FXML
     private TextField textFieldFileName;
 
-    @FXML
-    protected void buttonBack(){
-
-    }
+//    @FXML
+//    protected void buttonBack(){
+//
+//    }
     @FXML
     protected void saveTranslation(){
 

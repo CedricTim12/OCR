@@ -3,18 +3,30 @@ package be.he2b.esi.traductionocr.controller;
 import be.he2b.esi.traductionocr.model.Facade;
 import be.he2b.esi.traductionocr.utils.Languages;
 
+import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.List;
 
-public class OCRController {
+public class OCRController implements PropertyChangeListener{
     Facade facade;
-
     FXController view;
 
-    public OCRController(PropertyChangeListener observer, FXController view) {
-        this.facade = new Facade(observer);
+    private final PropertyChangeSupport observable;
+    private PropertyChangeListener observerOCR;
+
+
+    public OCRController(PropertyChangeListener observerFX, FXController view) {
+        this.observable = new PropertyChangeSupport(this);
+        this.facade = new Facade(this.observerOCR, observerFX);
+        this.addObserver(observerFX);
         this.view = view;
     }
+
+    public void addObserver(PropertyChangeListener observer){
+        observable.addPropertyChangeListener(observer);
+    }
+
 
     //User
     public void login (String name){
@@ -69,5 +81,12 @@ public class OCRController {
 
     public void setLangOCR(Languages lang){
         this.facade.setLangOCR(lang);
+    }
+
+    @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        //réponse OCR fini, texte en paramètre?
+        this.facade.setToTranslate((String) evt.getNewValue());
+        this.facade.translate();
     }
 }

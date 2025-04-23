@@ -18,11 +18,11 @@ public class Facade {
 
 
     //User
-    public Facade(PropertyChangeListener observer) {
+    public Facade(PropertyChangeListener observerOCR, PropertyChangeListener observerFX) {
         this.scanner = new OCRScanner();
-        this.scanner.addObserver(observer);
+        this.scanner.addObserver(observerOCR);
         this.translation = new Translation();
-        this.translation.addObserver(observer);
+        this.translation.addObserver(observerFX);
         this.user = new User(traductionRepository);
     }
 

@@ -15,7 +15,7 @@ class ConnectionManager {
     private ConnectionManager(){}
     private static Properties loadProperties() {
         Properties properties = new Properties();
-        try (InputStream input = ConnectionManager.class.getClassLoader().getResourceAsStream("database.properties")) {
+        try (InputStream input = ConnectionManager.class.getClassLoader().getResourceAsStream("be/he2b/esi/traductionocr/database.properties")) {
             if (input == null) {
                 throw new RepositoryException("Fichier database properties introuvable !", new FileNotFoundException(""));
             }

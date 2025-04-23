@@ -15,14 +15,12 @@ import static be.he2b.esi.traductionocr.utils.FileUtils.writeTo;
 
 public class OCRScanner extends Thread {
     private Path fileToScan;
-    private Tesseract tesseract;
-    private PropertyChangeSupport observable;
+    private final Tesseract tesseract;
+    private final PropertyChangeSupport observable;
 
     public OCRScanner() {
         this.observable = new PropertyChangeSupport(this);
-        this.fileToScan = fileToScan;
         this.tesseract = new Tesseract();
-        this.observable = observable;
     }
 
     public void setFileToScan(String imageName) {
