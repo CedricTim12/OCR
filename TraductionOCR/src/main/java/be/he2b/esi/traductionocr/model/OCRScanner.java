@@ -3,6 +3,7 @@ package be.he2b.esi.traductionocr.model;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import be.he2b.esi.traductionocr.utils.Languages;
 import net.sourceforge.tess4j.Tesseract;
+import net.sourceforge.tess4j.TesseractException;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -48,7 +49,7 @@ public class OCRScanner extends Thread {
             System.out.println("Après propertychange de OCRScanner L48");
             //view.printResult("Scan en cours...\nRésultat sauvegardé dans : " + externalPath.getFileName());
 
-        } catch (Exception e) {
+        } catch (TesseractException e) {
             System.out.println("Erreur OCR: " + e.getMessage());
             //view.printError("Erreur lors de l'OCR: " + e.getMessage());
         }

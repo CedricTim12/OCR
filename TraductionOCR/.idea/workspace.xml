@@ -6,14 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="27900708-069c-4af1-8406-b0988da7ff0b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/OCRApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/OCRApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/FXController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/FXController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/external-data/images/img.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/OCRController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/OCRController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/mainMenuView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/be/he2b/esi/traductionocr/mainMenuView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Translation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Translation.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
