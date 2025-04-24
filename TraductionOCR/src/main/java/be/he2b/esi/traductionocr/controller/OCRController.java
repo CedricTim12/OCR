@@ -9,18 +9,14 @@ import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
-    Facade facade;
-    FXController view;
-
+    private Facade facade;
     private final PropertyChangeSupport observable;
-    private PropertyChangeListener observerOCR;
 
 
-    public OCRController(PropertyChangeListener observerFX, FXController view) {
+    public OCRController(FXController view) {
         this.observable = new PropertyChangeSupport(this);
-        this.facade = new Facade(this.observerOCR, observerFX);
-        this.addObserver(observerFX);
-        this.view = view;
+        this.facade = new Facade(this, view);
+        this.addObserver(view);
     }
 
     public void addObserver(PropertyChangeListener observer){
@@ -49,10 +45,6 @@ public class OCRController implements PropertyChangeListener{
     }
 
     // Translation
-    public void translate(){
-        this.facade.translate();
-    }
-
     public void setToTranslate(String toTranslate) {
         this.facade.setToTranslate(toTranslate);
     }
@@ -64,9 +56,9 @@ public class OCRController implements PropertyChangeListener{
     public void setDest(Languages dest) {
         this.facade.setDest(dest);
     }
-
     public void runTranslation(){
         this.facade.runTranslation();
+        //todo: Unused?
     }
 
     //OCR
@@ -85,7 +77,7 @@ public class OCRController implements PropertyChangeListener{
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        //réponse OCR fini, texte en paramètre?
+        System.out.println("Dans OCRcontroller propertychange L87");
         this.facade.setToTranslate((String) evt.getNewValue());
         this.facade.translate();
     }

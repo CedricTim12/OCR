@@ -10,6 +10,7 @@ module be.he2b.esi.traductionocr {
 
     opens be.he2b.esi.traductionocr;
     exports be.he2b.esi.traductionocr;
+    exports be.he2b.esi.traductionocr.utils;
     exports be.he2b.esi.traductionocr.controller;
     opens be.he2b.esi.traductionocr.controller to javafx.fxml, json;
 }

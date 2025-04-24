@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.controller;
 
+import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.utils.Languages;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -9,21 +10,24 @@ import javafx.scene.control.TextField;
 import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.IOException;
 import java.util.Arrays;
 
 public class FXController implements PropertyChangeListener{
-    private PropertyChangeListener observer;
-    private OCRController controller = new OCRController(observer, this);
+    private OCRController controller = new OCRController(this);
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-
+        System.out.println("FXController: propertyChange L22");
     }
 
     public void initialize() {
         this.choiceLangFrom.getItems().setAll(Languages.values());
+        this.choiceLangFrom.setValue(Languages.ENGLISH);
         this.choiceLangTranslate.getItems().setAll(Languages.values());
-
+        this.choiceLangTranslate.setValue(Languages.FRENCH);
+        this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
+        this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
     }
 
     //Vue login
@@ -31,10 +35,12 @@ public class FXController implements PropertyChangeListener{
     private TextField textFieldLogin;
     @FXML
     protected void login(){
+        try {
+            OCRApplication.setRoot("mainMenu");
+        }catch (IOException e){
+            // todo: afficher erreur quelque part sur la page login?
+        }
         this.controller.login(textFieldLogin.getText());
-        this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
-        this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
-
     }
 
     //Vue Main
@@ -48,13 +54,13 @@ public class FXController implements PropertyChangeListener{
     private ListView<String> listViewTranslations = new ListView<>();
 
     @FXML
-    protected void translate(){
-        this.controller.setOrigin(this.choiceLangFrom.getValue());
+    protected void scanAndTranslate(){
+        this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
         this.controller.setLangOCR(this.choiceLangFrom.getValue());
-        this.controller.setDest(this.choiceLangTranslate.getValue());
         this.controller.runOCR();
 
-
+        this.controller.setOrigin(this.choiceLangFrom.getValue());
+        this.controller.setDest(this.choiceLangTranslate.getValue());
     }
     @FXML
     protected void openTranslation(){
@@ -62,15 +68,10 @@ public class FXController implements PropertyChangeListener{
     }
 
     //Vue Result
-//    @FXML
-//    private Button buttonBack;
+
     @FXML
     private TextField textFieldFileName;
 
-//    @FXML
-//    protected void buttonBack(){
-//
-//    }
     @FXML
     protected void saveTranslation(){
 

@@ -3,6 +3,7 @@ package be.he2b.esi.traductionocr;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,53 +16,40 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class OCRApplication extends Application {
-    BorderPane root = new BorderPane();
-
     @FXML
     private Button buttonLogin;
 
     @FXML
     private Button buttonBack;
 
-    @FXML
-    private void login(){
-        this.buttonBack.setOnAction((event -> {
-            try {
-                root.setCenter(getMainMenuView());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }));
-    }
+    private static Scene scene;
 
-    @FXML
-    private void showMainMenu(){
-        this.buttonBack.setOnAction((event -> {
-            try {
-                root.setCenter(getMainMenuView());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }));
-    }
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoaderLogin = new FXMLLoader(OCRApplication.class.getResource("loginView.fxml"));
-        Scene scene = fxmlLoaderLogin.load();
+        scene = new Scene(loadFXML("login"));
         stage.setScene(scene);
         stage.show();
 
     }
-    //Scene Main
-    Pane getMainMenuView() throws IOException {
-        Pane pane = new FXMLLoader(OCRApplication.class.getResource("mainMenuView.fxml")).load();
-        return pane;
+
+    @FXML
+    private void showMainMenu(Button button){
+        button.setOnAction((event -> {
+            try {
+                OCRApplication.setRoot("mainMenu");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }));
     }
 
-    //Scene Result
-    Pane getResultView() throws IOException {
-        Pane pane = new FXMLLoader(OCRApplication.class.getResource("resultView.fxml")).load();
-        return pane;
+    public static void setRoot(String fxml) throws IOException {
+        scene.setRoot(loadFXML(fxml));
+    }
+
+    private static Parent loadFXML(String fxml) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(OCRApplication.class.getResource(fxml + "View.fxml"));
+        return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
@@ -72,3 +60,6 @@ public class OCRApplication extends Application {
 //todo: fenetre alerte si fichier traduction pas présent. Dans l'alerte: proposer de télécharger
 //todo: anglais par défaut pour langue d'origine, détection par la suite avec une bibliothèque
 // TODO:verifier la présence des trained data et l'installer si manquant
+
+//todo: preview de l'image dans main?
+//todo: set custom images and translation folder?

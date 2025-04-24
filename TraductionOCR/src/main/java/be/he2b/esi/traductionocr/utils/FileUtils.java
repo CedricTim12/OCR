@@ -5,21 +5,18 @@ import be.he2b.esi.traductionocr.model.OCRScanner;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
+import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class FileUtils {
     static String imagesFolder = "./external-data/images/";
-    static String translationsFolder = "./external-data/translations";
+    static String translationsFolder = "./external-data/translations/";
 
 
     public static boolean isFileFound(String fileName) {
-        return new File(fileName).exists();
+        return new File(imagesFolder + fileName).exists();
     }
 
     public static void writeTo(String results, Path filePath) {
@@ -32,7 +29,7 @@ public class FileUtils {
 
     public static String getTraineddataDirectory() {
         try {
-            return Paths.get(OCRScanner.class.getClassLoader().getResource("data").toURI()).toString();
+            return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
         } catch (Exception e) {
             throw new IllegalArgumentException("Le dossier 'data' est introuvable dans le classpath.");
         }
@@ -44,15 +41,34 @@ public class FileUtils {
 
     public static List<String> getImagesToScan() {
         List<String> images = new ArrayList<>();
-        for (Path img : Paths.get(imagesFolder)) {
-            images.add(img.getFileName().toString());
+        File folder = Paths.get(imagesFolder).toFile();;
+//        try {
+//            folder = Paths.get(imagesFolder).toFile();
+//        }catch (InvalidPathException e){
+//            //todo
+//            System.out.println("Images folder not found");
+//            return null;
+//        }
+        if (folder.isDirectory()) {
+            File[] files = folder.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    images.add((file.getName()));
+                }
+            } else {
+                //todo
+                System.out.println("Could not list files in the directory.");
+            }
+        } else {
+            //todo
+            System.out.println("The folder is either null or not a directory.");
         }
         return images;
     }
 
     public static Path getImage(String file) {
         if (isFileFound(file)) {
-            return Paths.get(file);
+            return Paths.get(imagesFolder + file);
         }
         return null;
     }

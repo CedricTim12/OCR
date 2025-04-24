@@ -5,6 +5,7 @@ import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.io.FileNotFoundException;
 import java.lang.reflect.Parameter;
 import java.nio.file.Path;
 import java.util.List;
@@ -18,9 +19,9 @@ public class Facade {
 
 
     //User
-    public Facade(PropertyChangeListener observerOCR, PropertyChangeListener observerFX) {
+    public Facade(PropertyChangeListener observerController, PropertyChangeListener observerFX) {
         this.scanner = new OCRScanner();
-        this.scanner.addObserver(observerOCR);
+        this.scanner.addObserver(observerController);
         this.translation = new Translation();
         this.translation.addObserver(observerFX);
         this.user = new User(traductionRepository);
@@ -66,14 +67,18 @@ public class Facade {
     //OCR
 
     public void setFileToScan(String imageName){
-        this.scanner.setFileToScan(imageName);
-    }
-
-    public void runOCR(){
-        this.scanner.start();
+        try {
+            this.scanner.setFileToScan(imageName);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException("Cannot set file to scan: " + e);
+        }
     }
 
     public void setLangOCR(Languages lang){
         this.scanner.setLanguage(lang);
+    }
+
+    public void runOCR(){
+        this.scanner.start();
     }
 }

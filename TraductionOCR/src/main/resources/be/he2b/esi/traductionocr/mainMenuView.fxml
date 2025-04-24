@@ -78,7 +78,7 @@
               </content>
             </ScrollPane>
             <ChoiceBox fx:id="choiceLangTranslate" layoutX="406.0" layoutY="121.0" prefWidth="150.0" />
-            <Button layoutX="346.0" layoutY="159.0" mnemonicParsing="false" onAction="#translate" text="Traduire" />
+            <Button layoutX="346.0" layoutY="159.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
             <Label layoutX="346.0" layoutY="125.0" text="Vers:" />
             <ScrollPane layoutX="74.0" layoutY="267.0" prefHeight="125.0" prefWidth="200.0">
               <content>
