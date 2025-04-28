@@ -27,7 +27,7 @@ public class User {
         return translations;
     }
 
-    public List<String> getImagesToScan() {
+    public List<Path> getImagesToScan() {
         /*
         List<Path> images = new ArrayList<>();
         for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
@@ -44,18 +44,26 @@ public class User {
         traductionRepository.saveFile(translatedFileDto);
     }
 
-    public void login(String name){
-        for (UserDto user : traductionRepository.findAllUsers()){
-            if (Objects.equals(user.name(), name)){
+    public void login(String name) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Le nom d'utilisateur ne peut pas être vide ou null.");
+        }
+        for (UserDto user : traductionRepository.findAllUsers()) {
+            if (Objects.equals(user.name(), name)) {
                 this.id = user.id();
                 return;
             }
         }
         createUser(name);
     }
-    private void createUser(String name){
-        UserDto user = new UserDto(1, name);
-        traductionRepository.saveUser(user);
-        this.id = user.id();
+
+    public void createUser(String name) {
+        UserDto user = new UserDto(0, name);
+        int generatedId = traductionRepository.saveUser(user);
+        this.id = generatedId;
+    }
+
+    public int getId() {
+        return id;
     }
 }

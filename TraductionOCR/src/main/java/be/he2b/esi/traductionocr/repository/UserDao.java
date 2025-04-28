@@ -34,13 +34,13 @@ public class UserDao {
     }
 
 
-    Optional <UserDto> findById(int id) {
+    Optional<UserDto> findById(int id) {
         String sql = """
-                SELECT 
-                    * 
-                FROM 
-                    users 
-                WHERE 
+                SELECT
+                    *
+                FROM
+                    users
+                WHERE
                     id = ?
                 """.stripIndent();
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -63,22 +63,21 @@ public class UserDao {
     private int insert(UserDto user) {
         String sql = """
                 INSERT INTO 
-                    users (id, name) 
+                    users (name) 
                 VALUES 
-                    (?, ?)
+                    (?)
                 """;
 
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setInt(1, user.id());
+            stmt.setString(1, user.name());
 
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
-                    return rs.getInt(1); // Retourne l'ID généré
+                    return rs.getInt(1);
                 }
             }
-
         } catch (SQLException e) {
             throw new RepositoryException("Insertion impossible", e);
         }
@@ -105,6 +104,10 @@ public class UserDao {
     }
 
     public int save(UserDto user) {
+        if (user.name() == null || user.name().trim().isEmpty()) {
+            throw new IllegalArgumentException("Le nom de l'utilisateur ne peut pas être vide.");
+        }
+
         int result = -1;
         String sql = "SELECT COUNT(*) FROM users WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -124,13 +127,17 @@ public class UserDao {
         }
     }
 
-    void delete(int id) {
-        String sql = "DELETE FROM users WHERE id = ?";
+    public void delete(int id) {
+        String sql = "DELETE FROM Users WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
-            stmt.executeUpdate();
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new RepositoryException("Suppression échouée, utilisateur non trouvé", null);
+            }
         } catch (SQLException e) {
-            throw new RepositoryException("Suppression impossible", e);
+            throw new RepositoryException("Erreur lors de la suppression de l'utilisateur", e);
         }
     }
+
 }

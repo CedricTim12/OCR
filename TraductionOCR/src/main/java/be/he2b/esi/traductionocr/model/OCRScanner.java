@@ -60,4 +60,5 @@ public class OCRScanner extends Thread {
         this.tesseract.setLanguage(lang.ocrName);
     }
 
+
 }
