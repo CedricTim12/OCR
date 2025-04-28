@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
+import be.he2b.esi.traductionocr.dto.UserDto;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -43,7 +44,7 @@ public class TranslatedFileDao {
     }
 
     public int saveTranslatedFile(TranslatedFileDto file) {
-        try {
+//        try {
             if (file.name() == null || file.name().trim().isEmpty()) {
                 throw new IllegalArgumentException("Le nom du fichier ne peut pas être vide.");
             }
@@ -52,20 +53,30 @@ public class TranslatedFileDao {
                 throw new IllegalArgumentException("Le nom du fichier contient des caractères interdits.");
             }
 
-            boolean alreadyExists = existsById(file.id());
 
-            if (!alreadyExists && fileNameExists(file.name())) {
-                throw new RuntimeException("Un fichier avec ce nom existe déjà.");
-            }
+            boolean alreadyExists = fileNameExists(file.name());
 
             if (alreadyExists) {
-                return updateTranslatedFile(file);
-            } else {
-                return insertTranslatedFile(file);
+                throw new RuntimeException("Un fichier avec ce nom existe déjà.");
             }
-        } catch (SQLException e) {
-            throw new RepositoryException("Erreur lors de la sauvegarde", e);
-        }
+            else
+                return insertTranslatedFile(file);
+
+//            boolean alreadyExists = existsById(file.id());
+//
+//            if (!alreadyExists && fileNameExists(file.name())) {
+//                throw new RuntimeException("Un fichier avec ce nom existe déjà.");
+//            }
+
+//            boolean alreadyExists = fileNameExists(file.name());
+//            if (alreadyExists) {
+//                return updateTranslatedFile(file);
+//            } else {
+//                return insertTranslatedFile(file);
+//            }
+//        } catch (SQLException e) {
+//            throw new RepositoryException("Erreur lors de la sauvegarde", e);
+//        }
     }
 
 
@@ -84,7 +95,7 @@ public class TranslatedFileDao {
 
 
     private boolean existsById(int id) throws SQLException {
-        String sql = "SELECT 1 FROM TranslatedFiles WHERE id = ?";
+        String sql = "SELECT * FROM TranslatedFiles WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
             return stmt.executeQuery().next();
@@ -101,18 +112,22 @@ public class TranslatedFileDao {
             stmt.setString(2, file.name());
             stmt.setString(3, file.originalImage());
 
-
-            try (ResultSet rs = stmt.getGeneratedKeys()) {
-                if (rs.next()) {
-                    int generatedId = rs.getInt(1);
-                    return generatedId;
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows > 0) {
+                try (ResultSet rs = stmt.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        return rs.getInt(1);
+                    }
                 }
+            } else {
+                throw new RepositoryException("No rows were affected by the insert.", null);
             }
 
         } catch (SQLException e) {
             throw new RepositoryException("insertTranslatedFile error", e);
         }
         return -1;
+
     }
 
 

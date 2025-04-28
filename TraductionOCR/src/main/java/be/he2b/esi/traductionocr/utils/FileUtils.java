@@ -19,9 +19,10 @@ public class FileUtils {
         return new File(imagesFolder + fileName).exists();
     }
 
-    public static void writeTo(String results, Path filePath) {
+    public static void writeTo(String results, String name) {
+        Path filePath = new File(translationsFolder + name).toPath().toAbsolutePath();
         try {
-            Files.write(filePath, results.getBytes(), StandardOpenOption.WRITE, StandardOpenOption.APPEND);
+            Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

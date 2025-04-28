@@ -6,7 +6,6 @@ import be.he2b.esi.traductionocr.utils.Languages;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.nio.file.Path;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
@@ -33,8 +32,8 @@ public class OCRController implements PropertyChangeListener{
         return this.facade.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String originalName){
-        this.facade.saveTranslation(name, originalName);
+    public void saveTranslation(String name, String path, String translation){
+        this.facade.saveTranslation(name, path, translation);
     }
 
     public List<String> getTranslations(){
@@ -86,7 +85,7 @@ public class OCRController implements PropertyChangeListener{
         this.facade.setToTranslate((String) evt.getNewValue());
         this.facade.translate();
     }
-    public String getImageURL() {
-        return this.facade.getImageURL();
+    public String getCurrentImageURL() {
+        return this.facade.getCurrentImageURL();
     }
 }

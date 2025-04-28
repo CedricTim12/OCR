@@ -1,4 +1,5 @@
 package be.he2b.esi.traductionocr.dto;
 
-public record TranslatedFileDto(int id, int user, String name, String originalImage) {
+public record TranslatedFileDto(Integer id, Integer user, String name, String originalImage) {
+
 }

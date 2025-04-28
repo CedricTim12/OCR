@@ -47,8 +47,8 @@
             <Label fx:id="labelTranslation" layoutX="352.0" layoutY="284.0" prefHeight="184.0" prefWidth="605.0" text="Traduction ici" />
             <Button layoutX="165.0" layoutY="480.0" mnemonicParsing="false" onAction="#buttonBack" text="Retour" />
             <Label layoutX="151.0" layoutY="19.0" text="Image scannée" />
-            <Button layoutX="669.0" layoutY="480.0" mnemonicParsing="false" onAction="#saveTranslation" text="Sauvegarder" />
-            <TextField fx:id="textFileFileName" layoutX="344.0" layoutY="480.0" prefHeight="25.0" prefWidth="306.0" promptText="Nom du fichier" />
+            <Button layoutX="669.0" layoutY="480.0" mnemonicParsing="false" onAction="#saveTranslation" text="Sauvegarder la traduction" />
+            <TextField fx:id="textFileFileName" layoutX="344.0" layoutY="480.0" prefHeight="25.0" prefWidth="306.0" promptText="Nom du nouveau fichier" />
             <Label fx:id="labelScanned" layoutX="352.0" layoutY="52.0" prefHeight="195.0" prefWidth="605.0" text="Texte Scanné ici" />
             <Label layoutX="352.0" layoutY="15.0" prefHeight="25.0" prefWidth="83.0" text="Texte Scanné: " />
             <Label layoutX="352.0" layoutY="253.0" prefHeight="25.0" prefWidth="83.0" text="Traduction:" />

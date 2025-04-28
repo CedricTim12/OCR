@@ -73,3 +73,5 @@ public class OCRApplication extends Application {
 
 //todo: preview de l'image dans main?
 //todo: set custom images and translation folder?
+
+//todo: fix User. The added lines to the translatedfiles tables don't get a user_id

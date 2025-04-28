@@ -32,7 +32,7 @@ public class FXController implements PropertyChangeListener{
             FXController newController = (FXController) OCRApplication.getController();
             newController.labelScanned.setText(this.controller.getToTranslate());
             newController.labelTranslation.setText(evt.getNewValue().toString());
-            newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getImageURL())));
+            newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
         } catch (IOException e) {
             throw new RuntimeException(e);
             // todo: afficher erreur quelque part? Erreur possible??
@@ -109,8 +109,7 @@ public class FXController implements PropertyChangeListener{
 
     @FXML
     private void saveTranslation(){
-//        this.controller.saveTranslation(this.textFileFileName.getText(), this.);
-        //todo
+        this.controller.saveTranslation(this.textFileFileName.getText(), this.controller.getCurrentImageURL(), this.labelTranslation.getText());
     }
 
     @FXML
