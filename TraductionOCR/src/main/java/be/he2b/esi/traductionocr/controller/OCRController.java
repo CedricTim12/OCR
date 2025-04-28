@@ -6,6 +6,7 @@ import be.he2b.esi.traductionocr.utils.Languages;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.nio.file.Path;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
@@ -61,6 +62,10 @@ public class OCRController implements PropertyChangeListener{
         //todo: Unused?
     }
 
+    public String getToTranslate(){
+        return this.facade.getToTranslate();
+    }
+
     //OCR
 
     public void setFileToScan(String imageName){
@@ -80,5 +85,8 @@ public class OCRController implements PropertyChangeListener{
         System.out.println("Dans OCRcontroller propertychange L80");
         this.facade.setToTranslate((String) evt.getNewValue());
         this.facade.translate();
+    }
+    public String getImageURL() {
+        return this.facade.getImageURL();
     }
 }

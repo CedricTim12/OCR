@@ -60,5 +60,7 @@ public class OCRScanner extends Thread {
         this.tesseract.setLanguage(lang.ocrName);
     }
 
-
+    public String getImageURL() {
+        return fileToScan.toAbsolutePath().toString();
+    }
 }

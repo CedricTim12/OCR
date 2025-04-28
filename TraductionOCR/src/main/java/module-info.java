@@ -6,6 +6,7 @@ module be.he2b.esi.traductionocr {
     requires java.desktop;
     requires java.net.http;
     requires json;
+    requires com.google.gson;
 
 
     opens be.he2b.esi.traductionocr;

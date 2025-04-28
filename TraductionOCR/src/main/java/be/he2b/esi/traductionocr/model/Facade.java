@@ -78,7 +78,14 @@ public class Facade {
         this.scanner.setLanguage(lang);
     }
 
+    public String getToTranslate(){
+        return this.translation.getToTranslate();
+    }
     public void runOCR(){
         this.scanner.start();
+    }
+
+    public String getImageURL() {
+        return this.scanner.getImageURL();
     }
 }

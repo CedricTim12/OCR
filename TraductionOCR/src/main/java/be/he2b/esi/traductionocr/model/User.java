@@ -27,7 +27,7 @@ public class User {
         return translations;
     }
 
-    public List<Path> getImagesToScan() {
+    public List<String> getImagesToScan() {
         /*
         List<Path> images = new ArrayList<>();
         for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
