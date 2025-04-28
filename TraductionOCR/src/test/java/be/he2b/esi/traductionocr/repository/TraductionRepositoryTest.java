@@ -5,7 +5,6 @@ import be.he2b.esi.traductionocr.dto.UserDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,7 +16,7 @@ class TraductionRepositoryTest {
     private UserDao userDao;
     private TranslatedFileDao translatedFileDao;
 
-    private TraductionRepository traductionRepository = new TraductionRepository();
+    private TraductionRepository traductionRepository;
 
     private UserDto user;
     private TranslatedFileDto translatedFile;
@@ -25,7 +24,7 @@ class TraductionRepositoryTest {
     @BeforeEach
     void setUp() {
         user = new UserDto(1, "John Doe");
-        translatedFile = new TranslatedFileDto(1, 1, "Test", "Hello");
+        translatedFile = new TranslatedFileDto(1, 1, "test_file", "original.png");
 
         userDao = mock(UserDao.class);
         translatedFileDao = mock(TranslatedFileDao.class);
@@ -38,8 +37,6 @@ class TraductionRepositoryTest {
 
     @Test
     void findFileByIdExist() {
-        System.out.println("test findFileByIdExist");
-
         when(translatedFileDao.findTranslatedFilesById(1)).thenReturn(Optional.of(translatedFile));
 
         Optional<TranslatedFileDto> result = traductionRepository.findFileById(1);
@@ -50,8 +47,6 @@ class TraductionRepositoryTest {
 
     @Test
     void findFileByIdDoesNotExist() {
-        System.out.println("test findFileByIdDoesNotExist");
-
         when(translatedFileDao.findTranslatedFilesById(2)).thenReturn(Optional.empty());
 
         Optional<TranslatedFileDto> result = traductionRepository.findFileById(2);
@@ -61,18 +56,14 @@ class TraductionRepositoryTest {
 
     @Test
     void findAllFiles() {
-        System.out.println("test findAllFiles");
-        when(translatedFileDao.findAllTranslatedFiles()).thenReturn(Optional.of(List.of(translatedFile)));
-
         List<TranslatedFileDto> result = traductionRepository.findAllFiles();
         assertFalse(result.isEmpty());
+        assertEquals(1, result.size());
         verify(translatedFileDao, times(1)).findAllTranslatedFiles();
     }
 
     @Test
     void findUserByIdExists() {
-        System.out.println("test findFileByIdExist");
-
         when(userDao.findById(1)).thenReturn(Optional.of(user));
 
         Optional<UserDto> result = traductionRepository.findUserById(1);
@@ -83,8 +74,6 @@ class TraductionRepositoryTest {
 
     @Test
     void findUserByIdDoesNotExists() {
-        System.out.println("test findUserByIdDoesNotExists");
-
         when(userDao.findById(2)).thenReturn(Optional.empty());
 
         Optional<UserDto> result = traductionRepository.findUserById(2);
@@ -94,31 +83,45 @@ class TraductionRepositoryTest {
 
     @Test
     void findAllUsers() {
-        System.out.println("test findAllUsers");
-        when(userDao.findAll()).thenReturn(Optional.of(List.of(user)));
-
         List<UserDto> result = traductionRepository.findAllUsers();
         assertFalse(result.isEmpty());
+        assertEquals(1, result.size());
         verify(userDao, times(1)).findAll();
     }
 
     @Test
     void saveFile() {
+        when(translatedFileDao.saveTranslatedFile(translatedFile)).thenReturn(translatedFile.id());
+
+        int id = traductionRepository.saveFile(translatedFile);
+        assertEquals(translatedFile.id(), id);
+        verify(translatedFileDao, times(1)).saveTranslatedFile(translatedFile);
     }
 
     @Test
     void saveUser() {
+        when(userDao.save(user)).thenReturn(user.id());
+
+        int id = traductionRepository.saveUser(user);
+        assertEquals(user.id(), id);
+        verify(userDao, times(1)).save(user);
     }
 
     @Test
     void deleteFile() {
+        traductionRepository.deleteFile(translatedFile.id());
+        verify(translatedFileDao, times(1)).deleteTranslatedFile(translatedFile.id());
     }
 
     @Test
     void deleteUser() {
+        traductionRepository.deleteUser(user.id());
+        verify(userDao, times(1)).delete(user.id());
     }
 
     @Test
     void close() {
+        traductionRepository.close();
+        assertDoesNotThrow(() -> traductionRepository.close());
     }
 }

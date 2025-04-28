@@ -28,7 +28,7 @@ public class TranslatedFileDao {
     }
 
     public Optional<TranslatedFileDto> findTranslatedFilesById(int id) {
-        String sql = "SELECT * FROM TranslatedFiles WHERE user = ?";
+        String sql = "SELECT * FROM TranslatedFiles WHERE user_id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
@@ -44,7 +44,21 @@ public class TranslatedFileDao {
 
     public int saveTranslatedFile(TranslatedFileDto file) {
         try {
-            if (existsById(file.id())) {
+            if (file.name() == null || file.name().trim().isEmpty()) {
+                throw new IllegalArgumentException("Le nom du fichier ne peut pas être vide.");
+            }
+
+            if (file.name().matches(".*[\\\\/:*?\"<>|].*")) {
+                throw new IllegalArgumentException("Le nom du fichier contient des caractères interdits.");
+            }
+
+            boolean alreadyExists = existsById(file.id());
+
+            if (!alreadyExists && fileNameExists(file.name())) {
+                throw new RuntimeException("Un fichier avec ce nom existe déjà.");
+            }
+
+            if (alreadyExists) {
                 return updateTranslatedFile(file);
             } else {
                 return insertTranslatedFile(file);
@@ -53,6 +67,21 @@ public class TranslatedFileDao {
             throw new RepositoryException("Erreur lors de la sauvegarde", e);
         }
     }
+
+
+    private boolean fileNameExists(String name) {
+        try (var stmt = connection.prepareStatement("SELECT COUNT(*) FROM TranslatedFiles WHERE name = ?")) {
+            stmt.setString(1, name);
+            var rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            throw new RepositoryException("Erreur lors de la vérification du fichier existant.", e);
+        }
+        return false;
+    }
+
 
     private boolean existsById(int id) throws SQLException {
         String sql = "SELECT 1 FROM TranslatedFiles WHERE id = ?";
@@ -64,19 +93,19 @@ public class TranslatedFileDao {
 
     private int insertTranslatedFile(TranslatedFileDto file) {
         String sql = """
-                INSERT INTO TranslatedFiles (user, name, originalImage) 
-                VALUES (?, ?, ?, ?)
+                INSERT INTO TranslatedFiles (user_id, name, originalImage) 
+                VALUES (?, ?, ?)
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setInt(1, file.user());
             stmt.setString(2, file.name());
             stmt.setString(3, file.originalImage());
 
-            stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
-                    return rs.getInt(1);
+                    int generatedId = rs.getInt(1);
+                    return generatedId;
                 }
             }
 
@@ -86,6 +115,7 @@ public class TranslatedFileDao {
         return -1;
     }
 
+
     private int updateTranslatedFile(TranslatedFileDto file) {
         String sql = """
                 UPDATE TranslatedFiles
@@ -94,13 +124,14 @@ public class TranslatedFileDao {
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, file.name());
-            stmt.setString(3, file.originalImage());
-            stmt.setInt(4, file.id());
+            stmt.setString(2, file.originalImage());
+            stmt.setInt(3, file.id());
             return stmt.executeUpdate();
         } catch (SQLException e) {
             throw new RepositoryException("updateTranslatedFile error", e);
         }
     }
+
 
     public void deleteTranslatedFile(int id) {
         String sql = "DELETE FROM TranslatedFiles WHERE id = ?";
@@ -113,6 +144,6 @@ public class TranslatedFileDao {
     }
 
     private TranslatedFileDto mapRowToFile(ResultSet rs) throws SQLException {
-        return new TranslatedFileDto(rs.getInt("id"), rs.getInt("user"), rs.getString("name"), rs.getString("originalImage"));
+        return new TranslatedFileDto(rs.getInt("id"), rs.getInt("user_id"), rs.getString("name"), rs.getString("originalImage"));
     }
 }

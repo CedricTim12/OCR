@@ -75,7 +75,7 @@ public class TraductionRepository {
     public int saveUser(UserDto user) {
         int generatedId = userDao.save(user);
         if (generatedId != -1) {
-            userCache.put(generatedId, user);
+            userCache.put(generatedId, new UserDto(generatedId, user.name()));
         }
         return generatedId;
     }

@@ -58,6 +58,13 @@ public class Translation extends Thread {
         observable.firePropertyChange("Translation", translation, null);
     }
 
+    public PropertyChangeSupport getObservable() {
+        return observable;
+    }
+
+    public void setObservable(PropertyChangeSupport observable) {
+        this.observable = observable;
+    }
 
     @Override
     public void run() {
