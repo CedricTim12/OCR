@@ -25,7 +25,8 @@ public class FXController implements PropertyChangeListener{
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         System.out.println("FXController: propertyChange L22");
-        Platform.runLater(()->this.buttonTranslate.setDisable(false));
+        Platform.runLater(()-> {
+            this.buttonTranslate.setDisable(false);
         try {
             OCRApplication.setRoot("result");
             FXController newController = (FXController) OCRApplication.getController();
@@ -36,6 +37,7 @@ public class FXController implements PropertyChangeListener{
             throw new RuntimeException(e);
             // todo: afficher erreur quelque part? Erreur possible??
         }
+        });
 
             //todo: Platform.runlater?
 
