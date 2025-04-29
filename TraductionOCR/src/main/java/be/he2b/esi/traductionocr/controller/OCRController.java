@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.controller;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.model.Facade;
 import be.he2b.esi.traductionocr.utils.Languages;
 
@@ -49,11 +50,11 @@ public class OCRController implements PropertyChangeListener{
         this.facade.setToTranslate(toTranslate);
     }
 
-    public void setOrigin(Languages origin) {
+    public void setOrigin(LanguageDto origin) {
         this.facade.setOrigin(origin);
     }
 
-    public void setDest(Languages dest) {
+    public void setDest(LanguageDto dest) {
         this.facade.setDest(dest);
     }
     public void runTranslation(){
@@ -71,7 +72,7 @@ public class OCRController implements PropertyChangeListener{
         this.facade.runOCR();
     }
 
-    public void setLangOCR(Languages lang){
+    public void setLangOCR(LanguageDto lang){
         this.facade.setLangOCR(lang);
     }
 

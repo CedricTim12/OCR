@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.model;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.Languages;
 
@@ -52,11 +53,11 @@ public class Facade {
         this.translation.setToTranslate(toTranslate);
     }
 
-    public void setOrigin(Languages origin) {
+    public void setOrigin(LanguageDto origin) {
         this.translation.setOrigin(origin);
     }
 
-    public void setDest(Languages dest) {
+    public void setDest(LanguageDto dest) {
         this.translation.setDest(dest);
     }
 
@@ -74,7 +75,7 @@ public class Facade {
         }
     }
 
-    public void setLangOCR(Languages lang){
+    public void setLangOCR(LanguageDto lang){
         this.scanner.setLanguage(lang);
     }
 

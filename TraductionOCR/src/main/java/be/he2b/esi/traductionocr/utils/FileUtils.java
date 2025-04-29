@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.utils;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.model.OCRScanner;
 
 import java.io.File;
@@ -9,6 +10,7 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class FileUtils {
     static String imagesFolder = "./external-data/images/";
@@ -71,6 +73,13 @@ public class FileUtils {
             return Paths.get(imagesFolder + file);
         }
         return null;
+    }
+    public static List<String> getLanguageNames(List<LanguageDto> languages) {
+        List<String> languageNames = new ArrayList<>();
+        for (LanguageDto language : languages) {
+            languageNames.add(language.name());
+        }
+        return languageNames;
     }
 
 }

@@ -108,7 +108,7 @@ class TranslatedFileDaoTest {
         when(connection.prepareStatement(contains("SELECT COUNT(*)"))).thenReturn(selectStatement);
         when(selectStatement.executeQuery()).thenReturn(selectResult);
         when(selectResult.next()).thenReturn(true);
-        when(selectResult.getInt(1)).thenReturn(1); // Simule que le nom existe déjà
+        when(selectResult.getInt(1)).thenReturn(1);
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             dao.saveTranslatedFile(duplicateFile);

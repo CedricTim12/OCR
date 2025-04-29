@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.repository;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.dto.UserDto;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,6 +22,9 @@ class TraductionRepositoryTest {
     private UserDto user;
     private TranslatedFileDto translatedFile;
 
+    private LanguageDao languageDao;
+    private LanguageDto language;
+
     @BeforeEach
     void setUp() {
         user = new UserDto(1, "John Doe");
@@ -29,10 +33,13 @@ class TraductionRepositoryTest {
         userDao = mock(UserDao.class);
         translatedFileDao = mock(TranslatedFileDao.class);
 
+        languageDao = mock(LanguageDao.class);
+
+
         when(userDao.findAll()).thenReturn(List.of(user));
         when(translatedFileDao.findAllTranslatedFiles()).thenReturn(List.of(translatedFile));
 
-        traductionRepository = new TraductionRepository(translatedFileDao, userDao);
+        traductionRepository = new TraductionRepository(translatedFileDao, userDao, languageDao);
     }
 
     @Test

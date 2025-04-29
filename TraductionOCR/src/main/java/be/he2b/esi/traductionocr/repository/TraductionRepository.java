@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.repository;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.dto.UserDto;
 
@@ -15,21 +16,28 @@ public class TraductionRepository {
     private final UserDao userDao;
     private final Map<Integer, UserDto> userCache;
 
+    private final LanguageDao languageDao;
+    private final Map<Integer, LanguageDto> languageCache;
+
     public TraductionRepository() {
         Connection connection = ConnectionManager.getConnection();
         this.translatedFileDao = new TranslatedFileDao(connection);
         this.userDao = new UserDao(connection);
+        this.languageDao = new LanguageDao();
         this.fileCache = new ConcurrentHashMap<>();
         this.userCache = new ConcurrentHashMap<>();
+        this.languageCache = new ConcurrentHashMap<>();
         loadFileCache();
         loadUserCache();
     }
 
-    public TraductionRepository(TranslatedFileDao translatedFileDao, UserDao userDao) {
+    public TraductionRepository(TranslatedFileDao translatedFileDao, UserDao userDao, LanguageDao languageDao) {
         this.translatedFileDao = Objects.requireNonNull(translatedFileDao, "translatedFileDao cannot be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao cannot be null");
+        this.languageDao = Objects.requireNonNull(languageDao, "languageDao cannot be null");
         this.fileCache = new ConcurrentHashMap<>();
         this.userCache = new ConcurrentHashMap<>();
+        this.languageCache = new ConcurrentHashMap<>();
         loadFileCache();
         loadUserCache();
     }

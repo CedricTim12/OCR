@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.model;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import be.he2b.esi.traductionocr.utils.Languages;
 import net.sourceforge.tess4j.Tesseract;
@@ -56,8 +57,8 @@ public class OCRScanner extends Thread {
 
     }
 
-    void setLanguage (Languages lang){
-        this.tesseract.setLanguage(lang.ocrName);
+    void setLanguage (LanguageDto lang){
+        this.tesseract.setLanguage(lang.ocrName());
     }
 
 

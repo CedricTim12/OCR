@@ -8,6 +8,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
+import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.utils.Languages;
 import org.json.JSONObject;
 
@@ -18,33 +19,29 @@ public class Translation extends Thread {
 
     private PropertyChangeSupport observable;
     private String toTranslate;
-    private Languages origin;
-    private Languages dest;
+    private LanguageDto origin;
+    private LanguageDto dest;
 
 
     public Translation() {
         this.observable = new PropertyChangeSupport(this);
 
     }
-    public void addObserver(PropertyChangeListener observer){
+
+    public void addObserver(PropertyChangeListener observer) {
         observable.addPropertyChangeListener(observer);
     }
+
     public void translate() {
         String jsonBody = "{\n" +
-                          "  \"texts\": [\"" + this.toTranslate +  "\"],\n" +
-                          "  \"to\": [\""+ this.dest+"\"],\n" +
-                          "  \"from\": \""+ this.origin + "\"\n" +
-                          "}";
+                "  \"texts\": [\"" + this.toTranslate + "\"],\n" +
+                "  \"to\": [\"" + this.dest.lectoName()+ "\"],\n"
+                + "  \"from\": \"" + this.origin.lectoName() + "\"\n"
+                + "}";
 
         HttpClient client = HttpClient.newHttpClient();
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.lecto.ai/v1/translate/text"))
-                .header("Content-Type", "application/json")
-                .header("Accept", "application/json")
-                .header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY")
-                .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
-                .build();
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://api.lecto.ai/v1/translate/text")).header("Content-Type", "application/json").header("Accept", "application/json").header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY").POST(HttpRequest.BodyPublishers.ofString(jsonBody)).build();
 
         HttpResponse<String> response = null;
         try {
@@ -62,11 +59,11 @@ public class Translation extends Thread {
         this.toTranslate = toTranslate;
     }
 
-    public void setOrigin(Languages origin) {
+    public void setOrigin(LanguageDto origin) {
         this.origin = origin;
     }
 
-    public void setDest(Languages dest) {
+    public void setDest(LanguageDto dest) {
         this.dest = dest;
     }
 
