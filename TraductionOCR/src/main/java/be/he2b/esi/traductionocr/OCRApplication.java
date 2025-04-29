@@ -79,3 +79,5 @@ public class OCRApplication extends Application {
 //todo: lors du chargement d'une traduction, vérifier que le fichier existe.
 //todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
 //todo: afficher nom de la traduction et pas le chemin complet
+
+//todo: enregistrer sous json teste original et traduction
