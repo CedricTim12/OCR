@@ -7,6 +7,7 @@ import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
 import java.io.FileNotFoundException;
+import java.nio.file.Path;
 import java.util.List;
 
 public class Facade {
@@ -87,5 +88,9 @@ public class Facade {
 
     public String getCurrentImageURL() {
         return this.scanner.getImageURL();
+    }
+
+    public String getImage(String file){
+        return FileUtils.getImage(file).toAbsolutePath().toString();
     }
 }

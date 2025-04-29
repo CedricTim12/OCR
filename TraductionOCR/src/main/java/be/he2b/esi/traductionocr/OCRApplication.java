@@ -34,19 +34,6 @@ public class OCRApplication extends Application {
 
     }
 
-
-    @FXML
-    protected void showMainMenu(Button button){
-        button.setOnAction((event -> {
-            try {
-                OCRApplication.setRoot("mainMenu");
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }));
-        //todo: unused?
-    }
-
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }

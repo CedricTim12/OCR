@@ -15,7 +15,9 @@ import javafx.scene.image.ImageView;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.URL;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
@@ -94,6 +96,9 @@ public class FXController implements PropertyChangeListener {
     private Button buttonTranslate;
 
     @FXML
+    private ImageView imagePreview = new ImageView();
+
+    @FXML
     protected void scanAndTranslate(){
         this.buttonTranslate.setDisable(true);
         this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
@@ -113,6 +118,17 @@ public class FXController implements PropertyChangeListener {
     @FXML
     protected void openTranslation() {
 
+    }
+
+    @FXML
+    private void loadPreview(){
+        String path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+        try {
+            this.imagePreview.setImage(new Image(new FileInputStream(path)));
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+            //todo: message d'erreur affiché sur l'UI (pas popup)
+        }
     }
 
     //Vue Result
@@ -140,6 +156,16 @@ public class FXController implements PropertyChangeListener {
         try {
             OCRApplication.setRoot("mainMenu");
         } catch (IOException e) {
+            throw new RuntimeException(e);
+            //todo
+        }
+    }
+
+    @FXML
+    private void backToLogin(){
+        try{
+            OCRApplication.setRoot("login");
+        }catch (IOException e){
             throw new RuntimeException(e);
             //todo
         }

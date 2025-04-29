@@ -7,6 +7,7 @@ import be.he2b.esi.traductionocr.utils.Languages;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.nio.file.Path;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
@@ -88,5 +89,9 @@ public class OCRController implements PropertyChangeListener{
     }
     public String getCurrentImageURL() {
         return this.facade.getCurrentImageURL();
+    }
+
+    public String getImage(String file){
+        return this.facade.getImage(file);
     }
 }

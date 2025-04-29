@@ -83,4 +83,20 @@ public class FileUtils {
         return languageNames;
     }
 
+    public static void setImagesFolder(String imagesFolder) {
+        //todo: checks
+        FileUtils.imagesFolder = imagesFolder;
+    }
+
+    public static void setTranslationsFolder(String translationsFolder) {
+        //todo: checks
+        FileUtils.translationsFolder = translationsFolder;
+    }
+
+    public static boolean isFolderFound(String path) {
+        //todo: check if found and error management
+        //todo: if not found, create or throw error?
+        return true;
+    }
+
 }

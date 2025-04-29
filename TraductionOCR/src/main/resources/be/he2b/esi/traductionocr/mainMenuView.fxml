@@ -36,50 +36,27 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
+<VBox prefHeight="494.0" prefWidth="889.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
   <children>
-    <MenuBar VBox.vgrow="NEVER">
-      <menus>
-        <Menu mnemonicParsing="false" text="File">
-          <items>
-            <MenuItem mnemonicParsing="false" text="New" />
-            <MenuItem mnemonicParsing="false" text="Open…" />
-            <Menu mnemonicParsing="false" text="Open Recent" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Close" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
-            <MenuItem mnemonicParsing="false" text="Revert" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Preferences…" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Quit" />
-          </items>
-        </Menu>
-      </menus>
-    </MenuBar>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="439.0" prefWidth="640.0">
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="494.0" prefWidth="889.0">
       <children>
             <ScrollPane layoutX="74.0" layoutY="37.0" prefHeight="135.0" prefWidth="200.0">
               <content>
                 <AnchorPane fx:id="scrollFile" minHeight="0.0" minWidth="0.0" prefHeight="136.0" prefWidth="200.0">
                      <children>
-                        <ListView fx:id="listViewImagestoTranslate" prefHeight="194.0" prefWidth="200.0" />
+                        <ListView fx:id="listViewImagestoTranslate" onMouseClicked="#loadPreview" prefHeight="194.0" prefWidth="200.0" />
                      </children>
                   </AnchorPane>
               </content>
             </ScrollPane>
-            <ChoiceBox fx:id="choiceLangTranslate" layoutX="406.0" layoutY="121.0" prefWidth="150.0" />
-            <Button fx:id="buttonTranslate" layoutX="346.0" layoutY="159.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
-            <Label layoutX="346.0" layoutY="125.0" text="Vers:" />
+            <ChoiceBox fx:id="choiceLangTranslate" layoutX="664.0" layoutY="106.0" prefWidth="150.0" />
+            <Button fx:id="buttonTranslate" layoutX="604.0" layoutY="144.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
+            <Label layoutX="604.0" layoutY="110.0" text="Vers:" />
             <ScrollPane layoutX="74.0" layoutY="267.0" prefHeight="125.0" prefWidth="200.0">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="124.0" prefWidth="200.0">
@@ -92,9 +69,12 @@
             <Button layoutX="351.0" layoutY="317.0" mnemonicParsing="false" onAction="#openTranslation" text="Ouvrir" />
             <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
             <Label layoutX="106.0" layoutY="240.0" text="Traductions sauvées" />
-            <Label layoutX="343.0" layoutY="56.0" text="Traduction" />
-            <Label layoutX="346.0" layoutY="88.0" text="De: " />
-            <ChoiceBox fx:id="choiceLangFrom" layoutX="406.0" layoutY="84.0" prefWidth="150.0" />
+            <Label layoutX="601.0" layoutY="41.0" text="Traduction" />
+            <Label layoutX="604.0" layoutY="73.0" text="De: " />
+            <ChoiceBox fx:id="choiceLangFrom" layoutX="664.0" layoutY="69.0" prefWidth="150.0" />
+            <Label layoutX="387.0" layoutY="14.0" prefHeight="17.0" prefWidth="42.0" text="Aperçu" />
+            <ImageView fx:id="imagePreview" fitHeight="150.0" fitWidth="200.0" layoutX="308.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true" />
+            <Button layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onAction="#backToLogin" text="Retour au Login" />
       </children>
     </AnchorPane>
   </children>
