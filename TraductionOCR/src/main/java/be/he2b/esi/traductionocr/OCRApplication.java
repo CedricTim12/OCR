@@ -75,3 +75,7 @@ public class OCRApplication extends Application {
 //todo: set custom images and translation folder?
 
 //todo: fix User. The added lines to the translatedfiles tables don't get a user_id
+
+//todo: lors du chargement d'une traduction, vérifier que le fichier existe.
+//todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
+//todo: afficher nom de la traduction et pas le chemin complet
