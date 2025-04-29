@@ -8,15 +8,8 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/external-data/traductionDB.db" beforeDir="false" afterPath="$PROJECT_DIR$/external-data/traductionDB.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/FXController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/FXController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/OCRController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/controller/OCRController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Facade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/OCRScanner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Translation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/Translation.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TraductionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/TraductionRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/utils/FileUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/be/he2b/esi/traductionocr/repository/TraductionRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/be/he2b/esi/traductionocr/repository/TraductionRepositoryTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/be/he2b/esi/traductionocr/repository/TranslatedFileDaoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/be/he2b/esi/traductionocr/repository/TranslatedFileDaoTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/be/he2b/esi/traductionocr/repository/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,7 +132,7 @@
       <option name="presentableId" value="Default" />
       <updated>1743431991358</updated>
       <workItem from="1745861716173" duration="7942000" />
-      <workItem from="1745913881355" duration="41000" />
+      <workItem from="1745913881355" duration="1832000" />
     </task>
     <servers />
   </component>

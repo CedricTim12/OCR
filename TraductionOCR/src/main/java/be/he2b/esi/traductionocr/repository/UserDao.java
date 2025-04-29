@@ -65,7 +65,7 @@ public class UserDao {
                 INSERT INTO 
                     users (name) 
                 VALUES 
-                    (?)
+                    (UPPER(?))
                 """;
 
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -88,7 +88,7 @@ public class UserDao {
         String sql = """
                 UPDATE users
                 SET
-                    name = ?
+                    name = UPPER(?)
                 WHERE id = ?
                 """;
         int updatedRows = 0;

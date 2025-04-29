@@ -58,4 +58,7 @@ public class User {
     public int getId() {
         return id;
     }
+
+    //todo: faire en sorte que quand il enregistre un fichier le nom c'est username_+nomfichier
+    // et a l'affichage enlever la première
 }

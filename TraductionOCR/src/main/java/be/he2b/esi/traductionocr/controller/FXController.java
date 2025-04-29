@@ -37,9 +37,9 @@ public class FXController implements PropertyChangeListener {
         List<String> languagesNames = FileUtils.getLanguageNames(languages);
 
         this.choiceLangFrom.getItems().setAll(languagesNames);
-        this.choiceLangFrom.setValue("français");
+        this.choiceLangFrom.setValue(languagesNames.get(0));
         this.choiceLangTranslate.getItems().setAll(languagesNames);
-        this.choiceLangTranslate.setValue("anglais");
+        this.choiceLangTranslate.setValue(languagesNames.get(1));
 
 
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
