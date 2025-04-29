@@ -4,17 +4,18 @@ import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
 import be.he2b.esi.traductionocr.utils.FileUtils;
-import be.he2b.esi.traductionocr.utils.Languages;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.FileInputStream;
 import java.io.IOException;
-import java.sql.Connection;
-import java.util.Arrays;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
@@ -24,6 +25,22 @@ public class FXController implements PropertyChangeListener {
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         System.out.println("FXController: propertyChange L22");
+        Platform.runLater(()-> {
+            this.buttonTranslate.setDisable(false);
+        try {
+            OCRApplication.setRoot("result");
+            FXController newController = (FXController) OCRApplication.getController();
+            newController.labelScanned.setText(this.controller.getToTranslate());
+            newController.labelTranslation.setText(evt.getNewValue().toString());
+            newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+            // todo: afficher erreur quelque part? Erreur possible??
+        }
+        });
+
+            //todo: Platform.runlater?
+
     }
 
     public void initialize() {
@@ -74,7 +91,11 @@ public class FXController implements PropertyChangeListener {
     private ListView<String> listViewTranslations = new ListView<>();
 
     @FXML
-    protected void scanAndTranslate() {
+    private Button buttonTranslate;
+
+    @FXML
+    protected void scanAndTranslate(){
+        this.buttonTranslate.setDisable(true);
         this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
         String selectedOriginName = choiceLangFrom.getValue();
         String selectedDestName = choiceLangTranslate.getValue();
@@ -97,11 +118,31 @@ public class FXController implements PropertyChangeListener {
     //Vue Result
 
     @FXML
-    private TextField textFieldFileName;
+    private Label labelScanned = new Label();
 
     @FXML
-    protected void saveTranslation() {
 
+    private Label labelTranslation = new Label();
+
+    @FXML
+    private TextField textFileFileName = new TextField();
+
+    @FXML
+    private ImageView imageScanned = new ImageView();
+
+    @FXML
+    private void saveTranslation(){
+        this.controller.saveTranslation(this.textFileFileName.getText(), this.controller.getCurrentImageURL(), this.labelTranslation.getText());
+    }
+
+    @FXML
+    private void buttonBack(){
+        try {
+            OCRApplication.setRoot("mainMenu");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+            //todo
+        }
     }
 
 

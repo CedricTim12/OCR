@@ -16,7 +16,7 @@ import java.nio.file.Paths;
 
 
 public class OCRScanner extends Thread {
-    private Path fileToScan;
+    private static Path fileToScan;
     private final Tesseract tesseract;
     private final PropertyChangeSupport observable;
 
@@ -29,7 +29,7 @@ public class OCRScanner extends Thread {
 
     public void setFileToScan(String imageName) throws FileNotFoundException {
         if(isFileFound(imageName)){
-           this.fileToScan = FileUtils.getImage(imageName);
+           fileToScan = FileUtils.getImage(imageName);
         }
         else
             throw new FileNotFoundException("No File found: " + imageName);
@@ -61,5 +61,7 @@ public class OCRScanner extends Thread {
         this.tesseract.setLanguage(lang.ocrName());
     }
 
-
+    public String getImageURL() {
+        return fileToScan.toAbsolutePath().toString();
+    }
 }

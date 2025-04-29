@@ -44,7 +44,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
+<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -78,7 +78,7 @@
               </content>
             </ScrollPane>
             <ChoiceBox fx:id="choiceLangTranslate" layoutX="406.0" layoutY="121.0" prefWidth="150.0" />
-            <Button layoutX="346.0" layoutY="159.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
+            <Button fx:id="buttonTranslate" layoutX="346.0" layoutY="159.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
             <Label layoutX="346.0" layoutY="125.0" text="Vers:" />
             <ScrollPane layoutX="74.0" layoutY="267.0" prefHeight="125.0" prefWidth="200.0">
               <content>

@@ -28,11 +28,22 @@ public class User {
     }
 
     public List<String> getImagesToScan() {
+<<<<<<< HEAD
+=======
+        /*
+        List<Path> images = new ArrayList<>();
+        for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
+            images.add(Paths.get(translation.originalFileName()));
+        }
+        return images;
+
+         */
+>>>>>>> translation_fix
         return FileUtils.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String originalName){
-        TranslatedFileDto translatedFileDto = new TranslatedFileDto(1, this.id, name, originalName);
+    public void saveTranslation(String name, String path){
+        TranslatedFileDto translatedFileDto = new TranslatedFileDto(null, this.id, name, path);
         traductionRepository.saveFile(translatedFileDto);
     }
 

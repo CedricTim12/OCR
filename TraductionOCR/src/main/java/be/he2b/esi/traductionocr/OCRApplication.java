@@ -24,6 +24,8 @@ public class OCRApplication extends Application {
 
     private static Scene scene;
 
+    private static FXMLLoader loader;
+
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("login"));
@@ -32,8 +34,9 @@ public class OCRApplication extends Application {
 
     }
 
+
     @FXML
-    private void showMainMenu(Button button){
+    protected void showMainMenu(Button button){
         button.setOnAction((event -> {
             try {
                 OCRApplication.setRoot("mainMenu");
@@ -41,6 +44,7 @@ public class OCRApplication extends Application {
                 throw new RuntimeException(e);
             }
         }));
+        //todo: unused?
     }
 
     public static void setRoot(String fxml) throws IOException {
@@ -48,9 +52,15 @@ public class OCRApplication extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(OCRApplication.class.getResource(fxml + "View.fxml"));
-        return fxmlLoader.load();
+        loader = new FXMLLoader(OCRApplication.class.getResource(fxml + "View.fxml"));
+        return loader.load();
     }
+
+    public static Object getController() {
+        return loader.getController();
+    }
+
+
 
     public static void main(String[] args) {
         launch();
@@ -63,3 +73,9 @@ public class OCRApplication extends Application {
 
 //todo: preview de l'image dans main?
 //todo: set custom images and translation folder?
+
+//todo: fix User. The added lines to the translatedfiles tables don't get a user_id
+
+//todo: lors du chargement d'une traduction, vérifier que le fichier existe.
+//todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
+//todo: afficher nom de la traduction et pas le chemin complet

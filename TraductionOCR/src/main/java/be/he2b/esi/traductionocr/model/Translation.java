@@ -7,6 +7,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import com.google.gson.Gson;
+
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.utils.Languages;
@@ -23,6 +25,8 @@ public class Translation extends Thread {
     private LanguageDto dest;
 
 
+
+
     public Translation() {
         this.observable = new PropertyChangeSupport(this);
 
@@ -33,11 +37,20 @@ public class Translation extends Thread {
     }
 
     public void translate() {
+        System.out.println("toTranslate: " + this.toTranslate);
+        System.out.println("origin: " + this.origin);
+        System.out.println("dest: " + this.dest);
+
+        Gson gson = new Gson();
+        String escapedText = gson.toJson(this.toTranslate);
+        String escapedFrom = gson.toJson(this.origin.lectoName());
+        String escapedTo = gson.toJson(this.dest.lectoName());
+
         String jsonBody = "{\n" +
-                "  \"texts\": [\"" + this.toTranslate + "\"],\n" +
-                "  \"to\": [\"" + this.dest.lectoName()+ "\"],\n"
-                + "  \"from\": \"" + this.origin.lectoName() + "\"\n"
-                + "}";
+                "  \"texts\": [" + escapedText + "],\n" +
+                "  \"to\": [" + escapedTo + "],\n" +
+                "  \"from\": " + escapedFrom + "\n" +
+                "}";
 
         HttpClient client = HttpClient.newHttpClient();
 
@@ -65,6 +78,10 @@ public class Translation extends Thread {
 
     public void setDest(LanguageDto dest) {
         this.dest = dest;
+    }
+
+    public String getToTranslate() {
+        return toTranslate;
     }
 
     @Override

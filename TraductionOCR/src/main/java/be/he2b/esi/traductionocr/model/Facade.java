@@ -2,13 +2,11 @@ package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
+import be.he2b.esi.traductionocr.utils.FileUtils;
 import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.io.FileNotFoundException;
-import java.lang.reflect.Parameter;
-import java.nio.file.Path;
 import java.util.List;
 
 public class Facade {
@@ -32,8 +30,9 @@ public class Facade {
         this.user.login(name);
     }
 
-    public void saveTranslation(String name, String originalName){
-        this.user.saveTranslation(name, originalName);
+    public void saveTranslation(String name, String path, String translation){
+        this.user.saveTranslation(name, path);
+        FileUtils.writeTo(translation, name);
     }
 
     public List<String> getTranslations(){
@@ -79,7 +78,14 @@ public class Facade {
         this.scanner.setLanguage(lang);
     }
 
+    public String getToTranslate(){
+        return this.translation.getToTranslate();
+    }
     public void runOCR(){
         this.scanner.start();
+    }
+
+    public String getCurrentImageURL() {
+        return this.scanner.getImageURL();
     }
 }

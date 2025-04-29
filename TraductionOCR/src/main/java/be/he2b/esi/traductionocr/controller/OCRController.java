@@ -33,8 +33,8 @@ public class OCRController implements PropertyChangeListener{
         return this.facade.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String originalName){
-        this.facade.saveTranslation(name, originalName);
+    public void saveTranslation(String name, String path, String translation){
+        this.facade.saveTranslation(name, path, translation);
     }
 
     public List<String> getTranslations(){
@@ -62,6 +62,10 @@ public class OCRController implements PropertyChangeListener{
         //todo: Unused?
     }
 
+    public String getToTranslate(){
+        return this.facade.getToTranslate();
+    }
+
     //OCR
 
     public void setFileToScan(String imageName){
@@ -81,5 +85,8 @@ public class OCRController implements PropertyChangeListener{
         System.out.println("Dans OCRcontroller propertychange L80");
         this.facade.setToTranslate((String) evt.getNewValue());
         this.facade.translate();
+    }
+    public String getCurrentImageURL() {
+        return this.facade.getCurrentImageURL();
     }
 }
