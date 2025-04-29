@@ -28,17 +28,6 @@ public class User {
     }
 
     public List<String> getImagesToScan() {
-<<<<<<< HEAD
-=======
-        /*
-        List<Path> images = new ArrayList<>();
-        for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
-            images.add(Paths.get(translation.originalFileName()));
-        }
-        return images;
-
-         */
->>>>>>> translation_fix
         return FileUtils.getImagesToScan();
     }
 
