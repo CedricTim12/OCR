@@ -75,22 +75,24 @@ public class FileUtils {
         }
         return null;
     }
-    public static List<String> getLanguageNames(List<LanguageDto> languages) {
-        List<String> languageNames = new ArrayList<>();
-        for (LanguageDto language : languages) {
-            languageNames.add(language.name());
-        }
-        return languageNames;
-    }
+
 
     public static void setImagesFolder(String imagesFolder) {
-        //todo: checks
+        //todo: checks?
         FileUtils.imagesFolder = imagesFolder;
     }
 
     public static void setTranslationsFolder(String translationsFolder) {
         //todo: checks
         FileUtils.translationsFolder = translationsFolder;
+    }
+
+    public static String getImagesFolder() {
+        return imagesFolder;
+    }
+
+    public static String getTranslationsFolder() {
+        return translationsFolder;
     }
 
     public static boolean isFolderFound(String path) {

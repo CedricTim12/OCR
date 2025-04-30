@@ -6,8 +6,10 @@ import be.he2b.esi.traductionocr.utils.FileUtils;
 import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Facade {
@@ -92,5 +94,29 @@ public class Facade {
 
     public String getImage(String file){
         return FileUtils.getImage(file).toAbsolutePath().toString();
+    }
+
+    public List<String> getLanguageNames(List<LanguageDto> languages) {
+        List<String> languageNames = new ArrayList<>();
+        for (LanguageDto language : languages) {
+            languageNames.add(language.name());
+        }
+        return languageNames;
+    }
+
+    public void updateImagesFolder(String path){
+        FileUtils.setImagesFolder(path);
+    }
+
+    public void updateTranslationsFolder(String path){
+        FileUtils.setTranslationsFolder(path);
+    }
+
+    public File getImagesFolder() {
+        return new File(FileUtils.getImagesFolder());
+    }
+
+    public File getTranslationsFolder() {
+        return new File(FileUtils.getTranslationsFolder());
     }
 }

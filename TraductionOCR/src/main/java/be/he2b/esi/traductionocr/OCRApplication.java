@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr;
 
+import be.he2b.esi.traductionocr.controller.FXController;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -22,29 +23,42 @@ public class OCRApplication extends Application {
     @FXML
     private Button buttonBack;
 
-    private static Scene scene;
+    private Scene scene;
 
-    private static FXMLLoader loader;
+    private FXMLLoader loader;
+
+    private Stage stage;
 
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("login"));
+
+        FXController controller = loader.getController();
+        controller.setApp(this);
+
+        this.stage = stage;
         stage.setScene(scene);
         stage.show();
 
     }
 
-    public static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
+    public void setRoot(String fxml) throws IOException {
+        this.scene.setRoot(loadFXML(fxml));
+        FXController controller = loader.getController();
+        controller.setApp(this);
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
+    private Parent loadFXML(String fxml) throws IOException {
         loader = new FXMLLoader(OCRApplication.class.getResource(fxml + "View.fxml"));
         return loader.load();
     }
 
-    public static Object getController() {
+    public Object getController() {
         return loader.getController();
+    }
+
+    public Stage getStage(){
+        return this.stage;
     }
 
 

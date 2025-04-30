@@ -4,6 +4,7 @@ import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
 import be.he2b.esi.traductionocr.utils.FileUtils;
+import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -11,18 +12,23 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.DirectoryChooser;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Path;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
-    private OCRController controller = new OCRController(this);
-    private LanguageDao languageDao = new LanguageDao();
+    private final OCRController controller = new OCRController(this);
+    private final LanguageDao languageDao = new LanguageDao();
+
+    private OCRApplication app;
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
@@ -30,8 +36,8 @@ public class FXController implements PropertyChangeListener {
         Platform.runLater(()-> {
             this.buttonTranslate.setDisable(false);
         try {
-            OCRApplication.setRoot("result");
-            FXController newController = (FXController) OCRApplication.getController();
+            app.setRoot("result");
+            FXController newController = (FXController) this.app.getController();
             newController.labelScanned.setText(this.controller.getToTranslate());
             newController.labelTranslation.setText(evt.getNewValue().toString());
             newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
@@ -53,7 +59,7 @@ public class FXController implements PropertyChangeListener {
         this.choiceLangTranslate.setValue(Languages.FRENCH);
          */
         List<LanguageDto> languages = languageDao.findAll();
-        List<String> languagesNames = FileUtils.getLanguageNames(languages);
+        List<String> languagesNames = controller.getLanguageNames(languages);
 
         this.choiceLangFrom.getItems().setAll(languagesNames);
         this.choiceLangFrom.setValue(languagesNames.get(0));
@@ -65,6 +71,10 @@ public class FXController implements PropertyChangeListener {
         this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
     }
 
+    public void setApp(OCRApplication app){
+        this.app = app;
+    }
+
     //Vue login
     @FXML
     private TextField textFieldLogin;
@@ -72,7 +82,7 @@ public class FXController implements PropertyChangeListener {
     @FXML
     protected void login() {
         try {
-            OCRApplication.setRoot("mainMenu");
+            app.setRoot("mainMenu");
         } catch (IOException e) {
             // todo: afficher erreur quelque part sur la page login?
         }
@@ -131,6 +141,34 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
+    @FXML
+    private void changeImagesFolder(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setInitialDirectory(this.controller.getImagesFolder());
+        chooser.setTitle("Sélectionner un nouveau dossier pour les images");
+        File selectedDir = chooser.showDialog(this.app.getStage());
+        if (selectedDir != null) {
+            this.controller.updateImagesFolder(selectedDir.toPath().toString());
+            //Abosulte path? Or suppose the app doesn't move folder?
+        }
+    }
+
+    private void updateWorkingDirectory (Path path){
+
+    }
+
+    @FXML
+    private void changeTranslationsFolder(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setInitialDirectory(this.controller.getTranslationsFolder());
+        chooser.setTitle("Sélectionner un nouveau dossier pour les traductions");
+        File selectedDir = chooser.showDialog(this.app.getStage());
+        if (selectedDir != null) {
+            this.controller.updateTranslationsFolder(selectedDir.toPath().toString());
+            //Abosulte path? Or suppose the app doesn't move folder?
+        }
+    }
+
     //Vue Result
 
     @FXML
@@ -154,7 +192,7 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private void buttonBack(){
         try {
-            OCRApplication.setRoot("mainMenu");
+            app.setRoot("mainMenu");
         } catch (IOException e) {
             throw new RuntimeException(e);
             //todo
@@ -164,7 +202,7 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private void backToLogin(){
         try{
-            OCRApplication.setRoot("login");
+            app.setRoot("login");
         }catch (IOException e){
             throw new RuntimeException(e);
             //todo

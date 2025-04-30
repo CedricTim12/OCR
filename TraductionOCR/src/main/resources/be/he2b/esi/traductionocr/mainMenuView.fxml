@@ -75,6 +75,8 @@
             <Label layoutX="387.0" layoutY="14.0" prefHeight="17.0" prefWidth="42.0" text="Aperçu" />
             <ImageView fx:id="imagePreview" fitHeight="150.0" fitWidth="200.0" layoutX="308.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true" />
             <Button layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onAction="#backToLogin" text="Retour au Login" />
+            <Button layoutX="72.0" layoutY="179.0" mnemonicParsing="false" onAction="#changeImagesFolder" text="Changer dossier images" />
+            <Button layoutX="72.0" layoutY="398.0" mnemonicParsing="false" onAction="#changeTranslationsFolder" text="Changer dossier traductions" />
       </children>
     </AnchorPane>
   </children>

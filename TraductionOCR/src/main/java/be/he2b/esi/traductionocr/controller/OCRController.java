@@ -7,7 +7,9 @@ import be.he2b.esi.traductionocr.utils.Languages;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
@@ -93,5 +95,24 @@ public class OCRController implements PropertyChangeListener{
 
     public String getImage(String file){
         return this.facade.getImage(file);
+    }
+
+    public List<String> getLanguageNames(List<LanguageDto> languages) {
+        return this.facade.getLanguageNames(languages);
+    }
+
+    public void updateImagesFolder(String path){
+        this.facade.updateImagesFolder(path);
+    }
+    public void updateTranslationsFolder(String path){
+        this.facade.updateTranslationsFolder(path);
+    }
+
+    public File getImagesFolder() {
+        return this.facade.getImagesFolder();
+    }
+
+    public File getTranslationsFolder() {
+        return this.facade.getTranslationsFolder();
     }
 }
