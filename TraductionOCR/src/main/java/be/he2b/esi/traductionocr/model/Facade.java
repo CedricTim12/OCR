@@ -3,12 +3,14 @@ package be.he2b.esi.traductionocr.model;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
-import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.nio.file.Path;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.FileSystemException;
+import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,16 +19,18 @@ public class Facade {
     private final Translation translation;
     private final User user;
 
-    private final TraductionRepository traductionRepository = new TraductionRepository();
-
 
     //User
     public Facade(PropertyChangeListener observerController, PropertyChangeListener observerFX) {
-        this.scanner = new OCRScanner();
+        try {
+            this.scanner = new OCRScanner();
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException("Could not instantiate ORCScanner due to error with data directory" + e.getMessage());
+        }
         this.scanner.addObserver(observerController);
         this.translation = new Translation();
         this.translation.addObserver(observerFX);
-        this.user = new User(traductionRepository);
+        this.user = new User(new TraductionRepository());
     }
 
     public void login (String name){
@@ -35,7 +39,11 @@ public class Facade {
 
     public void saveTranslation(String name, String path, String translation){
         this.user.saveTranslation(name, path);
-        FileUtils.writeTo(translation, name);
+        try {
+            FileUtils.writeTo(translation, name);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not save translation", e.getCause());
+        }
     }
 
     public List<String> getTranslations(){
@@ -43,7 +51,11 @@ public class Facade {
     }
 
     public List<String> getImagesToScan(){
-        return this.user.getImagesToScan();
+        try {
+            return this.user.getImagesToScan();
+        } catch (IOException e) {
+            throw new RuntimeException("Could not get images", e.getCause());
+        }
     }
 
     // Translation
@@ -73,7 +85,7 @@ public class Facade {
         try {
             this.scanner.setFileToScan(imageName);
         } catch (FileNotFoundException e) {
-            throw new RuntimeException("Cannot set file to scan: " + e);
+            throw new RuntimeException("Cannot set file to scan" + e);
         }
     }
 
@@ -105,11 +117,19 @@ public class Facade {
     }
 
     public void updateImagesFolder(String path){
-        FileUtils.setImagesFolder(path + "/");
+        try {
+            FileUtils.setImagesFolder(path + "/");
+        } catch (FileSystemException e) {
+            throw new RuntimeException("Cannot update images folder", e.getCause());
+        }
     }
 
     public void updateTranslationsFolder(String path){
-        FileUtils.setTranslationsFolder(path + "/");
+        try {
+            FileUtils.setTranslationsFolder(path + "/");
+        } catch (NotDirectoryException e) {
+            throw new RuntimeException("Could not update translations folder", e.getCause());
+        }
     }
 
     public File getImagesFolder() {

@@ -2,14 +2,11 @@ package be.he2b.esi.traductionocr.controller;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.model.Facade;
-import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.File;
-import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{

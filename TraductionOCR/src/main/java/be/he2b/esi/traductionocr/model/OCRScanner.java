@@ -2,17 +2,14 @@ package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.utils.FileUtils;
-import be.he2b.esi.traductionocr.utils.Languages;
 import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.nio.file.FileSystems;
+import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 
 public class OCRScanner extends Thread {
@@ -20,7 +17,7 @@ public class OCRScanner extends Thread {
     private final Tesseract tesseract;
     private final PropertyChangeSupport observable;
 
-    public OCRScanner() {
+    public OCRScanner() throws URISyntaxException {
         this.observable = new PropertyChangeSupport(this);
         this.tesseract = new Tesseract();
         String dataDirectory = FileUtils.getTraineddataDirectory();

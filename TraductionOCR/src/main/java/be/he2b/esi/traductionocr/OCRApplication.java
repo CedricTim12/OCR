@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
@@ -30,8 +31,12 @@ public class OCRApplication extends Application {
     private Stage stage;
 
     @Override
-    public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("login"));
+    public void start(Stage stage) {
+        try {
+            scene = new Scene(loadFXML("login"));
+        } catch (IOException e) {
+            showErrorDialog(e.getMessage());
+        }
 
         FXController controller = loader.getController();
         controller.setApp(this);
@@ -42,8 +47,12 @@ public class OCRApplication extends Application {
 
     }
 
-    public void setRoot(String fxml) throws IOException {
-        this.scene.setRoot(loadFXML(fxml));
+    public void setRoot(String fxml) {
+        try {
+            this.scene.setRoot(loadFXML(fxml));
+        } catch (IOException e) {
+            showErrorDialog(e.getMessage());
+        }
         FXController controller = loader.getController();
         controller.setApp(this);
     }
@@ -59,6 +68,13 @@ public class OCRApplication extends Application {
 
     public Stage getStage(){
         return this.stage;
+    }
+
+    public void showErrorDialog(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 

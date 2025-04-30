@@ -76,16 +76,21 @@ public class TraductionRepository {
         int generatedId = translatedFileDao.saveTranslatedFile(file);
         if (generatedId != -1) {
             fileCache.put(generatedId, file);
+            return generatedId;
         }
-        return generatedId;
+        else
+            throw new RepositoryException("Could not save file");
+
     }
 
     public int saveUser(UserDto user) {
         int generatedId = userDao.save(user);
         if (generatedId != -1) {
             userCache.put(generatedId, new UserDto(generatedId, user.name()));
+            return generatedId;
         }
-        return generatedId;
+        else
+            throw new RepositoryException("Could not save user");
     }
 
     public void deleteFile(int id) {

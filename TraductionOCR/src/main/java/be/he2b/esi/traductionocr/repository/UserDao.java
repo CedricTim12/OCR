@@ -16,6 +16,10 @@ public class UserDao {
         this.connection = Objects.requireNonNull(connection, "Connexion requise");
     }
 
+    /**
+     * Returns a list of all users
+     * @return users: List<UserDto>
+     */
     List<UserDto> findAll() {
         List<UserDto> users = new ArrayList<>();
         String sql = "SELECT * FROM users";
@@ -33,7 +37,11 @@ public class UserDao {
         return users;
     }
 
-
+    /**
+     * Return the user found with given id
+     * @param id : int
+     * @return Optional<UserDto>
+     */
     Optional<UserDto> findById(int id) {
         String sql = """
                 SELECT

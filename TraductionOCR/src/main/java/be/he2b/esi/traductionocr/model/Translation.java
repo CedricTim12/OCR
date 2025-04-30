@@ -11,7 +11,6 @@ import com.google.gson.Gson;
 
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
-import be.he2b.esi.traductionocr.utils.Languages;
 import org.json.JSONObject;
 
 //lecto api key NYAA33K-SC4MEVB-NVMX8KP-08SVMXY

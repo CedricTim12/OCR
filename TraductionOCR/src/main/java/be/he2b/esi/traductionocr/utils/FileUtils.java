@@ -5,6 +5,7 @@ import be.he2b.esi.traductionocr.model.OCRScanner;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URISyntaxException;
 import java.nio.file.*;
 import java.util.ArrayList;
@@ -21,37 +22,23 @@ public class FileUtils {
         return new File(imagesFolder + fileName).exists();
     }
 
-    public static void writeTo(String results, String name) {
+    public static void writeTo(String results, String name) throws IOException{
         Path filePath = new File(translationsFolder + name).toPath().toAbsolutePath();
-        try {
-            Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
     }
 
-    public static String getTraineddataDirectory() {
-        try {
-            return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Le dossier 'data' est introuvable dans le classpath.");
-        }
+    public static String getTraineddataDirectory() throws URISyntaxException {
+        return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
     }
 
     public static String getTranslation(String name) {
         return Paths.get(translationsFolder + "/" + name).toString();
+        //todo: unused?
     }
 
-    public static List<String> getImagesToScan() {
+    public static List<String> getImagesToScan() throws IOException {
         List<String> images = new ArrayList<>();
         File folder = Paths.get(imagesFolder).toFile();;
-//        try {
-//            folder = Paths.get(imagesFolder).toFile();
-//        }catch (InvalidPathException e){
-//            //todo
-//            System.out.println("Images folder not found");
-//            return null;
-//        }
         if (folder.isDirectory()) {
             File[] files = folder.listFiles();
             if (files != null) {
@@ -59,12 +46,10 @@ public class FileUtils {
                     images.add((file.getName()));
                 }
             } else {
-                //todo
-                System.out.println("Could not list files in the directory.");
+                throw new IOException("Could not list files in the images directory.");
             }
         } else {
-            //todo
-            System.out.println("The folder is either null or not a directory.");
+            throw new IOException("Images folder is not a folder");
         }
         return images;
     }
@@ -77,15 +62,19 @@ public class FileUtils {
     }
 
 
-    public static void setImagesFolder(String imagesFolder) {
-        //todo: checks?
-        FileUtils.imagesFolder = imagesFolder;
+    public static void setImagesFolder(String imagesFolder) throws FileSystemException {
+        if (isFolderFound(imagesFolder))
+            FileUtils.imagesFolder = imagesFolder;
+        else
+            throw new NotDirectoryException("Cannot set image folder to: " + imagesFolder);
     }
 
-    public static void setTranslationsFolder(String translationsFolder) {
-        //todo: checks
-        FileUtils.translationsFolder = translationsFolder;
-    }
+    public static void setTranslationsFolder(String translationsFolder) throws NotDirectoryException {
+        if (isFolderFound(translationsFolder))
+            FileUtils.translationsFolder = translationsFolder;
+        else
+            throw new NotDirectoryException("Cannot set translations folder to: " + translationsFolder);
+   }
 
     public static String getImagesFolder() {
         return imagesFolder;
@@ -96,9 +85,7 @@ public class FileUtils {
     }
 
     public static boolean isFolderFound(String path) {
-        //todo: check if found and error management
-        //todo: if not found, create or throw error?
-        return true;
+        return Paths.get(path).toFile().isDirectory();
     }
 
 }
