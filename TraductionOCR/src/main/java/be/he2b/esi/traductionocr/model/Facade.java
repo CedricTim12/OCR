@@ -105,11 +105,11 @@ public class Facade {
     }
 
     public void updateImagesFolder(String path){
-        FileUtils.setImagesFolder(path);
+        FileUtils.setImagesFolder(path + "/");
     }
 
     public void updateTranslationsFolder(String path){
-        FileUtils.setTranslationsFolder(path);
+        FileUtils.setTranslationsFolder(path + "/");
     }
 
     public File getImagesFolder() {
