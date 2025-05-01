@@ -3,25 +3,23 @@ package be.he2b.esi.traductionocr.controller;
 import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
-import be.he2b.esi.traductionocr.utils.FileUtils;
-import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.DirectoryChooser;
 
+import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URL;
-import java.nio.file.Path;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
@@ -73,7 +71,7 @@ public class FXController implements PropertyChangeListener {
     private TextField textFieldLogin;
 
     @FXML
-    protected void login() {
+    private void login() {
         try {
             this.controller.login(textFieldLogin.getText());
             app.setRoot("mainMenu");
@@ -100,8 +98,9 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private ImageView imagePreview = new ImageView();
 
+
     @FXML
-    protected void scanAndTranslate(){
+    private void scanAndTranslate(){
         try {
             this.buttonTranslate.setDisable(true);
             this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
@@ -145,10 +144,19 @@ public class FXController implements PropertyChangeListener {
         if (selectedDir != null) {
             try {
                 this.controller.updateImagesFolder(selectedDir.toPath().toString());
-                //Abosulte path? Or suppose the app doesn't move folder?
+                //todo: Abosulte path? Or suppose the app doesn't move folder?
             }catch (RuntimeException e){
                 app.showErrorDialog(e.getMessage());
             }
+        }
+    }
+
+    @FXML
+    private void openImagesFolder(){
+        try {
+            Desktop.getDesktop().open(new File(this.controller.getImagesFolder().toURI()));
+        } catch (IOException e) {
+            app.showErrorDialog(e.getMessage());
         }
     }
 
@@ -164,6 +172,15 @@ public class FXController implements PropertyChangeListener {
             }catch (RuntimeException e){
                 app.showErrorDialog(e.getMessage());
             }
+        }
+    }
+
+    @FXML
+    private void openTranslationsFolder(){
+        try {
+            Desktop.getDesktop().open(new File(this.controller.getTranslationsFolder().toURI()));
+        } catch (IOException e) {
+            app.showErrorDialog(e.getMessage());
         }
     }
 
