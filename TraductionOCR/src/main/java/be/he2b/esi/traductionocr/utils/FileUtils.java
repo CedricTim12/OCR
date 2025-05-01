@@ -22,13 +22,25 @@ public class FileUtils {
     }
 
     public static void writeTo(String results, String name) {
-        Path filePath = new File(translationsFolder + name).toPath().toAbsolutePath();
+        Path filePath = new File(translationsFolder + name+".txt").toPath().toAbsolutePath();
         try {
-            Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
+            Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (FileAlreadyExistsException e) {
+            throw new RuntimeException("Un fichier avec ce nom existe déjà : " + name, e);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Erreur lors de l'écriture du fichier : " + name, e);
         }
     }
+
+    public static void deleteFile(String fileName) {
+        Path filePath = new File(translationsFolder + fileName).toPath().toAbsolutePath();
+        try {
+            Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur lors de l'écriture du fichier : " , e);
+        }
+    }
+
 
     public static String getTraineddataDirectory() {
         try {
@@ -44,7 +56,8 @@ public class FileUtils {
 
     public static List<String> getImagesToScan() {
         List<String> images = new ArrayList<>();
-        File folder = Paths.get(imagesFolder).toFile();;
+        File folder = Paths.get(imagesFolder).toFile();
+        ;
 //        try {
 //            folder = Paths.get(imagesFolder).toFile();
 //        }catch (InvalidPathException e){
@@ -75,6 +88,7 @@ public class FileUtils {
         }
         return null;
     }
+
     public static List<String> getLanguageNames(List<LanguageDto> languages) {
         List<String> languageNames = new ArrayList<>();
         for (LanguageDto language : languages) {
@@ -82,5 +96,15 @@ public class FileUtils {
         }
         return languageNames;
     }
+
+    public static String readTranslationFile(String fileName) {
+        Path path = Paths.get("external-data", "translations", fileName + ".txt");
+        try {
+            return Files.readString(path);
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur de lecture du fichier traduit : " + path, e);
+        }
+    }
+
 
 }

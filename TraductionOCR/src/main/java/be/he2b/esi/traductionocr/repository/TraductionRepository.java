@@ -63,6 +63,15 @@ public class TraductionRepository {
         return new ArrayList<>(fileCache.values());
     }
 
+    public List<TranslatedFileDto> findFilesByUserId(int userId) {
+        return translatedFileDao.findAllFilesByUserId(userId);
+    }
+
+    public TranslatedFileDto findTranslatedFileByName(String name) {
+        return translatedFileDao.findTranslatedFileByName(name);
+    }
+
+
     public Optional<UserDto> findUserById(int id) {
         return Optional.ofNullable(userCache.get(id))
                 .or(() -> userDao.findById(id));

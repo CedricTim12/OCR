@@ -44,7 +44,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
+<VBox prefHeight="466.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -89,12 +89,13 @@
                   </AnchorPane>
               </content>
             </ScrollPane>
-            <Button layoutX="351.0" layoutY="317.0" mnemonicParsing="false" onAction="#openTranslation" text="Ouvrir" />
+            <Button layoutX="339.0" layoutY="317.0" mnemonicParsing="false" onAction="#openTranslation" prefHeight="25.0" prefWidth="72.0" text="Ouvrir" />
             <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
             <Label layoutX="106.0" layoutY="240.0" text="Traductions sauvées" />
             <Label layoutX="343.0" layoutY="56.0" text="Traduction" />
             <Label layoutX="346.0" layoutY="88.0" text="De: " />
             <ChoiceBox fx:id="choiceLangFrom" layoutX="406.0" layoutY="84.0" prefWidth="150.0" />
+            <Button layoutX="340.0" layoutY="353.0" mnemonicParsing="false" onAction="#deleteTranslation" text="Supprimer" />
       </children>
     </AnchorPane>
   </children>

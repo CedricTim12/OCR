@@ -43,6 +43,32 @@ public class TranslatedFileDao {
         return Optional.empty();
     }
 
+    public List<TranslatedFileDto> findAllFilesByUserId(int userId) {
+        String query = "SELECT * FROM TranslatedFiles WHERE user_id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+            List<TranslatedFileDto> files = new ArrayList<>();
+            while (rs.next()) {
+                files.add(mapRowToFile(rs));
+            }
+            return files;
+        } catch (SQLException e) {
+            throw new RepositoryException("Erreur lors de la récupération des fichiers de l'utilisateur", e);
+        }
+    }
+
+    public TranslatedFileDto findTranslatedFileByName(String fileName) {
+        String query = "SELECT * FROM TranslatedFiles WHERE name = ?";
+        try( PreparedStatement stmt = connection.prepareStatement(query)){
+            stmt.setString(1, fileName);
+            ResultSet rs = stmt.executeQuery();
+            return mapRowToFile(rs);
+        } catch (SQLException e){
+            throw new RepositoryException("findTranslatedFileByName error", e);
+        }
+    }
+
     public int saveTranslatedFile(TranslatedFileDto file) {
 //        try {
             if (file.name() == null || file.name().trim().isEmpty()) {
@@ -53,13 +79,6 @@ public class TranslatedFileDao {
                 throw new IllegalArgumentException("Le nom du fichier contient des caractères interdits.");
             }
 
-
-            boolean alreadyExists = fileNameExists(file.name());
-
-            if (alreadyExists) {
-                throw new RuntimeException("Un fichier avec ce nom existe déjà.");
-            }
-            else
                 return insertTranslatedFile(file);
 
 //            boolean alreadyExists = existsById(file.id());
@@ -161,4 +180,5 @@ public class TranslatedFileDao {
     private TranslatedFileDto mapRowToFile(ResultSet rs) throws SQLException {
         return new TranslatedFileDto(rs.getInt("id"), rs.getInt("user_id"), rs.getString("name"), rs.getString("originalImage"));
     }
+
 }

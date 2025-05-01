@@ -2,6 +2,7 @@ package be.he2b.esi.traductionocr.controller;
 
 import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import javafx.application.Platform;
@@ -16,30 +17,32 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
     private OCRController controller = new OCRController(this);
     private LanguageDao languageDao = new LanguageDao();
+    private static int userId;
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
         System.out.println("FXController: propertyChange L22");
-        Platform.runLater(()-> {
+        Platform.runLater(() -> {
             this.buttonTranslate.setDisable(false);
-        try {
-            OCRApplication.setRoot("result");
-            FXController newController = (FXController) OCRApplication.getController();
-            newController.labelScanned.setText(this.controller.getToTranslate());
-            newController.labelTranslation.setText(evt.getNewValue().toString());
-            newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-            // todo: afficher erreur quelque part? Erreur possible??
-        }
+            try {
+                OCRApplication.setRoot("result");
+                FXController newController = (FXController) OCRApplication.getController();
+                newController.labelScanned.setText(this.controller.getToTranslate());
+                newController.labelTranslation.setText(evt.getNewValue().toString());
+                newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+                // todo: afficher erreur quelque part? Erreur possible??
+            }
         });
 
-            //todo: Platform.runlater?
+        //todo: Platform.runlater?
 
     }
 
@@ -60,7 +63,7 @@ public class FXController implements PropertyChangeListener {
 
 
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
-        this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
+        this.listViewTranslations.getItems().setAll(this.controller.getTranslations(userId));
     }
 
     //Vue login
@@ -69,12 +72,13 @@ public class FXController implements PropertyChangeListener {
 
     @FXML
     protected void login() {
+        this.controller.login(textFieldLogin.getText());
+        userId = controller.getUserId();
         try {
             OCRApplication.setRoot("mainMenu");
         } catch (IOException e) {
             // todo: afficher erreur quelque part sur la page login?
         }
-        this.controller.login(textFieldLogin.getText());
     }
 
     //Vue Main
@@ -94,7 +98,7 @@ public class FXController implements PropertyChangeListener {
     private Button buttonTranslate;
 
     @FXML
-    protected void scanAndTranslate(){
+    protected void scanAndTranslate() {
         this.buttonTranslate.setDisable(true);
         this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
         String selectedOriginName = choiceLangFrom.getValue();
@@ -112,6 +116,46 @@ public class FXController implements PropertyChangeListener {
 
     @FXML
     protected void openTranslation() {
+        String selectedName = listViewTranslations.getSelectionModel().getSelectedItem();
+        if (selectedName == null) {
+            return;
+        }
+        String trueName = userId + "_" + selectedName;
+        TranslatedFileDto selectedFile = controller.getTranslationByName(trueName);
+        if (selectedFile == null) {
+            return;
+        }
+
+        String imagePath = selectedFile.originalImage();
+        String translatedText = FileUtils.readTranslationFile(selectedName);
+
+        try {
+            OCRApplication.setRoot("result");
+            FXController newController = (FXController) OCRApplication.getController();
+
+            newController.labelScanned.setText("");
+            newController.labelTranslation.setText(translatedText);
+
+            newController.imageScanned.setImage(new Image(new FileInputStream(imagePath)));
+
+
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur lors du chargement de la page de résultat", e);
+        }
+    }
+
+    @FXML
+    protected void deleteTranslation() {
+        String selectedName = listViewTranslations.getSelectionModel().getSelectedItem();
+        if (selectedName == null) {
+            return;
+        }
+
+        String trueName = userId + "_" + selectedName;
+
+        controller.deleteTranslation(trueName);
+        FileUtils.deleteFile(selectedName+".txt");
+        listViewTranslations.getItems().remove(selectedName);
 
     }
 
@@ -131,12 +175,17 @@ public class FXController implements PropertyChangeListener {
     private ImageView imageScanned = new ImageView();
 
     @FXML
-    private void saveTranslation(){
-        this.controller.saveTranslation(this.textFileFileName.getText(), this.controller.getCurrentImageURL(), this.labelTranslation.getText());
+    private void saveTranslation() {
+        this.controller.saveTranslation(
+                this.textFileFileName.getText(),
+                this.controller.getCurrentImageURL(),
+                this.labelTranslation.getText(),
+                userId
+        );
     }
 
     @FXML
-    private void buttonBack(){
+    private void buttonBack() {
         try {
             OCRApplication.setRoot("mainMenu");
         } catch (IOException e) {
