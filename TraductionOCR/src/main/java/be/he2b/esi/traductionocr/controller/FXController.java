@@ -25,10 +25,10 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
-    private final OCRController controller = new OCRController(this);
-    private final LanguageDao languageDao = new LanguageDao();
-
     private OCRApplication app;
+    private OCRController controller = new OCRController(this);
+    private LanguageDao languageDao = new LanguageDao();
+    private static int userId;
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
