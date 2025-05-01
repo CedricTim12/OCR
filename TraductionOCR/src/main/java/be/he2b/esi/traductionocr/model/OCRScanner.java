@@ -33,7 +33,7 @@ public class OCRScanner extends Thread {
     }
 
     public boolean isFileFound(String imageName){
-        return FileUtils.isFileFound(imageName);
+        return FileUtils.isImageFound(imageName);
     }
 
     public void addObserver(PropertyChangeListener observer){
@@ -44,12 +44,8 @@ public class OCRScanner extends Thread {
         try {
             String results = tesseract.doOCR(this.fileToScan.toFile());
             observable.firePropertyChange("resultOCR", null, results);
-            System.out.println("Après propertychange de OCRScanner L48");
-            //view.printResult("Scan en cours...\nRésultat sauvegardé dans : " + externalPath.getFileName());
-
         } catch (TesseractException e) {
-            System.out.println("Erreur OCR: " + e.getMessage());
-            //view.printError("Erreur lors de l'OCR: " + e.getMessage());
+            throw new RuntimeException("Erreur lors de l'exécution de l'OCR", e.getCause());
         }
 
     }

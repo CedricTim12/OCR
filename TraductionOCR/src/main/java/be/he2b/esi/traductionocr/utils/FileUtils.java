@@ -1,34 +1,33 @@
 package be.he2b.esi.traductionocr.utils;
 
-import be.he2b.esi.traductionocr.dto.LanguageDto;
-import be.he2b.esi.traductionocr.model.OCRScanner;
-
 import java.io.File;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URISyntaxException;
 import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 public class FileUtils {
-    static String imagesFolder = "./external-data/images/";
-    static String translationsFolder = "./external-data/translations/";
+    private static String imagesFolder = "./external-data/images/";
+    private static String translationsFolder = "./external-data/translations/";
 
 
-    public static boolean isFileFound(String fileName) {
+
+    public static boolean isImageFound(String fileName) {
         return new File(imagesFolder + fileName).exists();
     }
 
     public static void writeTo(String results, String name) throws IOException{
-        Path filePath = new File(translationsFolder + name).toPath().toAbsolutePath();
+        Path filePath = new File(translationsFolder + name + ".txt").toPath().toAbsolutePath();
         Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
     }
 
     public static String getTraineddataDirectory() throws URISyntaxException {
         return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
+    }
+
+    public static boolean isTrainedDataFound(String lang) throws URISyntaxException{
+        return new File(getTraineddataDirectory() + "/" + lang + ".trainedData").exists();
     }
 
     public static String getTranslation(String name) {
@@ -55,7 +54,7 @@ public class FileUtils {
     }
 
     public static Path getImage(String file) {
-        if (isFileFound(file)) {
+        if (isImageFound(file)) {
             return Paths.get(imagesFolder + file);
         }
         return null;
@@ -86,6 +85,10 @@ public class FileUtils {
 
     public static boolean isFolderFound(String path) {
         return Paths.get(path).toFile().isDirectory();
+    }
+
+    public static void downloadOCRLanguage(String lang){
+        //todo: appel curl
     }
 
 }

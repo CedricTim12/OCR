@@ -112,4 +112,8 @@ public class OCRController implements PropertyChangeListener{
     public File getTranslationsFolder() {
         return this.facade.getTranslationsFolder();
     }
+
+    public boolean isTrainedDataFound(String lang){
+        return this.facade.isTrainedDataFound(lang);
+    }
 }

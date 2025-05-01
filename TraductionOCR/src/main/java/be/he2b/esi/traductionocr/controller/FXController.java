@@ -85,9 +85,9 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private ListView<String> listViewImagestoTranslate = new ListView<>();
     @FXML
-    private ChoiceBox<String> choiceLangFrom = new ChoiceBox<>();
+    private ComboBox<String> choiceLangFrom = new ComboBox<>();
     @FXML
-    private ChoiceBox<String> choiceLangTranslate = new ChoiceBox<>();
+    private ComboBox<String> choiceLangTranslate = new ComboBox<>();
 
     @FXML
     private ListView<String> listViewTranslations = new ListView<>();
@@ -102,19 +102,22 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private void scanAndTranslate(){
         try {
-            this.buttonTranslate.setDisable(true);
-            this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
             String selectedOriginName = choiceLangFrom.getValue();
             String selectedDestName = choiceLangTranslate.getValue();
-
             LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
             LanguageDto destLang = languageDao.findByName(selectedDestName).orElseThrow();
 
-            this.controller.setLangOCR(originLang);
-            this.controller.runOCR();
-
-            this.controller.setOrigin(originLang);
-            this.controller.setDest(destLang);
+            if(this.controller.isTrainedDataFound(originLang.ocrName())) {
+                this.buttonTranslate.setDisable(true);
+                this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+                this.controller.setLangOCR(originLang);
+                this.controller.runOCR();
+                this.controller.setOrigin(originLang);
+                this.controller.setDest(destLang);
+            }
+            else{
+                app.showErrorDialogAndDownloadLanguage(originLang.name());
+            }
         }catch (RuntimeException e){
             app.showErrorDialog(e.getMessage());
         }
@@ -218,6 +221,17 @@ public class FXController implements PropertyChangeListener {
         app.setRoot("login");
     }
 
+    @FXML
+    private void checkOCRLang(){
+        String selectedOriginName = choiceLangFrom.getValue();
+        LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
+        try {
+            if (!this.controller.isTrainedDataFound(originLang.ocrName()))
+                app.showErrorDialogAndDownloadLanguage(originLang.name());
+        }catch (RuntimeException e){
+            app.showErrorDialog(e.getMessage());
+        }
+    }
 
 
 

@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -16,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class OCRApplication extends Application {
     @FXML
@@ -75,6 +77,16 @@ public class OCRApplication extends Application {
         alert.setTitle("Error");
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void showErrorDialogAndDownloadLanguage(String lang){
+        Alert alert = new Alert(Alert.AlertType.ERROR, lang + " non trouvée. Télécharger automatiquement ?", ButtonType.YES, ButtonType.NO);
+        alert.setTitle("Langue non trouvée localement");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.YES) {
+            //todo: vérifier internet
+            //todo: télécharger
+        }
     }
 
 
