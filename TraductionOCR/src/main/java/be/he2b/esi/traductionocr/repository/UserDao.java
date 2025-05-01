@@ -100,7 +100,7 @@ public class UserDao {
         } catch (SQLException e) {
             throw new RepositoryException("Sauvegarde impossible", e);
         }
-        return updatedRows;
+        return updatedRows; // Retourne le nombre de lignes affectées
     }
 
     public int save(UserDto user) {
@@ -108,32 +108,23 @@ public class UserDao {
             throw new IllegalArgumentException("Le nom de l'utilisateur ne peut pas être vide.");
         }
 
-        Optional<UserDto> existing = findByName(user.name());
-        if (existing.isPresent()) {
-            return existing.get().id();
-        }
-
-        if (user.id() > 0 && findById(user.id()).isPresent()) {
-            if (update(user) > 0) {
-                return user.id();
-            }
-        }
-
-        return insert(user);
-    }
-
-    public Optional<UserDto> findByName(String name) {
-        String sql = "SELECT * FROM users WHERE name = UPPER(?)";
+        int result = -1;
+        String sql = "SELECT COUNT(*) FROM users WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, name);
+            stmt.setInt(1, user.id());
             ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return Optional.of(new UserDto(rs.getInt("id"), rs.getString("name")));
+            boolean found = rs.next() && rs.getInt(1) > 0;
+            if (found) {
+                if (this.update(user) > 0) {
+                    result = user.id();
+                }
+            } else {
+                result = this.insert(user);
             }
+            return result;
         } catch (SQLException e) {
-            throw new RepositoryException("Recherche par nom impossible", e);
+            throw new RepositoryException("Recherche impossible", e);
         }
-        return Optional.empty();
     }
 
     public void delete(int id) {

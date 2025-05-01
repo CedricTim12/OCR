@@ -2,7 +2,6 @@ package be.he2b.esi.traductionocr.controller;
 
 import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
-import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import javafx.application.Application;
@@ -23,13 +22,11 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
-    private OCRController controller = new OCRController(this);
-    private LanguageDao languageDao = new LanguageDao();
-    private static int userId;
+    private final OCRController controller = new OCRController(this);
+    private final LanguageDao languageDao = new LanguageDao();
 
     private OCRApplication app;
 
@@ -71,7 +68,7 @@ public class FXController implements PropertyChangeListener {
 
 
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
-        this.listViewTranslations.getItems().setAll(this.controller.getTranslations(userId));
+        this.listViewTranslations.getItems().setAll(this.controller.getTranslations());
     }
 
     public void setApp(OCRApplication app){
@@ -84,16 +81,12 @@ public class FXController implements PropertyChangeListener {
 
     @FXML
     protected void login() {
-
-        this.controller.login(textFieldLogin.getText());
-        userId = controller.getUserId();
         try {
             app.setRoot("mainMenu");
         } catch (IOException e) {
             // todo: afficher erreur quelque part sur la page login?
         }
         this.controller.login(textFieldLogin.getText());
-        System.out.println(controller.getUserId());
     }
 
     //Vue Main
@@ -116,7 +109,7 @@ public class FXController implements PropertyChangeListener {
     private ImageView imagePreview = new ImageView();
 
     @FXML
-    protected void scanAndTranslate() {
+    protected void scanAndTranslate(){
         this.buttonTranslate.setDisable(true);
         this.controller.setFileToScan(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
         String selectedOriginName = choiceLangFrom.getValue();
@@ -134,47 +127,46 @@ public class FXController implements PropertyChangeListener {
 
     @FXML
     protected void openTranslation() {
-        String selectedName = listViewTranslations.getSelectionModel().getSelectedItem();
-        if (selectedName == null) {
-            return;
-        }
-        String trueName = userId + "_" + selectedName;
-        TranslatedFileDto selectedFile = controller.getTranslationByName(trueName);
-        if (selectedFile == null) {
-            return;
-        }
 
-        String imagePath = selectedFile.originalImage();
-        String translatedText = FileUtils.readTranslationFile(selectedName);
+    }
 
+    @FXML
+    private void loadPreview(){
+        String path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
         try {
-            app.setRoot("result");
-            FXController newController = (FXController) app.getController();
-
-            newController.labelScanned.setText("");
-            newController.labelTranslation.setText(translatedText);
-
-            newController.imageScanned.setImage(new Image(new FileInputStream(imagePath)));
-
-
-        } catch (IOException e) {
-            throw new RuntimeException("Erreur lors du chargement de la page de résultat", e);
+            this.imagePreview.setImage(new Image(new FileInputStream(path)));
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+            //todo: message d'erreur affiché sur l'UI (pas popup)
         }
     }
 
     @FXML
-    protected void deleteTranslation() {
-        String selectedName = listViewTranslations.getSelectionModel().getSelectedItem();
-        if (selectedName == null) {
-            return;
+    private void changeImagesFolder(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setInitialDirectory(this.controller.getImagesFolder());
+        chooser.setTitle("Sélectionner un nouveau dossier pour les images");
+        File selectedDir = chooser.showDialog(this.app.getStage());
+        if (selectedDir != null) {
+            this.controller.updateImagesFolder(selectedDir.toPath().toString());
+            //Abosulte path? Or suppose the app doesn't move folder?
         }
+    }
 
-        String trueName = userId + "_" + selectedName;
+    private void updateWorkingDirectory (Path path){
 
-        controller.deleteTranslation(trueName);
-        FileUtils.deleteFile(selectedName+".txt");
-        listViewTranslations.getItems().remove(selectedName);
+    }
 
+    @FXML
+    private void changeTranslationsFolder(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setInitialDirectory(this.controller.getTranslationsFolder());
+        chooser.setTitle("Sélectionner un nouveau dossier pour les traductions");
+        File selectedDir = chooser.showDialog(this.app.getStage());
+        if (selectedDir != null) {
+            this.controller.updateTranslationsFolder(selectedDir.toPath().toString());
+            //Abosulte path? Or suppose the app doesn't move folder?
+        }
     }
 
     //Vue Result
@@ -194,12 +186,7 @@ public class FXController implements PropertyChangeListener {
 
     @FXML
     private void saveTranslation(){
-        this.controller.saveTranslation(
-                this.textFileFileName.getText(),
-                this.controller.getCurrentImageURL(),
-                this.labelTranslation.getText(),
-                userId
-        );
+        this.controller.saveTranslation(this.textFileFileName.getText(), this.controller.getCurrentImageURL(), this.labelTranslation.getText());
     }
 
     @FXML
@@ -207,6 +194,16 @@ public class FXController implements PropertyChangeListener {
         try {
             app.setRoot("mainMenu");
         } catch (IOException e) {
+            throw new RuntimeException(e);
+            //todo
+        }
+    }
+
+    @FXML
+    private void backToLogin(){
+        try{
+            app.setRoot("login");
+        }catch (IOException e){
             throw new RuntimeException(e);
             //todo
         }
