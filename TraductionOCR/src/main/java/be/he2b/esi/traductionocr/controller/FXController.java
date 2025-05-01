@@ -23,7 +23,7 @@ import java.util.List;
 public class FXController implements PropertyChangeListener {
     private OCRController controller = new OCRController(this);
     private LanguageDao languageDao = new LanguageDao();
-    private static int userId;
+    private static int userId; 
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
