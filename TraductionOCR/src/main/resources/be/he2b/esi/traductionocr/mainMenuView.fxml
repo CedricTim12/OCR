@@ -41,7 +41,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="494.0" prefWidth="889.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
+<VBox prefHeight="494.0" prefWidth="889.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
   <children>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="494.0" prefWidth="889.0">
       <children>
@@ -66,7 +66,7 @@
                   </AnchorPane>
               </content>
             </ScrollPane>
-            <Button layoutX="351.0" layoutY="317.0" mnemonicParsing="false" onAction="#openTranslation" text="Ouvrir" />
+            <Button layoutX="351.0" layoutY="317.0" mnemonicParsing="false" onAction="#openTranslation" prefHeight="25.0" prefWidth="72.0" text="Ouvrir" />
             <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
             <Label layoutX="106.0" layoutY="240.0" text="Traductions sauvées" />
             <Label layoutX="601.0" layoutY="41.0" text="Traduction" />
@@ -77,6 +77,7 @@
             <Button layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onAction="#backToLogin" text="Retour au Login" />
             <Button layoutX="72.0" layoutY="179.0" mnemonicParsing="false" onAction="#changeImagesFolder" text="Changer dossier images" />
             <Button layoutX="72.0" layoutY="398.0" mnemonicParsing="false" onAction="#changeTranslationsFolder" text="Changer dossier traductions" />
+            <Button layoutX="351.0" layoutY="367.0" mnemonicParsing="false" onAction="#deleteTranslation" text="Supprimer" />
       </children>
     </AnchorPane>
   </children>

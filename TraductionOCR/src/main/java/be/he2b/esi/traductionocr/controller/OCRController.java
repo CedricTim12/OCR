@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.controller;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.model.Facade;
 import be.he2b.esi.traductionocr.utils.Languages;
 
@@ -36,12 +37,16 @@ public class OCRController implements PropertyChangeListener{
         return this.facade.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String path, String translation){
-        this.facade.saveTranslation(name, path, translation);
+    public void saveTranslation(String name, String path, String translation, int id){
+        this.facade.saveTranslation(name, path, translation, id);
     }
 
-    public List<String> getTranslations(){
-        return this.facade.getTranslations();
+    public List<String> getTranslations(int id){
+        return this.facade.getTranslations(id);
+    }
+
+    public int getUserId(){
+        return facade.getUserId();
     }
 
     public List<String> getImagesToScan(){
@@ -65,9 +70,20 @@ public class OCRController implements PropertyChangeListener{
         //todo: Unused?
     }
 
+    public void deleteTranslation(String name){
+        facade.deleteTranslationByName(name);
+    }
+
+
     public String getToTranslate(){
         return this.facade.getToTranslate();
     }
+
+    public TranslatedFileDto getTranslationByName(String name) {
+        return facade.getTranslationByName(name);
+    }
+
+
 
     //OCR
 

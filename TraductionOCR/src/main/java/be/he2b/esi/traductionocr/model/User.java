@@ -19,10 +19,15 @@ public class User {
         this.traductionRepository = traductionRepository;
     }
 
-    public List<String> getTranslations() {
+    public List<String> getTranslations(int id) {
         List<String> translations = new ArrayList<>();
-        for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
-            translations.add(translation.originalImage());
+        for (TranslatedFileDto translation : traductionRepository.findFilesByUserId(id)) {
+            String fullName = translation.name();
+            int underscoreIndex = fullName.indexOf('_');
+            String displayName = (underscoreIndex != -1)
+                    ? fullName.substring(underscoreIndex + 1)
+                    : fullName;
+            translations.add(displayName);
         }
         return translations;
     }
@@ -31,10 +36,11 @@ public class User {
         return FileUtils.getImagesToScan();
     }
 
-    public void saveTranslation(String name, String path){
-        TranslatedFileDto translatedFileDto = new TranslatedFileDto(null, this.id, name, path);
+    public void saveTranslation(String name, String path, int userId){
+        TranslatedFileDto translatedFileDto = new TranslatedFileDto(null, userId, userId+"_"+name, path);
         traductionRepository.saveFile(translatedFileDto);
     }
+
 
     public void login(String name) {
         if (name == null || name.isEmpty()) {

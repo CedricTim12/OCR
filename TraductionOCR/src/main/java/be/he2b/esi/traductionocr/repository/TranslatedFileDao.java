@@ -42,6 +42,33 @@ public class TranslatedFileDao {
         }
         return Optional.empty();
     }
+    public List<TranslatedFileDto> findAllFilesByUserId(int userId) {
+        String query = "SELECT * FROM TranslatedFiles WHERE user_id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+            List<TranslatedFileDto> files = new ArrayList<>();
+            while (rs.next()) {
+                files.add(mapRowToFile(rs));
+            }
+            return files;
+        } catch (SQLException e) {
+            throw new RepositoryException("Erreur lors de la récupération des fichiers de l'utilisateur", e);
+        }
+    }
+
+
+    public TranslatedFileDto findTranslatedFileByName(String fileName) {
+        String query = "SELECT * FROM TranslatedFiles WHERE name = ?";
+        try( PreparedStatement stmt = connection.prepareStatement(query)){
+            stmt.setString(1, fileName);
+            ResultSet rs = stmt.executeQuery();
+            return mapRowToFile(rs);
+        } catch (SQLException e){
+            throw new RepositoryException("findTranslatedFileByName error", e);
+        }
+    }
+
 
     public int saveTranslatedFile(TranslatedFileDto file) {
 //        try {
