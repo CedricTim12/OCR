@@ -1,7 +1,6 @@
 package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
-import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import be.he2b.esi.traductionocr.utils.Languages;
@@ -34,13 +33,13 @@ public class Facade {
         this.user.login(name);
     }
 
-    public void saveTranslation(String name, String path, String translation, int id){
-        this.user.saveTranslation(name, path, id);
+    public void saveTranslation(String name, String path, String translation){
+        this.user.saveTranslation(name, path);
         FileUtils.writeTo(translation, name);
     }
 
-    public List<String> getTranslations(int id){
-        return this.user.getTranslations(id);
+    public List<String> getTranslations(){
+        return this.user.getTranslations();
     }
 
     public List<String> getImagesToScan(){
@@ -68,16 +67,6 @@ public class Facade {
         this.translation.start();
     }
 
-    public TranslatedFileDto getTranslationByName(String name) {
-        return traductionRepository.findTranslatedFileByName(name);
-    }
-
-    public void deleteTranslationByName(String name) {
-        TranslatedFileDto translatedFileDto = traductionRepository.findTranslatedFileByName(name);
-
-        traductionRepository.deleteFile(translatedFileDto.id());
-    }
-
     //OCR
 
     public void setFileToScan(String imageName){
@@ -102,12 +91,6 @@ public class Facade {
     public String getCurrentImageURL() {
         return this.scanner.getImageURL();
     }
-
-    public int getUserId(){
-        return user.getId();
-    }
-
-
 
     public String getImage(String file){
         return FileUtils.getImage(file).toAbsolutePath().toString();
