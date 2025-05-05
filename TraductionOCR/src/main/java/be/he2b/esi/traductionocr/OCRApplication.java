@@ -62,6 +62,12 @@ public class OCRApplication extends Application {
         controller.setApp(this);
     }
 
+    /**
+     * Load a new fxml scene
+     * @param fxml the name of a fxml file minus the prefix View.fxml
+     * @return T the loaded object hierarchy
+     * @throws IOException thrown by FXMLLoader.load()
+     */
     private Parent loadFXML(String fxml) throws IOException {
         loader = new FXMLLoader(OCRApplication.class.getResource(fxml + "View.fxml"));
         return loader.load();
@@ -75,6 +81,10 @@ public class OCRApplication extends Application {
         return this.stage;
     }
 
+    /**
+     * Show an dialog of type Alert.ERROR with message in parameter and "Error" as title
+     * @param message String. The message to show on the Alert dialog
+     */
     public void showErrorDialog(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
@@ -82,10 +92,20 @@ public class OCRApplication extends Application {
         alert.showAndWait();
     }
 
+    /**
+     * Show an dialog of type Alert.CONFIRMATION with message in parameter and "Error" as title
+     * @param message String. The message to show on the Alert dialog
+     */
     public void showConfirmDialog(String message) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.OK);
         alert.showAndWait();
     }
+
+    /**
+     * Show an dialog of type Alert.ERROR with the trained data's language that was not found locally
+     * Also offers the option to automatically download the trained data automatically
+     * @param lang String. The name of the language, usually LanguageDto.name
+     */
     public void showErrorDialogAndDownloadLanguage(String lang){
         Alert alert = new Alert(Alert.AlertType.ERROR, lang + " non trouvée. Télécharger automatiquement ?", ButtonType.YES, ButtonType.NO);
         alert.setTitle("Langue non trouvée localement");
@@ -102,7 +122,7 @@ public class OCRApplication extends Application {
             Task<Void> downloadTask = new Task<>() {
                 @Override
                 protected Void call() {
-                    controller.downloadLanguage(lang);
+                    controller.downloadLanguage();
                     return null;
                 }
 

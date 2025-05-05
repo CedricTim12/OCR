@@ -10,7 +10,7 @@ import java.io.File;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
-    private Facade facade;
+    private final Facade facade;
     private final PropertyChangeSupport observable;
 
 
@@ -117,7 +117,7 @@ public class OCRController implements PropertyChangeListener{
         return this.facade.isTrainedDataFound(lang);
     }
 
-    public boolean downloadLanguage (String lang){
-        return this.facade.downloadLanguage(lang);
+    public void downloadLanguage (String lang){
+        this.facade.downloadLanguage(lang);
     }
 }

@@ -35,6 +35,10 @@ public class Translation extends Thread {
         observable.addPropertyChangeListener(observer);
     }
 
+    /**
+     * Translates the scanned texts and returns the translation to the observer through FirePropertyChange
+     * under propertyName : "Translation"
+     */
     public void translate() {
         Gson gson = new Gson();
         String escapedText = gson.toJson(this.toTranslate);

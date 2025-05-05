@@ -6,8 +6,6 @@ import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 
 import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -24,8 +22,7 @@ public class User {
         List<String> translations = new ArrayList<>();
         for (TranslatedFileDto translation : traductionRepository.findFileById(this.id).stream().toList()) {
             translations.add(translation.originalImage());
-            //todo: erreur possible?
-        }
+       }
         return translations;
     }
 
@@ -60,7 +57,4 @@ public class User {
     public int getId() {
         return id;
     }
-
-    //todo: faire en sorte que quand il enregistre un fichier le nom c'est username_+nomfichier
-    // et a l'affichage enlever la première
 }

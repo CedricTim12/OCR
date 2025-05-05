@@ -61,7 +61,7 @@ public class FileUtils {
     }
 
 
-    public static void setImagesFolder(String imagesFolder) throws FileSystemException {
+    public static void setImagesFolder(String imagesFolder) throws NotDirectoryException {
         if (isFolderFound(imagesFolder))
             FileUtils.imagesFolder = imagesFolder;
         else
@@ -87,8 +87,14 @@ public class FileUtils {
         return Paths.get(path).toFile().isDirectory();
     }
 
-    public static boolean downloadOCRLanguage(String lang) throws IOException, URISyntaxException {
-        //         * download_url	"https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/afr.traineddata"
+    /**
+     * Downloads the trained data associated to given language
+     * @param lang String. Can be found under ocrName in the LanguageDto
+     * @throws IOException thrown by OkHttpClient.newCall(), InputStream.readAllBytes(), and FileOutputStream.write()
+     * @throws URISyntaxException thrown by FileUtils.getTraineddataDirectory()
+     */
+    public static void downloadOCRLanguage(String lang) throws IOException, URISyntaxException {
+        // Example download url: https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/afr.traineddata
         OkHttpClient client = new OkHttpClient();
         Request request = new Request.Builder()
                 .url(BASE_URL + lang + ".traineddata")
@@ -103,7 +109,6 @@ public class FileUtils {
                 FileOutputStream out = new FileOutputStream(trainedData)) {
                 byte[] buffer = in.readAllBytes();
                 out.write(buffer);
-                return true;
             }
         }
     }

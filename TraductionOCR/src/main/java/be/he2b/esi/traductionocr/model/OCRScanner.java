@@ -24,6 +24,11 @@ public class OCRScanner extends Thread {
         tesseract.setDatapath(dataDirectory);
     }
 
+    /**
+     * Sets the image file to be scanned by the OCR scanner
+     * @param imageName String. Name, with extension, of the image file
+     * @throws FileNotFoundException if the file cannot be found in the image folder
+     */
     public void setFileToScan(String imageName) throws FileNotFoundException {
         if(isFileFound(imageName)){
            fileToScan = FileUtils.getImage(imageName);
@@ -40,9 +45,13 @@ public class OCRScanner extends Thread {
         observable.addPropertyChangeListener(observer);
     }
 
+    /**
+     * Starts the OCR scan on the currently set image file. Fires a property change to observers with result of the scan
+     * @throws RuntimeException After having caught a possible TesseractException from scanning the image
+     */
     public void run() {
         try {
-            String results = tesseract.doOCR(this.fileToScan.toFile());
+            String results = tesseract.doOCR(fileToScan.toFile());
             observable.firePropertyChange("resultOCR", null, results);
         } catch (TesseractException e) {
             throw new RuntimeException("Erreur lors de l'exécution de l'OCR", e.getCause());

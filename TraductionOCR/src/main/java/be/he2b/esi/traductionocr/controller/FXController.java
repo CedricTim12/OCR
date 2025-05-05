@@ -33,19 +33,16 @@ public class FXController implements PropertyChangeListener {
         System.out.println("FXController: propertyChange L22");
         Platform.runLater(()-> {
             this.buttonTranslate.setDisable(false);
-        try {
             app.setRoot("result");
             FXController newController = (FXController) this.app.getController();
-            newController.labelScanned.setText(this.controller.getToTranslate());
-            newController.labelTranslation.setText(evt.getNewValue().toString());
-            newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
-        } catch (IOException e) {
-            app.showErrorDialog(e.getMessage());
-        }
+                newController.labelScanned.setText(this.controller.getToTranslate());
+                newController.labelTranslation.setText(evt.getNewValue().toString());
+                try {
+                    newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
+                } catch (FileNotFoundException e) {
+                    throw new RuntimeException(e);
+                }
         });
-
-            //todo: Platform.runlater?
-
     }
 
     public void initialize() {
@@ -70,6 +67,9 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private TextField textFieldLogin;
 
+    /**
+     * Logs the user and changes the scene to the main menu
+     */
     @FXML
     private void login() {
         try {
@@ -98,7 +98,10 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private ImageView imagePreview = new ImageView();
 
-
+    /**
+     * Gathers all necessary information (origin and destination languages) and scans the image for text which is then
+     * translated
+     */
     @FXML
     private void scanAndTranslate(){
         try {
@@ -128,6 +131,9 @@ public class FXController implements PropertyChangeListener {
 
     }
 
+    /**
+     * Loads the image in a window to be shown to the user
+     */
     @FXML
     private void loadPreview(){
         String path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
@@ -138,6 +144,9 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Adapts the image folder to user's choice
+     */
     @FXML
     private void changeImagesFolder(){
         DirectoryChooser chooser = new DirectoryChooser();
@@ -153,6 +162,9 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Opens the current image folder using the user's default file browser
+     */
     @FXML
     private void openImagesFolder(){
         try {
@@ -162,6 +174,9 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Adapts the translation folder to user's choice
+     */
     @FXML
     private void changeTranslationsFolder(){
         DirectoryChooser chooser = new DirectoryChooser();
@@ -177,6 +192,9 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Opens the current translations folder using the user's default file browser
+     */
     @FXML
     private void openTranslationsFolder(){
         try {
@@ -201,6 +219,9 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private ImageView imageScanned = new ImageView();
 
+    /**
+     * After an image has been scanned and translated, saves the translation to a file named by the user
+     */
     @FXML
     private void saveTranslation(){
         try {
@@ -220,6 +241,9 @@ public class FXController implements PropertyChangeListener {
         app.setRoot("login");
     }
 
+    /**
+     * Checks if the trained data for the selected language is available locally and offers the possibility to download it
+     */
     @FXML
     private void checkOCRLang(){
         String selectedOriginName = choiceLangFrom.getValue();
@@ -232,14 +256,16 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
-    public boolean downloadLanguage (String lang){
+    /**
+     * Downloads the trained data for the currently selected language
+     */
+    public void downloadLanguage (){
         String selectedOriginName = choiceLangFrom.getValue();
         LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
         try {
-            return this.controller.downloadLanguage(originLang.ocrName());
+            this.controller.downloadLanguage(originLang.ocrName());
         }catch (RuntimeException e){
             app.showErrorDialog(e.getMessage());
-            return false;
         }
     }
 

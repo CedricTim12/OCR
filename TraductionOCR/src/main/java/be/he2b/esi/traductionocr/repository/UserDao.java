@@ -18,7 +18,7 @@ public class UserDao {
 
     /**
      * Returns a list of all users
-     * @return users: List<UserDto>
+     * @return List<UserDto>
      */
     List<UserDto> findAll() {
         List<UserDto> users = new ArrayList<>();
