@@ -36,10 +36,6 @@ public class Translation extends Thread {
     }
 
     public void translate() {
-        System.out.println("toTranslate: " + this.toTranslate);
-        System.out.println("origin: " + this.origin);
-        System.out.println("dest: " + this.dest);
-
         Gson gson = new Gson();
         String escapedText = gson.toJson(this.toTranslate);
         String escapedFrom = gson.toJson(this.origin.lectoName());
@@ -53,7 +49,11 @@ public class Translation extends Thread {
 
         HttpClient client = HttpClient.newHttpClient();
 
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://api.lecto.ai/v1/translate/text")).header("Content-Type", "application/json").header("Accept", "application/json").header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY").POST(HttpRequest.BodyPublishers.ofString(jsonBody)).build();
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://api.lecto.ai/v1/translate/text"))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY")
+                .POST(HttpRequest.BodyPublishers.ofString(jsonBody)).build();
 
         HttpResponse<String> response = null;
         try {

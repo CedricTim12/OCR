@@ -2,6 +2,8 @@ package be.he2b.esi.traductionocr;
 
 import be.he2b.esi.traductionocr.controller.FXController;
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,6 +16,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -79,13 +82,50 @@ public class OCRApplication extends Application {
         alert.showAndWait();
     }
 
+    public void showConfirmDialog(String message) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.OK);
+        alert.showAndWait();
+    }
     public void showErrorDialogAndDownloadLanguage(String lang){
         Alert alert = new Alert(Alert.AlertType.ERROR, lang + " non trouvée. Télécharger automatiquement ?", ButtonType.YES, ButtonType.NO);
         alert.setTitle("Langue non trouvée localement");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.YES) {
-            //todo: vérifier internet
-            //todo: télécharger
+            FXController controller = this.loader.getController();
+            Alert alertWait = new Alert(Alert.AlertType.NONE, "Téléchargement en cours");
+            alertWait.initModality(Modality.APPLICATION_MODAL);
+            alertWait.setResult(ButtonType.OK); //Nécessaire sinon la fenêtre ne se ferme pas (Alert à besoin d'un résultat)
+
+
+            Platform.runLater(alertWait::show);
+
+            Task<Void> downloadTask = new Task<>() {
+                @Override
+                protected Void call() {
+                    controller.downloadLanguage(lang);
+                    return null;
+                }
+
+                @Override
+                protected void succeeded() {
+                    Platform.runLater(() -> {
+                        alertWait.hide();
+                        showConfirmDialog("Téléchargement terminé");
+                    });
+                }
+
+                @Override
+                protected void failed() {
+                    Platform.runLater(() -> {
+                        alertWait.hide();
+                        showErrorDialog("Le téléchargement a échoué : " + getException().getMessage());
+                    });
+                }
+            };
+
+            Thread t = new Thread(downloadTask);
+            t.setDaemon(true);
+            t.start();
         }
     }
 
@@ -96,17 +136,10 @@ public class OCRApplication extends Application {
     }
 }
 
-//todo: fenetre alerte si fichier traduction pas présent. Dans l'alerte: proposer de télécharger
-//todo: anglais par défaut pour langue d'origine, détection par la suite avec une bibliothèque
-// TODO:verifier la présence des trained data et l'installer si manquant
 
-//todo: preview de l'image dans main?
-//todo: set custom images and translation folder?
 
 //todo: fix User. The added lines to the translatedfiles tables don't get a user_id
 
-//todo: lors du chargement d'une traduction, vérifier que le fichier existe.
 //todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
-//todo: afficher nom de la traduction et pas le chemin complet
 
-//todo: enregistrer sous json teste original et traduction
+//todo: enregistrer sous json teste original et traduction?

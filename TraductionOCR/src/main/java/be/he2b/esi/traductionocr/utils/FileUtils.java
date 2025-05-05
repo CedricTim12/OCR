@@ -1,7 +1,8 @@
 package be.he2b.esi.traductionocr.utils;
 
-import java.io.File;
-import java.io.IOException;
+import okhttp3.*;
+
+import java.io.*;
 import java.net.URISyntaxException;
 import java.nio.file.*;
 import java.util.ArrayList;
@@ -10,8 +11,7 @@ import java.util.List;
 public class FileUtils {
     private static String imagesFolder = "./external-data/images/";
     private static String translationsFolder = "./external-data/translations/";
-
-
+    private static final String BASE_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/";
 
     public static boolean isImageFound(String fileName) {
         return new File(imagesFolder + fileName).exists();
@@ -87,8 +87,26 @@ public class FileUtils {
         return Paths.get(path).toFile().isDirectory();
     }
 
-    public static void downloadOCRLanguage(String lang){
-        //todo: appel curl
+    public static boolean downloadOCRLanguage(String lang) throws IOException, URISyntaxException {
+        //         * download_url	"https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/afr.traineddata"
+        OkHttpClient client = new OkHttpClient();
+        Request request = new Request.Builder()
+                .url(BASE_URL + lang + ".traineddata")
+                .build();
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("Unexpected code " + response);
+            }
+            File trainedData = new File( FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
+            System.out.println("New file: " + FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
+            try (InputStream in = response.body().byteStream();
+                FileOutputStream out = new FileOutputStream(trainedData)) {
+                byte[] buffer = in.readAllBytes();
+                out.write(buffer);
+                return true;
+            }
+        }
     }
+
 
 }

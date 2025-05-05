@@ -147,7 +147,6 @@ public class FXController implements PropertyChangeListener {
         if (selectedDir != null) {
             try {
                 this.controller.updateImagesFolder(selectedDir.toPath().toString());
-                //todo: Abosulte path? Or suppose the app doesn't move folder?
             }catch (RuntimeException e){
                 app.showErrorDialog(e.getMessage());
             }
@@ -230,6 +229,17 @@ public class FXController implements PropertyChangeListener {
                 app.showErrorDialogAndDownloadLanguage(originLang.name());
         }catch (RuntimeException e){
             app.showErrorDialog(e.getMessage());
+        }
+    }
+
+    public boolean downloadLanguage (String lang){
+        String selectedOriginName = choiceLangFrom.getValue();
+        LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
+        try {
+            return this.controller.downloadLanguage(originLang.ocrName());
+        }catch (RuntimeException e){
+            app.showErrorDialog(e.getMessage());
+            return false;
         }
     }
 
