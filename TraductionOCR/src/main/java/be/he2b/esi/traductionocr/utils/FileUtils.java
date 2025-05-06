@@ -182,7 +182,6 @@ public class FileUtils {
                 throw new IOException("Unexpected code " + response);
             }
             File trainedData = new File( FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
-            System.out.println("New file: " + FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
             try (InputStream in = response.body().byteStream();
                 FileOutputStream out = new FileOutputStream(trainedData)) {
                 byte[] buffer = in.readAllBytes();

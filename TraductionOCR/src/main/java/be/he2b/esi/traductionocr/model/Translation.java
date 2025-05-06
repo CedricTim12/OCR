@@ -66,7 +66,6 @@ public class Translation extends Thread {
             throw new HTTPException("Error translation API", e);
         }
         JSONObject jo = new JSONObject(response.body());
-        System.out.println(jo);
         String translation = jo.getJSONArray("translations").getJSONObject(0).getJSONArray("translated").get(0).toString();
         observable.firePropertyChange("Translation", null, translation);
     }

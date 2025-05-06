@@ -33,7 +33,6 @@ public class FXController implements PropertyChangeListener {
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        System.out.println("FXController: propertyChange L22");
         Platform.runLater(()-> {
             this.buttonTranslate.setDisable(false);
             app.setRoot("result");
@@ -162,9 +161,6 @@ public class FXController implements PropertyChangeListener {
 
     }
 
-    /**
-     * Loads the image in a window to be shown to the user
-     */
     @FXML
     protected void deleteTranslation() {
         String selectedName = listViewTranslations.getSelectionModel().getSelectedItem();
@@ -185,10 +181,17 @@ public class FXController implements PropertyChangeListener {
 
     }
 
-
+    /**
+     * Loads the image in a window to be shown to the user
+     */
     @FXML
     private void loadPreview(){
-        String path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+        Object obj = this.listViewImagestoTranslate.getSelectionModel().getSelectedItem();
+        String path;
+        if(obj != null)
+             path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+        else
+            return;
         try {
             this.imagePreview.setImage(new Image(new FileInputStream(path)));
         } catch (FileNotFoundException e) {
