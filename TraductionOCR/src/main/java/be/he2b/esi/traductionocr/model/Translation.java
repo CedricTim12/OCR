@@ -52,7 +52,7 @@ public class Translation extends Thread {
                 "  \"from\": " + escapedFrom + "\n" +
                 "}";
 
-        HttpClient client = HttpClient.newHttpClient();
+        HttpClient client = createHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://api.lecto.ai/v1/translate/text")).header("Content-Type", "application/json").header("Accept", "application/json").header("X-API-Key", "NYAA33K-SC4MEVB-NVMX8KP-08SVMXY").POST(HttpRequest.BodyPublishers.ofString(jsonBody)).build();
 
@@ -83,6 +83,11 @@ public class Translation extends Thread {
     public String getToTranslate() {
         return toTranslate;
     }
+
+    protected HttpClient createHttpClient() {
+        return HttpClient.newHttpClient();
+    }
+
 
     @Override
     public void run() {

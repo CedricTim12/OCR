@@ -15,7 +15,6 @@ public enum Languages {
         this.ocrName = ocrName;
         this.lectoName = lectoName;
     }
-    //TODO: transformer en table
 }
 
 

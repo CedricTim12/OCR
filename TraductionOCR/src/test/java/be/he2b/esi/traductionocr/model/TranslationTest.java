@@ -1,70 +1,97 @@
 package be.he2b.esi.traductionocr.model;
 
-import be.he2b.esi.traductionocr.utils.Languages;
-import org.json.JSONObject;
+import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.repository.LanguageDao;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import java.io.IOException;
+import java.net.http.*;
+import java.util.concurrent.atomic.AtomicReference;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class TranslationTest {
+public class TranslationTest {
+
+    private Translation translation;
+    private LanguageDto french;
+    private LanguageDto english;
+
+    @BeforeEach
+    void setUp() {
+        translation = new Translation();
+        french = new LanguageDao().findByName("français").orElseThrow();
+        english = new LanguageDao().findByName("anglais").orElseThrow();
+    }
 
     @Test
-    void translate_shouldNotifyListenerWithExpectedResult() throws Exception {
-        // Mock HTTP response
-        String mockJsonResponse = """
-                {
-                    "translations": [{
-                        "translated": ["Bonjour"]
-                    }]
-                }
-                """;
+    void testTranslationSuccess() throws Exception {
+        translation.setToTranslate("Bonjour");
+        translation.setOrigin(french);
+        translation.setDest(english);
 
-        @SuppressWarnings("unchecked") HttpResponse<String> mockResponse = mock(HttpResponse.class);
-        when(mockResponse.body()).thenReturn(mockJsonResponse);
-
-        HttpClient mockClient = mock(HttpClient.class);
-        when(mockClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockResponse);
-
-        class TestableTranslation extends Translation {
-            public TestableTranslation(String text, Languages origin, Languages dest) {
-                super(text, origin, dest);
-            }
-
-            @Override
-            public void translate() {
-                try {
-                    HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://api.lecto.ai/v1/translate/text")).build();
-
-                    HttpResponse<String> response = mockClient.send(request, HttpResponse.BodyHandlers.ofString());
-                    String json = response.body();
-                    String result = new JSONObject(json).getJSONArray("translations").getJSONObject(0).getJSONArray("translated").getString(0);
-
-                    getObservable().firePropertyChange("Translation", result, null);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
-
-        TestableTranslation translation = new TestableTranslation("Hello", Languages.ENGLISH, Languages.FRENCH);
-
-        translation.addObserver(new PropertyChangeListener() {
-            @Override
-            public void propertyChange(PropertyChangeEvent evt) {
-                assertEquals("Translation", evt.getPropertyName());
-                assertEquals("Bonjour", evt.getOldValue());
+        AtomicReference<String> result = new AtomicReference<>();
+        translation.addObserver((PropertyChangeEvent evt) -> {
+            if ("Translation".equals(evt.getPropertyName())) {
+                result.set(evt.getNewValue().toString());
             }
         });
 
-        translation.run();
+        String fakeJson = """
+                {
+                  "translations": [
+                    {
+                      "translated": ["Hello"]
+                    }
+                  ]
+                }
+                """;
+
+        HttpClient mockClient = mock(HttpClient.class);
+        HttpResponse<String> mockResponse = mock(HttpResponse.class);
+        when(mockResponse.body()).thenReturn(fakeJson);
+        when(mockClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockResponse);
+
+        Translation spyTranslation = spy(translation);
+        doReturn(mockClient).when(spyTranslation).createHttpClient();
+
+        spyTranslation.translate();
+
+        assertEquals("Hello", result.get());
     }
 
+    @Test
+    void testTranslationThrowsIOException() throws Exception {
+        translation.setToTranslate("Bonjour");
+        translation.setOrigin(french);
+        translation.setDest(english);
+
+        HttpClient mockClient = mock(HttpClient.class);
+        when(mockClient.send(any(), any())).thenThrow(new IOException("Network error"));
+
+        Translation spyTranslation = spy(translation);
+        doReturn(mockClient).when(spyTranslation).createHttpClient();
+
+        HTTPException exception = assertThrows(HTTPException.class, spyTranslation::translate);
+        assertTrue(exception.getCause() instanceof IOException);
+    }
+
+    @Test
+    void testTranslationThrowsInterruptedException() throws Exception {
+        translation.setToTranslate("Bonjour");
+        translation.setOrigin(french);
+        translation.setDest(english);
+
+        HttpClient mockClient = mock(HttpClient.class);
+        when(mockClient.send(any(), any())).thenThrow(new InterruptedException("Interrupted"));
+
+        Translation spyTranslation = spy(translation);
+        doReturn(mockClient).when(spyTranslation).createHttpClient();
+
+        HTTPException exception = assertThrows(HTTPException.class, spyTranslation::translate);
+        assertTrue(exception.getCause() instanceof InterruptedException);
+    }
 }

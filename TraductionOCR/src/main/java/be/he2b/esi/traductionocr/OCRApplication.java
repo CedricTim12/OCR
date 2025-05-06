@@ -38,6 +38,9 @@ public class OCRApplication extends Application {
 
         this.stage = stage;
         stage.setScene(scene);
+        stage.setTitle("OCR Traduction");
+        stage.setWidth(900);
+        stage.setHeight(600);
         stage.show();
 
     }
@@ -57,10 +60,9 @@ public class OCRApplication extends Application {
         return loader.getController();
     }
 
-    public Stage getStage(){
+    public Stage getStage() {
         return this.stage;
     }
-
 
 
     public static void main(String[] args) {

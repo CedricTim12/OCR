@@ -7,13 +7,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * La classe {@code LanguageDao} gère l'accès aux données de la table {@code Languages}.
+ * Elle fournit des méthodes pour récupérer, insérer et rechercher des langues dans la base de données.
+ */
 public class LanguageDao {
     private final Connection connection;
 
+    /**
+     * Crée une instance de {@code LanguageDao} en établissant une connexion via {@link ConnectionManager}.
+     */
     public LanguageDao() {
         this.connection = ConnectionManager.getConnection();
     }
 
+    /**
+     * Récupère toutes les langues stockées dans la base de données.
+     *
+     * @return une liste de {@link LanguageDto} représentant les langues.
+     * @throws RepositoryException en cas d'erreur SQL.
+     */
     public List<LanguageDto> findAll() {
         List<LanguageDto> languages = new ArrayList<>();
         String sql = "SELECT * FROM Languages";
@@ -27,6 +40,13 @@ public class LanguageDao {
         return languages;
     }
 
+    /**
+     * Recherche une langue par son nom.
+     *
+     * @param name le nom de la langue recherchée.
+     * @return un {@link Optional} contenant la langue si elle existe, sinon vide.
+     * @throws RepositoryException en cas d'erreur SQL.
+     */
     public Optional<LanguageDto> findByName(String name) {
         String sql = "SELECT * FROM Languages WHERE name = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -42,6 +62,13 @@ public class LanguageDao {
         return Optional.empty();
     }
 
+    /**
+     * Recherche une langue par son identifiant.
+     *
+     * @param id l'identifiant de la langue.
+     * @return un {@link Optional} contenant la langue si elle existe, sinon vide.
+     * @throws RepositoryException en cas d'erreur SQL.
+     */
     public Optional<LanguageDto> findById(int id) {
         String sql = "SELECT * FROM Languages WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -57,6 +84,13 @@ public class LanguageDao {
         return Optional.empty();
     }
 
+    /**
+     * Insère une nouvelle langue dans la base de données.
+     *
+     * @param language l'objet {@link LanguageDto} à insérer.
+     * @return l'identifiant auto-généré de la langue insérée.
+     * @throws RepositoryException en cas d'erreur SQL ou d'échec de l'insertion.
+     */
     public int save(LanguageDto language) {
         String sql = "INSERT INTO Languages (name, ocrName, lectoName) VALUES (?, ?, ?)";
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -81,7 +115,13 @@ public class LanguageDao {
         }
     }
 
-
+    /**
+     * Convertit une ligne de {@link ResultSet} en objet {@link LanguageDto}.
+     *
+     * @param rs le résultat de la requête SQL.
+     * @return un objet {@link LanguageDto} correspondant à la ligne.
+     * @throws SQLException en cas de problème d'accès aux colonnes.
+     */
     private LanguageDto mapRowToLanguage(ResultSet rs) throws SQLException {
         return new LanguageDto(rs.getInt("id"), rs.getString("name"), rs.getString("ocrName"), rs.getString("lectoName"));
     }
