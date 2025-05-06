@@ -4,7 +4,6 @@ import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
-import be.he2b.esi.traductionocr.utils.FileUtils;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -42,7 +41,7 @@ public class FXController implements PropertyChangeListener {
                 try {
                     newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
                 } catch (FileNotFoundException e) {
-                    throw new RuntimeException(e);
+                    app.showErrorDialog(e.getMessage());
                 }
         });
     }
@@ -143,20 +142,17 @@ public class FXController implements PropertyChangeListener {
             return;
         }
 
+        String translatedText = this.controller.readTranslationFile(selectedName);
         String imagePath = selectedFile.originalImage();
-        app.setRoot("result");
-        FXController newController = (FXController) app.getController();
+
         try {
-            String translatedText = FileUtils.readTranslationFile(selectedName);
+            app.setRoot("result");
+            FXController newController = (FXController) app.getController();
             newController.labelTranslation.setText(translatedText);
-        }catch (IOException e){
-            throw new RuntimeException("Erreur de lecture du fichier traduit : ", e.getCause());
-        }
-        try {
             newController.imageScanned.setImage(new Image(new FileInputStream(imagePath)));
             newController.labelScanned.setText("");
         } catch (IOException e) {
-            throw new RuntimeException("Erreur lors du chargement de la page de résultat", e.getCause());
+            app.showErrorDialog(e.getMessage());
         }
 
     }
@@ -172,9 +168,9 @@ public class FXController implements PropertyChangeListener {
 
         controller.deleteTranslation(trueName);
         try {
-            FileUtils.deleteFile(selectedName+".txt");
-        }catch (IOException e){
-            throw new RuntimeException("Erreur lors de l'écriture du fichier :", e);
+            this.controller.deleteFile(selectedName+".txt");
+        }catch (RuntimeException e){
+            app.showErrorDialog(e.getMessage());
         }
 
         listViewTranslations.getItems().remove(selectedName);

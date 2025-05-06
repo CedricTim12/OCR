@@ -135,4 +135,11 @@ public class OCRController implements PropertyChangeListener{
     public void downloadLanguage (String lang){
         this.facade.downloadLanguage(lang);
     }
+
+    public String readTranslationFile(String fileName){
+        return this.facade.readTranslationFile(fileName);
+    }
+    public void deleteFile(String fileName) {
+        this.facade.deleteFile(fileName);
+    }
 }

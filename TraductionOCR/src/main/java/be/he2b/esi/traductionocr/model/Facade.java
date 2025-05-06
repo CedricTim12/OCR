@@ -10,8 +10,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.nio.file.FileSystemException;
-import java.nio.file.NotDirectoryException;
+import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -211,6 +210,24 @@ public class Facade {
             return FileUtils.isTrainedDataFound(lang);
         } catch (URISyntaxException e) {
             throw new RuntimeException("Erreur lors de l'ouverture du dossier ou fichier", e.getCause());
+        }
+    }
+
+    public String readTranslationFile(String fileName){
+        try {
+            return FileUtils.readTranslationFile(fileName);
+        }
+        catch (IOException e){
+            throw new RuntimeException("Erreur lors de la lecture de la traduction", e.getCause());
+        }
+    }
+
+    public void deleteFile(String fileName) {
+        try{
+            FileUtils.deleteFile(fileName);
+        }
+        catch (IOException e){
+            throw new RuntimeException("Erreur lors de la suppression du fichier: " + fileName, e.getCause());
         }
     }
 }
