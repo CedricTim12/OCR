@@ -1,114 +1,92 @@
 package be.he2b.esi.traductionocr.utils;
 
-import be.he2b.esi.traductionocr.dto.LanguageDto;
-import be.he2b.esi.traductionocr.model.OCRScanner;
+import okhttp3.*;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.net.URISyntaxException;
 import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 /**
- * Utilitaire pour les opérations de gestion de fichiers.
- * Fournit des méthodes pour lire, écrire, supprimer des fichiers et gérer les répertoires.
+ * File operation utilitary. Read, write, delete files and manages folders
  */
 public class FileUtils {
-    static String imagesFolder = "./external-data/images/";
-    static String translationsFolder = "./external-data/translations/";
+    private static String imagesFolder = "./external-data/images/";
+    private static String translationsFolder = "./external-data/translations/";
+    private static final String BASE_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/";
 
     /**
-     * Vérifie si un fichier existe dans le dossier des images.
-     *
-     * @param fileName le nom du fichier à vérifier
-     * @return true si le fichier existe, false sinon
+     * Checks if the file exists in the image folder
+     * @param fileName String. The name of the file
+     * @return true if file exists
      */
-    public static boolean isFileFound(String fileName) {
+    public static boolean isImageFound(String fileName) {
         return new File(imagesFolder + fileName).exists();
     }
 
     /**
-     * Écrit du contenu dans un fichier de traduction.
-     *
-     * @param results le contenu à écrire
-     * @param name le nom du fichier (sans extension)
-     * @throws RuntimeException si le fichier existe déjà ou en cas d'erreur d'écriture
+     * Writes translation content in specified file
+     * @param results the translation to write
+     * @param name the file name (no extension)
      */
-    public static void writeTo(String results, String name) {
-        Path filePath = new File(translationsFolder + name+".txt").toPath().toAbsolutePath();
-        try {
-            Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-        } catch (FileAlreadyExistsException e) {
-            throw new RuntimeException("Un fichier avec ce nom existe déjà : " + name, e);
-        } catch (IOException e) {
-            throw new RuntimeException("Erreur lors de l'écriture du fichier : " + name, e);
-        }
+    public static void writeTo(String results, String name) throws IOException{
+        Path filePath = new File(translationsFolder + name + ".txt").toPath().toAbsolutePath();
+        Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
     }
 
     /**
-     * Récupère le chemin du dossier contenant les données d'entraînement.
-     *
-     * @return le chemin absolu du dossier 'data'
-     * @throws IllegalArgumentException si le dossier 'data' est introuvable
+     * Returns the path of the folder containing all .traineddata files
+     * @return String. The path
      */
-    public static String getTraineddataDirectory() {
-        try {
-            return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Le dossier 'data' est introuvable dans le classpath.");
-        }
+    public static String getTraineddataDirectory() throws URISyntaxException {
+        return Paths.get(FileUtils.class.getClassLoader().getResource("data").toURI()).toString();
     }
 
     /**
-     * Supprime un fichier de traduction.
      *
-     * @param fileName le nom du fichier à supprimer
-     * @throws RuntimeException en cas d'erreur lors de la suppression
+     * @param lang String the name of the trained data language, respecting ISO 639-2 format
+     * @return true if the file was found
      */
-    public static void deleteFile(String fileName) {
+    public static boolean isTrainedDataFound(String lang) throws URISyntaxException{
+        return new File(getTraineddataDirectory() + "/" + lang + ".trainedData").exists();
+    }
+
+    /**
+     * Deletes a translation
+     * @param fileName the file to delete
+     */
+    public static void deleteFile(String fileName) throws IOException {
         Path filePath = new File(translationsFolder + fileName).toPath().toAbsolutePath();
-        try {
-            Files.deleteIfExists(filePath);
-        } catch (IOException e) {
-            throw new RuntimeException("Erreur lors de l'écriture du fichier : " , e);
-        }
+        Files.deleteIfExists(filePath);
     }
 
     /**
-     * Lit le contenu d'un fichier de traduction.
-     *
-     * @param fileName le nom du fichier (sans extension)
-     * @return le contenu du fichier
-     * @throws RuntimeException si le fichier n'existe pas ou en cas d'erreur de lecture
+     * Returns the content of a translated file
+     * @param fileName String. the name of the file (no extensions)
+     * @return String The content of the file
      */
-    public static String readTranslationFile(String fileName) {
+    public static String readTranslationFile(String fileName) throws IOException{
         Path path = Paths.get("external-data", "translations", fileName + ".txt");
-        try {
-            return Files.readString(path);
-        } catch (IOException e) {
-            throw new RuntimeException("Erreur de lecture du fichier traduit : " + path, e);
-        }
+        return Files.readString(path);
     }
 
     /**
-     * Récupère le chemin complet d'un fichier de traduction.
-     *
-     * @param name le nom du fichier
-     * @return le chemin absolu du fichier
+     * Returns the path of a translation file
+     * @param name String. The name of the file
+     * @return String the path of the file
      */
     public static String getTranslation(String name) {
         return Paths.get(translationsFolder + "/" + name).toString();
+        //todo: unused?
     }
 
+
     /**
-     * Récupère la liste des images disponibles pour le scan.
-     *
-     * @return une liste des noms de fichiers d'images
+     * Returns the list of available images to scan
+     * @return List<String>
      */
-    public static List<String> getImagesToScan() {
+    public static List<String> getImagesToScan() throws IOException {
         List<String> images = new ArrayList<>();
         File folder = Paths.get(imagesFolder).toFile();;
         if (folder.isDirectory()) {
@@ -118,70 +96,101 @@ public class FileUtils {
                     images.add((file.getName()));
                 }
             } else {
-                System.out.println("Could not list files in the directory.");
+                throw new IOException("Could not list files in the images directory.");
             }
         } else {
-            System.out.println("The folder is either null or not a directory.");
+            throw new IOException("Images folder is not a folder");
         }
         return images;
     }
 
     /**
-     * Récupère le chemin d'une image.
-     *
-     * @param file le nom du fichier image
-     * @return le Path de l'image, ou null si non trouvée
+     * Return the path of an image
+     * @param file String. The name of the image
+     * @return Path
      */
     public static Path getImage(String file) {
-        if (isFileFound(file)) {
+        if (isImageFound(file)) {
             return Paths.get(imagesFolder + file);
         }
         return null;
     }
 
     /**
-     * Définit le dossier des images.
-     *
-     * @param imagesFolder le chemin du dossier des images
+     * Sets the image folder to given one
+     * @param imagesFolder String. The path to new image folder.
      */
-    public static void setImagesFolder(String imagesFolder) {
-        FileUtils.imagesFolder = imagesFolder;
+    public static void setImagesFolder(String imagesFolder) throws NotDirectoryException {
+        if (isFolderFound(imagesFolder))
+            FileUtils.imagesFolder = imagesFolder;
+        else
+            throw new NotDirectoryException("Cannot set image folder to: " + imagesFolder);
     }
 
     /**
-     * Définit le dossier des traductions.
-     *
-     * @param translationsFolder le chemin du dossier des traductions
+     * Sets the translation folder
+     * @param translationsFolder String The path of the folder
      */
-    public static void setTranslationsFolder(String translationsFolder) {
-        FileUtils.translationsFolder = translationsFolder;
+    public static void setTranslationsFolder(String translationsFolder) throws NotDirectoryException {
+        if (isFolderFound(translationsFolder))
+            FileUtils.translationsFolder = translationsFolder;
+        else
+            throw new NotDirectoryException("Cannot set translations folder to: " + translationsFolder);
     }
 
+
     /**
-     * Récupère le chemin du dossier des images.
-     *
-     * @return le chemin actuel du dossier des images
+     * Returns the path of the image folder
+     * @return String
      */
     public static String getImagesFolder() {
         return imagesFolder;
     }
 
     /**
-     * Récupère le chemin du dossier des traductions.
-     *
-     * @return le chemin actuel du dossier des traductions
+     * Returns the path of the image folder
+     * @return String
      */
     public static String getTranslationsFolder() {
         return translationsFolder;
     }
 
     /**
-     * Vérifie si un dossier existe.
+     * Checks if a folder exists
      *
-     * @param path le chemin du dossier à vérifier
-     * @return true si le dossier existe, false sinon
+     * @param path String
+     * @return true if the folder exists
      */
     public static boolean isFolderFound(String path) {
-        return true;
+        return Paths.get(path).toFile().isDirectory();
     }
+
+    /**
+     * Downloads the trained data associated to given language
+     * @param lang String. Can be found under ocrName in the LanguageDto
+     * @throws IOException thrown by OkHttpClient.newCall(), InputStream.readAllBytes(), and FileOutputStream.write()
+     * @throws URISyntaxException thrown by FileUtils.getTraineddataDirectory()
+     */
+    public static void downloadOCRLanguage(String lang) throws IOException, URISyntaxException {
+        // Example download url: https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/afr.traineddata
+        OkHttpClient client = new OkHttpClient();
+        Request request = new Request.Builder()
+                .url(BASE_URL + lang + ".traineddata")
+                .build();
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("Unexpected code " + response);
+            }
+            File trainedData = new File( FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
+            System.out.println("New file: " + FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
+            try (InputStream in = response.body().byteStream();
+                FileOutputStream out = new FileOutputStream(trainedData)) {
+                byte[] buffer = in.readAllBytes();
+                out.write(buffer);
+            }
+        }
+    }
+
+
 }
+

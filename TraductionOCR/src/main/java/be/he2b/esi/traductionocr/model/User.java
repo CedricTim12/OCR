@@ -5,8 +5,7 @@ import be.he2b.esi.traductionocr.dto.UserDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -32,7 +31,7 @@ public class User {
         return translations;
     }
 
-    public List<String> getImagesToScan() {
+    public List<String> getImagesToScan() throws IOException {
         return FileUtils.getImagesToScan();
     }
 
@@ -64,7 +63,4 @@ public class User {
     public int getId() {
         return id;
     }
-
-    //todo: faire en sorte que quand il enregistre un fichier le nom c'est username_+nomfichier
-    // et a l'affichage enlever la première
 }

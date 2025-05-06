@@ -3,18 +3,15 @@ package be.he2b.esi.traductionocr.controller;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.model.Facade;
-import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.File;
-import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 public class OCRController implements PropertyChangeListener{
-    private Facade facade;
+    private final Facade facade;
     private final PropertyChangeSupport observable;
 
 
@@ -130,5 +127,13 @@ public class OCRController implements PropertyChangeListener{
 
     public File getTranslationsFolder() {
         return this.facade.getTranslationsFolder();
+    }
+
+    public boolean isTrainedDataFound(String lang){
+        return this.facade.isTrainedDataFound(lang);
+    }
+
+    public void downloadLanguage (String lang){
+        this.facade.downloadLanguage(lang);
     }
 }

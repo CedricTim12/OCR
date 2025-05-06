@@ -4,12 +4,14 @@ import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
-import be.he2b.esi.traductionocr.utils.Languages;
 
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.nio.file.Path;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.FileSystemException;
+import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,31 +22,54 @@ public class Facade {
 
     private final TraductionRepository traductionRepository = new TraductionRepository();
 
-
     //User
     public Facade(PropertyChangeListener observerController, PropertyChangeListener observerFX) {
-        this.scanner = new OCRScanner();
+        try {
+            this.scanner = new OCRScanner();
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException("Could not instantiate ORCScanner due to error with data directory" + e.getMessage());
+        }
         this.scanner.addObserver(observerController);
         this.translation = new Translation();
         this.translation.addObserver(observerFX);
-        this.user = new User(traductionRepository);
+        this.user = new User(new TraductionRepository());
     }
 
     public void login(String name) {
         this.user.login(name);
     }
 
+    /**
+     * Saves the translation to path using given name.
+     * @param name String. The name for the file.
+     * @param path Path. Where to save the file.
+     * @param translation String. The content to save.
+     * @throws RuntimeException After having caught possible IOExceptions from writing in the file system
+     */
     public void saveTranslation(String name, String path, String translation, int id) {
         this.user.saveTranslation(name, path, id);
-        FileUtils.writeTo(translation, name);
+        try {
+            FileUtils.writeTo(translation, name);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not save translation", e.getCause());
+        }
     }
 
     public List<String> getTranslations(int id) {
         return this.user.getTranslations(id);
     }
 
-    public List<String> getImagesToScan() {
-        return this.user.getImagesToScan();
+    /**
+     * Returns a list of containing all images names
+     * @return List<String>
+     * @throws RuntimeException After having caught possible IOExceptions from reading the file system
+     */
+    public List<String> getImagesToScan(){
+        try {
+            return this.user.getImagesToScan();
+        } catch (IOException e) {
+            throw new RuntimeException("Could not get images", e.getCause());
+        }
     }
 
     public int getUserId() {
@@ -85,11 +110,16 @@ public class Facade {
 
     //OCR
 
-    public void setFileToScan(String imageName) {
+    /**
+     * Sets the file to be scanned by the OCR
+     * @param imageName String. The name of the image
+     * @throws RuntimeException After having caught possible FileNotFoundException from checking if the file with the name exists
+     */
+    public void setFileToScan(String imageName){
         try {
             this.scanner.setFileToScan(imageName);
         } catch (FileNotFoundException e) {
-            throw new RuntimeException("Cannot set file to scan: " + e);
+            throw new RuntimeException("Cannot set file to scan" + e);
         }
     }
 
@@ -121,12 +151,30 @@ public class Facade {
         return languageNames;
     }
 
-    public void updateImagesFolder(String path) {
-        FileUtils.setImagesFolder(path + "/");
+    /**
+     * Updates the image folder to a new one
+     * @param path String
+     * @throws RuntimeException After having caught possible NotDirectoryException from the given path possibly not being a directory
+     */
+    public void updateImagesFolder(String path){
+        try {
+            FileUtils.setImagesFolder(path + "/");
+        } catch (NotDirectoryException e) {
+            throw new RuntimeException("Cannot update images folder", e.getCause());
+        }
     }
 
-    public void updateTranslationsFolder(String path) {
-        FileUtils.setTranslationsFolder(path + "/");
+    /**
+     * Updates the translation folder to a new one
+     * @param path String
+     * @throws RuntimeException After having caught possible NotDirectoryException from the given path possibly not being a directory
+     */
+    public void updateTranslationsFolder(String path){
+        try {
+            FileUtils.setTranslationsFolder(path + "/");
+        } catch (NotDirectoryException e) {
+            throw new RuntimeException("Could not update translations folder", e.getCause());
+        }
     }
 
     public File getImagesFolder() {
@@ -135,5 +183,34 @@ public class Facade {
 
     public File getTranslationsFolder() {
         return new File(FileUtils.getTranslationsFolder());
+    }
+
+    /**
+     * Download given language from <a href="https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/">githubusercontent api</a>
+     * @param lang String. Respecting the ISO 693-2 format, from the here above-mentioned git
+     * @throws RuntimeException After having caught possible IOException or URISyntaxException from either trying
+     * to download a trained data file or saving that same file to local file system
+     */
+    public void downloadLanguage(String lang){
+        try {
+            FileUtils.downloadOCRLanguage(lang);
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur lors du téléchargement du .traineddata ", e.getCause());
+        } catch (URISyntaxException e) {
+            throw new RuntimeException("Erreur lors de l'écriture du nouveau fichier .traineddata", e.getCause());
+        }
+    }
+
+    /**
+     * Return true if the trained data file was found
+     * @param lang String. The 3-letter code for the language respecting the ISO 693-2 format
+     * @return Boolean
+     */
+    public boolean isTrainedDataFound(String lang){
+        try{
+            return FileUtils.isTrainedDataFound(lang);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException("Erreur lors de l'ouverture du dossier ou fichier", e.getCause());
+        }
     }
 }

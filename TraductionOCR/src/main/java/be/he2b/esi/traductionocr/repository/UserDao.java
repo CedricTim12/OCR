@@ -27,10 +27,9 @@ public class UserDao {
     }
 
     /**
-     * Récupère tous les utilisateurs de la base de données.
-     *
-     * @return une liste de {@link UserDto}
-     * @throws RepositoryException si une erreur survient lors de l'accès à la base de données
+     * Returns a list of all users
+     * @return List<UserDto> {@link UserDto}
+     * @throws RepositoryException if an error occurs during db access
      */
     List<UserDto> findAll() {
         List<UserDto> users = new ArrayList<>();
@@ -50,11 +49,10 @@ public class UserDao {
     }
 
     /**
-     * Recherche un utilisateur par son ID.
-     *
-     * @param id l'identifiant de l'utilisateur
-     * @return un {@code Optional} contenant l'utilisateur, ou vide si non trouvé
-     * @throws RepositoryException si une erreur survient lors de l'accès à la base de données
+     * Return the user found with given id
+     * @param id : int. The user's id
+     * @return Optional<UserDto> {@code Optional}
+     * @throws RepositoryException if an error occurs during db access
      */
     Optional<UserDto> findById(int id) {
         String sql = """
@@ -83,11 +81,10 @@ public class UserDao {
     }
 
     /**
-     * Insère un nouvel utilisateur dans la base de données.
-     *
-     * @param user l'utilisateur à insérer
-     * @return l'ID généré pour l'utilisateur inséré
-     * @throws RepositoryException si une erreur survient lors de l'insertion
+     * Insert a new user in the database
+     * @param user the user to insert
+     * @return int. The user's id
+     * @throws RepositoryException if an error occurs during database insertion
      */
     private int insert(UserDto user) {
         String sql = """
@@ -114,11 +111,10 @@ public class UserDao {
     }
 
     /**
-     * Met à jour un utilisateur existant dans la base de données.
-     *
-     * @param user l'utilisateur à mettre à jour
-     * @return le nombre de lignes affectées
-     * @throws RepositoryException si une erreur survient lors de la mise à jour
+     * Updates the existing user in the database
+     * @param user {@link UserDto} the user to insert
+     * @return int the amount of lines affected
+     * @throws RepositoryException if an error occurs during update
      */
     private int update(UserDto user) {
         String sql = """
@@ -140,13 +136,11 @@ public class UserDao {
     }
 
     /**
-     * Sauvegarde un utilisateur dans la base de données (insertion ou mise à jour).
-     * Vérifie d'abord si l'utilisateur existe déjà.
-     *
-     * @param user l'utilisateur à sauvegarder
-     * @return l'ID de l'utilisateur sauvegardé
-     * @throws IllegalArgumentException si le nom de l'utilisateur est vide
-     * @throws RepositoryException      si une erreur survient lors de l'opération
+     * Saves the user in the database (or updates)
+     * @param user the user {@link UserDto} to save
+     * @return int the id of the user
+     * @throws IllegalArgumentException if given user is empty
+     * @throws RepositoryException      if an error occurs during database access
      */
     public int save(UserDto user) {
         if (user.name() == null || user.name().trim().isEmpty()) {
@@ -168,11 +162,11 @@ public class UserDao {
     }
 
     /**
-     * Recherche un utilisateur par son nom.
+     * search a user by name
      *
-     * @param name le nom de l'utilisateur (non sensible à la casse)
-     * @return un {@code Optional} contenant l'utilisateur, ou vide si non trouvé
-     * @throws RepositoryException si une erreur survient lors de la recherche
+     * @param name the user's name (case-insensitive)
+     * @return UserDto {@code Optional}
+     * @throws RepositoryException if an error occurs during database access
      */
     public Optional<UserDto> findByName(String name) {
         String sql = "SELECT * FROM users WHERE name = UPPER(?)";
@@ -189,10 +183,9 @@ public class UserDao {
     }
 
     /**
-     * Supprime un utilisateur de la base de données.
-     *
-     * @param id l'identifiant de l'utilisateur à supprimer
-     * @throws RepositoryException si l'utilisateur n'est pas trouvé ou si une erreur survient
+     * Deletes the user in the database
+     * @param id the id of the user to delete
+     * @throws RepositoryException if the user was not found or an error occurred
      */
     public void delete(int id) {
         String sql = "DELETE FROM Users WHERE id = ?";

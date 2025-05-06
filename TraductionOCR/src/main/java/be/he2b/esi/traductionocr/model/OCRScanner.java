@@ -2,17 +2,14 @@ package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.utils.FileUtils;
-import be.he2b.esi.traductionocr.utils.Languages;
 import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.nio.file.FileSystems;
+import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 
 public class OCRScanner extends Thread {
@@ -20,13 +17,18 @@ public class OCRScanner extends Thread {
     private final Tesseract tesseract;
     private final PropertyChangeSupport observable;
 
-    public OCRScanner() {
+    public OCRScanner() throws URISyntaxException {
         this.observable = new PropertyChangeSupport(this);
         this.tesseract = new Tesseract();
         String dataDirectory = FileUtils.getTraineddataDirectory();
         tesseract.setDatapath(dataDirectory);
     }
 
+    /**
+     * Sets the image file to be scanned by the OCR scanner
+     * @param imageName String. Name, with extension, of the image file
+     * @throws FileNotFoundException if the file cannot be found in the image folder
+     */
     public void setFileToScan(String imageName) throws FileNotFoundException {
         if(isFileFound(imageName)){
            fileToScan = FileUtils.getImage(imageName);
@@ -36,23 +38,23 @@ public class OCRScanner extends Thread {
     }
 
     public boolean isFileFound(String imageName){
-        return FileUtils.isFileFound(imageName);
+        return FileUtils.isImageFound(imageName);
     }
 
     public void addObserver(PropertyChangeListener observer){
         observable.addPropertyChangeListener(observer);
     }
 
+    /**
+     * Starts the OCR scan on the currently set image file. Fires a property change to observers with result of the scan
+     * @throws RuntimeException After having caught a possible TesseractException from scanning the image
+     */
     public void run() {
         try {
-            String results = tesseract.doOCR(this.fileToScan.toFile());
+            String results = tesseract.doOCR(fileToScan.toFile());
             observable.firePropertyChange("resultOCR", null, results);
-            System.out.println("Après propertychange de OCRScanner L48");
-            //view.printResult("Scan en cours...\nRésultat sauvegardé dans : " + externalPath.getFileName());
-
         } catch (TesseractException e) {
-            System.out.println("Erreur OCR: " + e.getMessage());
-            //view.printError("Erreur lors de l'OCR: " + e.getMessage());
+            throw new RuntimeException("Erreur lors de l'exécution de l'OCR", e.getCause());
         }
 
     }

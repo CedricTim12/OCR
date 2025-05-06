@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * La classe {@code LanguageDao} gère l'accès aux données de la table {@code Languages}.
+ * La classe {@code LanguageDao} gère l'accès aux données de la table.
  * Elle fournit des méthodes pour récupérer, insérer et rechercher des langues dans la base de données.
  */
 public class LanguageDao {

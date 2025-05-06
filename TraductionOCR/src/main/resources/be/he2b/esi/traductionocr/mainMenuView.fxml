@@ -32,57 +32,56 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="be.he2b.esi.traductionocr.controller.FXController"
-      prefWidth="900.0" prefHeight="600.0"
-      minWidth="900.0" minHeight="600.0"
-      maxWidth="900.0" maxHeight="600.0">
-    <children>
-        <AnchorPane prefWidth="900.0" prefHeight="600.0" VBox.vgrow="ALWAYS">
-            <children>
-                <Label layoutX="116.0" layoutY="14.0" text="Image à traduire"/>
-                <ScrollPane layoutX="74.0" layoutY="37.0" prefHeight="135.0" prefWidth="200.0">
-                    <content>
-                        <AnchorPane fx:id="scrollFile" prefHeight="136.0" prefWidth="200.0">
-                            <children>
-                                <ListView fx:id="listViewImagestoTranslate" onMouseClicked="#loadPreview"
-                                          prefHeight="194.0" prefWidth="200.0"/>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                </ScrollPane>
-                <Button layoutX="72.0" layoutY="179.0" onAction="#changeImagesFolder" text="Changer dossier images"/>
-                <Label layoutX="106.0" layoutY="240.0" text="Traductions sauvées"/>
-                <ScrollPane layoutX="74.0" layoutY="267.0" prefHeight="125.0" prefWidth="200.0">
-                    <content>
-                        <AnchorPane prefHeight="124.0" prefWidth="200.0">
-                            <children>
-                                <ListView fx:id="listViewTranslations" prefHeight="200.0" prefWidth="200.0"/>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                </ScrollPane>
-                <Button layoutX="72.0" layoutY="398.0" onAction="#changeTranslationsFolder"
-                        text="Changer dossier traductions"/>
-                <Button layoutX="351.0" layoutY="317.0" onAction="#openTranslation" text="Ouvrir"/>
-                <Button layoutX="351.0" layoutY="367.0" onAction="#deleteTranslation" text="Supprimer"/>
-                <Label layoutX="387.0" layoutY="14.0" text="Aperçu"/>
-                <ImageView fx:id="imagePreview" layoutX="308.0" layoutY="35.0" fitHeight="150.0" fitWidth="200.0"
-                           preserveRatio="true"/>
-                <Label layoutX="601.0" layoutY="41.0" text="Traduction"/>
-                <Label layoutX="604.0" layoutY="73.0" text="De:"/>
-                <ChoiceBox fx:id="choiceLangFrom" layoutX="664.0" layoutY="69.0" prefWidth="150.0"/>
-                <Label layoutX="604.0" layoutY="110.0" text="Vers:"/>
-                <ChoiceBox fx:id="choiceLangTranslate" layoutX="664.0" layoutY="106.0" prefWidth="150.0"/>
-                <Button fx:id="buttonTranslate" layoutX="604.0" layoutY="144.0" onAction="#scanAndTranslate"
-                        text="Traduire"/>
-                <Button layoutX="14.0" layoutY="550.0" onAction="#backToLogin" text="Retour au Login"/>
-            </children>
-        </AnchorPane>
-    </children>
+<VBox maxHeight="600.0" maxWidth="900.0" minHeight="600.0" minWidth="900.0" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.he2b.esi.traductionocr.controller.FXController">
+  <children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="589.0" prefWidth="856.0">
+      <children>
+            <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
+            <ScrollPane layoutX="74.0" layoutY="37.0" prefHeight="135.0" prefWidth="200.0">
+              <content>
+                <AnchorPane fx:id="scrollFile" minHeight="0.0" minWidth="0.0" prefHeight="136.0" prefWidth="200.0">
+                     <children>
+                        <ListView fx:id="listViewImagestoTranslate" onMouseClicked="#loadPreview" prefHeight="194.0" prefWidth="200.0" />
+                     </children>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
+            <Button fx:id="buttonTranslate" layoutX="604.0" layoutY="144.0" mnemonicParsing="false" onAction="#scanAndTranslate" text="Traduire" />
+            <Label layoutX="604.0" layoutY="110.0" text="Vers:" />
+            <ScrollPane layoutX="74.0" layoutY="344.0" prefHeight="135.0" prefWidth="200.0">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="124.0" prefWidth="200.0">
+                     <children>
+                        <ListView fx:id="listViewTranslations" prefHeight="200.0" prefWidth="200.0" />
+                     </children>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
+            <Button layoutX="308.0" layoutY="371.0" mnemonicParsing="false" onAction="#openTranslation" text="Ouvrir la traduction" />
+            <Label layoutX="116.0" layoutY="14.0" text="Image à traduire" />
+            <Label layoutX="101.0" layoutY="321.0" text="Traductions sauvées" />
+            <Label layoutX="601.0" layoutY="41.0" text="Traduction" />
+            <Label layoutX="604.0" layoutY="73.0" text="De: " />
+            <Label layoutX="387.0" layoutY="14.0" prefHeight="17.0" prefWidth="42.0" text="Aperçu" />
+            <ImageView fx:id="imagePreview" fitHeight="270.0" fitWidth="200.0" layoutX="308.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true" />
+            <Button layoutX="14.0" layoutY="550.0" mnemonicParsing="false" onAction="#backToLogin" text="Retour au Login" />
+            <Button layoutX="72.0" layoutY="178.0" mnemonicParsing="false" onAction="#changeImagesFolder" text="Changer dossier images" />
+            <Button layoutX="72.0" layoutY="487.0" mnemonicParsing="false" onAction="#changeTranslationsFolder" text="Changer dossier traductions" />
+            <Button layoutX="72.0" layoutY="518.0" mnemonicParsing="false" onAction="#openTranslationsFolder" text="Ouvrir dossier traductions" />
+            <Button layoutX="308.0" layoutY="412.0" onAction="#deleteTranslation" text="Supprimer la traduction" />
+            <Button layoutX="72.0" layoutY="210.0" mnemonicParsing="false" onAction="#openImagesFolder" text="Ouvrir dossier images" />
+            <ComboBox fx:id="choiceLangFrom" layoutX="664.0" layoutY="69.0" onAction="#checkOCRLang" prefWidth="150.0" />
+            <ComboBox fx:id="choiceLangTranslate" layoutX="664.0" layoutY="106.0" prefWidth="150.0" />
+      </children>
+    </AnchorPane>
+  </children>
 </VBox>
