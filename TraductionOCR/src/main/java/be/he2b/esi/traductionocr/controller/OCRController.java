@@ -80,6 +80,10 @@ public class OCRController implements PropertyChangeListener{
         return facade.getTranslationByName(name);
     }
 
+    public void removeMissingTranslationsFromDb(int userId){
+        this.facade.removeMissingTranslationsFromDb(userId);
+    }
+
 
 
     //OCR

@@ -1,5 +1,6 @@
 package be.he2b.esi.traductionocr.model;
 
+import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.dto.UserDto;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -69,4 +70,35 @@ class UserTest {
 
         assertThrows(IllegalArgumentException.class, () -> user.login(nullUserName));
     }
+
+    @Test
+    void saveTranslation_shouldSaveFileWithCorrectData() {
+        int userId = 3;
+        String name = "monFichier";
+        String path = "/fake/path/monFichier.txt";
+
+        user.saveTranslation(name, path, userId);
+
+        verify(repository).saveFile(argThat(f ->
+                f.user() == userId &&
+                        f.name().equals(userId + "_" + name) &&
+                        f.originalImage().equals(path)
+        ));
+    }
+
+
+    @Test
+    void getTranslations_shouldReturnDisplayNamesWithoutUserIdPrefix() {
+        int userId = 5;
+        when(repository.findFilesByUserId(userId)).thenReturn(List.of(
+                new TranslatedFileDto(1, userId, "5_doc1", "/path/doc1.txt"),
+                new TranslatedFileDto(2, userId, "5_doc2", "/path/doc2.txt")
+        ));
+
+        List<String> translations = user.getTranslations(userId);
+
+        assertEquals(List.of("doc1", "doc2"), translations);
+    }
+
+
 }

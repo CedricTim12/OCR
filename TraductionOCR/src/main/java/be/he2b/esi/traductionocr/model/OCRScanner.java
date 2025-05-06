@@ -66,4 +66,6 @@ public class OCRScanner extends Thread {
     public String getImageURL() {
         return fileToScan.toAbsolutePath().toString();
     }
+
+
 }

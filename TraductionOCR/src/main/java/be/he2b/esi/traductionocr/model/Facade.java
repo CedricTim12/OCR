@@ -107,6 +107,20 @@ public class Facade {
         traductionRepository.deleteFile(translatedFileDto.id());
     }
 
+    public void removeMissingTranslationsFromDb(int userId) {
+        List<TranslatedFileDto> translationsInDb = traductionRepository.findFilesByUserId(userId);
+        List<String> translationFiles = FileUtils.getTranslationsFolderContent();
+
+        for (TranslatedFileDto file : translationsInDb) {
+            String[] parts = file.name().split("_", 2);
+            if (parts.length == 2) {
+                String actualFileName = parts[1] + ".txt";
+                if (!translationFiles.contains(actualFileName)) {
+                    traductionRepository.deleteFile(file.id());
+                }
+            }
+        }
+    }
 
     //OCR
 

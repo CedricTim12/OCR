@@ -88,7 +88,7 @@ public class FileUtils {
      */
     public static List<String> getImagesToScan() throws IOException {
         List<String> images = new ArrayList<>();
-        File folder = Paths.get(imagesFolder).toFile();;
+        File folder = Paths.get(imagesFolder).toFile();
         if (folder.isDirectory()) {
             File[] files = folder.listFiles();
             if (files != null) {
@@ -189,6 +189,20 @@ public class FileUtils {
                 out.write(buffer);
             }
         }
+    }
+
+    public static List<String> getTranslationsFolderContent(){
+        List<String> translations = new ArrayList<>();
+        File folder = Paths.get(translationsFolder).toFile();
+        if (folder.isDirectory()) {
+            File[] files = folder.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    translations.add(file.getName());
+                }
+            }
+        }
+        return translations;
     }
 
 

@@ -59,6 +59,7 @@ public class FXController implements PropertyChangeListener {
 
 
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
+        this.controller.removeMissingTranslationsFromDb(userId);
         this.listViewTranslations.getItems().setAll(this.controller.getTranslations(userId));
     }
 
@@ -208,6 +209,7 @@ public class FXController implements PropertyChangeListener {
         if (selectedDir != null) {
             try {
                 this.controller.updateImagesFolder(selectedDir.toPath().toString());
+                this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
             }catch (RuntimeException e){
                 app.showErrorDialog(e.getMessage());
             }

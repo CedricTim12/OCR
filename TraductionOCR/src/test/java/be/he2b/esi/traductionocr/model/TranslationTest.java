@@ -94,4 +94,22 @@ public class TranslationTest {
         HTTPException exception = assertThrows(HTTPException.class, spyTranslation::translate);
         assertTrue(exception.getCause() instanceof InterruptedException);
     }
+
+    @Test
+    void shouldTranslateRealText() {
+        Translation translation = new Translation();
+        translation.setToTranslate("Bonjour");
+        translation.setOrigin(new LanguageDto(1, "French", "fra", "fr"));
+        translation.setDest(new LanguageDto(2, "English", "eng", "en"));
+
+        final String[] result = new String[1];
+        translation.addObserver((evt) -> result[0] = (String) evt.getNewValue());
+
+        translation.translate();
+
+        assertNotNull(result[0]);
+        assertFalse(result[0].isEmpty());
+        System.out.println("Translated: " + result[0]);
+    }
+
 }

@@ -50,7 +50,7 @@ public class OCRApplication extends Application {
         stage.setScene(scene);
         stage.setTitle("OCR Traduction");
         stage.setWidth(900);
-        stage.setHeight(600);
+        stage.setHeight(650);
         stage.show();
 
     }
