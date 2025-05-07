@@ -16,6 +16,10 @@ public class FileUtils {
     private static String translationsFolder = "./external-data/translations/";
     private static final String BASE_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/";
 
+    private FileUtils(){
+        throw new IllegalStateException("Utility class");
+    }
+
     /**
      * Checks if the file exists in the image folder
      * @param fileName String. The name of the file
@@ -72,23 +76,12 @@ public class FileUtils {
     }
 
     /**
-     * Returns the path of a translation file
-     * @param name String. The name of the file
-     * @return String the path of the file
-     */
-    public static String getTranslation(String name) {
-        return Paths.get(translationsFolder + "/" + name).toString();
-        //todo: unused?
-    }
-
-
-    /**
      * Returns the list of available images to scan
      * @return List<String>
      */
     public static List<String> getImagesToScan() throws IOException {
         List<String> images = new ArrayList<>();
-        File folder = Paths.get(imagesFolder).toFile();;
+        File folder = Paths.get(imagesFolder).toFile();
         if (folder.isDirectory()) {
             File[] files = folder.listFiles();
             if (files != null) {

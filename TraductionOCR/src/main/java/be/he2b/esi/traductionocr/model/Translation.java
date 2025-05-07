@@ -63,6 +63,7 @@ public class Translation extends Thread {
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException | InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new HTTPException("Error translation API", e);
         }
         JSONObject jo = new JSONObject(response.body());
