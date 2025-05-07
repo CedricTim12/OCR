@@ -1,7 +1,6 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
-import be.he2b.esi.traductionocr.dto.UserDto;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -119,7 +118,7 @@ public class TranslatedFileDao {
 
         boolean alreadyExists = fileNameExists(file.name());
         if (alreadyExists) {
-            throw new RuntimeException("Un fichier avec ce nom existe déjà.");
+            throw new RepositoryException("Un fichier avec ce nom existe déjà.");
         } else {
             return insertTranslatedFile(file);
         }
@@ -193,27 +192,6 @@ public class TranslatedFileDao {
         return -1;
     }
 
-    /**
-     * Met à jour un fichier traduit existant dans la base de données.
-     *
-     * @param file le fichier à mettre à jour
-     * @return le nombre de lignes affectées
-     */
-    private int updateTranslatedFile(TranslatedFileDto file) {
-        String sql = """
-                UPDATE TranslatedFiles
-                SET name = ?, originalImage = ?
-                WHERE id = ?
-                """;
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, file.name());
-            stmt.setString(2, file.originalImage());
-            stmt.setInt(3, file.id());
-            return stmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new RepositoryException("updateTranslatedFile error", e);
-        }
-    }
 
     /**
      * Convertit une ligne de {@link ResultSet} en un {@link TranslatedFileDto}.

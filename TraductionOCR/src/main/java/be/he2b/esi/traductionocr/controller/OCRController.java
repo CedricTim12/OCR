@@ -46,25 +46,13 @@ public class OCRController implements PropertyChangeListener{
         return facade.getUserId();
     }
 
-    public List<String> getImagesToScan(){
-        return this.facade.getImagesToScan();
-    }
-
     // Translation
-    public void setToTranslate(String toTranslate) {
-        this.facade.setToTranslate(toTranslate);
-    }
-
     public void setOrigin(LanguageDto origin) {
         this.facade.setOrigin(origin);
     }
 
     public void setDest(LanguageDto dest) {
         this.facade.setDest(dest);
-    }
-    public void runTranslation(){
-        this.facade.runTranslation();
-        //todo: Unused?
     }
 
     public void deleteTranslation(String name){
@@ -138,5 +126,12 @@ public class OCRController implements PropertyChangeListener{
 
     public void downloadLanguage (String lang){
         this.facade.downloadLanguage(lang);
+    }
+
+    public String readTranslationFile(String fileName){
+        return this.facade.readTranslationFile(fileName);
+    }
+    public void deleteFile(String fileName) {
+        this.facade.deleteFile(fileName);
     }
 }

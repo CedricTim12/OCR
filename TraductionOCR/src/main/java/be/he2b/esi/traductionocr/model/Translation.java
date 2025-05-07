@@ -63,10 +63,10 @@ public class Translation extends Thread {
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException | InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new HTTPException("Error translation API", e);
         }
         JSONObject jo = new JSONObject(response.body());
-        System.out.println(jo);
         String translation = jo.getJSONArray("translations").getJSONObject(0).getJSONArray("translated").get(0).toString();
         observable.firePropertyChange("Translation", null, translation);
     }

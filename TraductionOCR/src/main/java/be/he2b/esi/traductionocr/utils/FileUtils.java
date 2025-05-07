@@ -16,6 +16,10 @@ public class FileUtils {
     private static String translationsFolder = "./external-data/translations/";
     private static final String BASE_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/";
 
+    private FileUtils(){
+        throw new IllegalStateException("Utility class");
+    }
+
     /**
      * Checks if the file exists in the image folder
      * @param fileName String. The name of the file
@@ -70,17 +74,6 @@ public class FileUtils {
         Path path = Paths.get("external-data", "translations", fileName + ".txt");
         return Files.readString(path);
     }
-
-    /**
-     * Returns the path of a translation file
-     * @param name String. The name of the file
-     * @return String the path of the file
-     */
-    public static String getTranslation(String name) {
-        return Paths.get(translationsFolder + "/" + name).toString();
-        //todo: unused?
-    }
-
 
     /**
      * Returns the list of available images to scan
@@ -182,7 +175,6 @@ public class FileUtils {
                 throw new IOException("Unexpected code " + response);
             }
             File trainedData = new File( FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
-            System.out.println("New file: " + FileUtils.getTraineddataDirectory() + "/"+  lang + ".traineddata");
             try (InputStream in = response.body().byteStream();
                 FileOutputStream out = new FileOutputStream(trainedData)) {
                 byte[] buffer = in.readAllBytes();
