@@ -10,17 +10,17 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.nio.file.FileSystemException;
 import java.nio.file.NotDirectoryException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Facade {
     private final OCRScanner scanner;
     private final Translation translation;
     private final User user;
 
-    private final TraductionRepository traductionRepository = new TraductionRepository();
+    private TraductionRepository traductionRepository = new TraductionRepository();
 
     //User
     public Facade(PropertyChangeListener observerController, PropertyChangeListener observerFX) {
@@ -34,6 +34,14 @@ public class Facade {
         this.translation.addObserver(observerFX);
         this.user = new User(new TraductionRepository());
     }
+
+    public Facade(OCRScanner scanner, Translation translation, User user, TraductionRepository traductionRepository) {
+        this.scanner = scanner;
+        this.translation = translation;
+        this.user = user;
+        this.traductionRepository = traductionRepository;
+    }
+
 
     public void login(String name) {
         this.user.login(name);
@@ -154,7 +162,7 @@ public class Facade {
     }
 
     public String getImage(String file) {
-        return FileUtils.getImage(file).toAbsolutePath().toString();
+        return Objects.requireNonNull(FileUtils.getImage(file)).toAbsolutePath().toString();
     }
 
     public List<String> getLanguageNames(List<LanguageDto> languages) {
@@ -227,4 +235,14 @@ public class Facade {
             throw new RuntimeException("Erreur lors de l'ouverture du dossier ou fichier", e.getCause());
         }
     }
+
+    //Languages
+    public LanguageDto getLanguageByName(String languageName) {
+        return traductionRepository.findLanguageByName(languageName);
+    }
+
+    public List<LanguageDto> getAllLanguages() {
+        return traductionRepository.findAllLanguages();
+    }
+
 }

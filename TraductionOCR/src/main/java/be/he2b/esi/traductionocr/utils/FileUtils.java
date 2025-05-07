@@ -32,7 +32,7 @@ public class FileUtils {
      */
     public static void writeTo(String results, String name) throws IOException{
         Path filePath = new File(translationsFolder + name + ".txt").toPath().toAbsolutePath();
-        Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE_NEW ,StandardOpenOption.WRITE, StandardOpenOption.APPEND);
+        Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
     }
 
     /**

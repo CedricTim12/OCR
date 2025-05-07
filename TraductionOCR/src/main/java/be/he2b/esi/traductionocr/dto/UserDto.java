@@ -1,10 +1,10 @@
 package be.he2b.esi.traductionocr.dto;
 
 /**
- * Représente un utilisateur du système.
+ * Represents a system user.
  *
- * @param id   l'identifiant unique de l'utilisateur
- * @param name le nom de l'utilisateur
+ * @param id   the unique identifier of the user
+ * @param name the name of the user
  */
 public record UserDto(int id, String name) {
 }

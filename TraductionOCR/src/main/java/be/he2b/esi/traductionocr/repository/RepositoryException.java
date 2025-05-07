@@ -1,24 +1,25 @@
 package be.he2b.esi.traductionocr.repository;
 
 /**
- * Exception personnalisée utilisée pour encapsuler les erreurs survenant
- * dans la couche de persistance (DAO/repository).
+ * Custom exception used to encapsulate errors occurring
+ * in the persistence layer (DAO/repository).
  * <p>
- * Elle étend {@link RuntimeException} afin de ne pas nécessiter de déclaration explicite
- * dans la signature des méthodes.
+ * It extends {@link RuntimeException} to avoid requiring explicit declaration
+ * in method signatures.
  */
 public class RepositoryException extends RuntimeException {
 
     /**
-     * Construit une nouvelle exception {@code RepositoryException} avec un message
-     * explicite et une cause initiale.
+     * Constructs a new {@code RepositoryException} with a descriptive
+     * message and root cause.
      *
-     * @param message le message décrivant l'erreur
-     * @param cause   la cause initiale de l'erreur (peut être {@code null})
+     * @param message the error description message
+     * @param cause   the root cause of the error (may be {@code null})
      */
     public RepositoryException(String message, Throwable cause) {
         super(message, cause);
     }
+
     public RepositoryException(String message) {
         super(message);
     }

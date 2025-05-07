@@ -9,33 +9,32 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- * La classe {@code ConnectionManager} est responsable de la gestion d'une connexion
- * unique à la base de données. Elle utilise le pattern Singleton pour s'assurer
- * qu'une seule instance de {@link Connection} est utilisée dans toute l'application.
+ * The {@code ConnectionManager} class is responsible for managing a single
+ * database connection. It uses the Singleton pattern to ensure that only one
+ * instance of {@link Connection} is used throughout the application.
  * <p>
- * Les paramètres de connexion sont lus depuis un fichier de configuration
- * {@code database.properties}, situé dans le classpath.
+ * Connection parameters are read from a configuration file {@code database.properties}
+ * located in the classpath.
  */
 class ConnectionManager {
     private static Connection connection;
 
     /**
-     * Constructeur privé pour empêcher l'instanciation.
+     * Private constructor to prevent instantiation.
      */
     private ConnectionManager() {
     }
 
     /**
-     * Charge les propriétés de configuration de la base de données depuis
-     * le fichier {@code database.properties}.
+     * Loads database configuration properties from
+     * the {@code database.properties} file.
      *
-     * @return un objet {@link Properties} contenant les informations de configuration.
-     * @throws RepositoryException si le fichier n'est pas trouvé ou illisible.
+     * @return a {@link Properties} object containing configuration information.
+     * @throws RepositoryException if the file is not found or unreadable.
      */
     private static Properties loadProperties() {
         Properties properties = new Properties();
-        try (InputStream input = ConnectionManager.class.getClassLoader()
-                .getResourceAsStream("be/he2b/esi/traductionocr/database.properties")) {
+        try (InputStream input = ConnectionManager.class.getClassLoader().getResourceAsStream("be/he2b/esi/traductionocr/database.properties")) {
             if (input == null) {
                 throw new RepositoryException("Fichier database properties introuvable !", new FileNotFoundException());
             }
@@ -47,11 +46,11 @@ class ConnectionManager {
     }
 
     /**
-     * Retourne une instance unique de {@link Connection}. Si aucune connexion
-     * n'existe encore, elle est initialisée à partir des propriétés chargées.
+     * Returns a single instance of {@link Connection}. If no connection
+     * exists yet, it is initialized from the loaded properties.
      *
-     * @return une instance unique de {@link Connection}
-     * @throws RepositoryException si la connexion échoue.
+     * @return a single instance of {@link Connection}
+     * @throws RepositoryException if the connection fails.
      */
     static Connection getConnection() {
         if (connection == null) {
@@ -69,9 +68,9 @@ class ConnectionManager {
     }
 
     /**
-     * Ferme la connexion à la base de données si elle est ouverte.
+     * Closes the database connection if it is open.
      *
-     * @throws RepositoryException si la fermeture échoue.
+     * @throws RepositoryException if closing fails.
      */
     static void close() {
         try {

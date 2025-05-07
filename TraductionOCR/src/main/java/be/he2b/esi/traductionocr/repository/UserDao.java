@@ -2,7 +2,6 @@ package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.UserDto;
 
-import java.nio.file.Path;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,17 +9,17 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * DAO (Data Access Object) pour les opérations liées à la table {@code Users}.
- * Fournit des méthodes pour récupérer, insérer, mettre à jour et supprimer des utilisateurs.
+ * DAO (Data Access Object) for operations related to the {@code Users} table.
+ * Provides methods to retrieve, insert, update, and delete users.
  */
 public class UserDao {
     private final Connection connection;
 
     /**
-     * Crée une nouvelle instance de {@code UserDao} avec une connexion à la base de données.
+     * Creates a new instance of {@code UserDao} with a database connection.
      *
-     * @param connection la connexion à utiliser pour les opérations SQL (ne peut pas être null)
-     * @throws NullPointerException si la connexion est null
+     * @param connection the connection to be used for SQL operations (cannot be null)
+     * @throws NullPointerException if the connection is null
      */
     public UserDao(Connection connection) {
         this.connection = Objects.requireNonNull(connection, "Connexion requise");
@@ -28,6 +27,7 @@ public class UserDao {
 
     /**
      * Returns a list of all users
+     *
      * @return List<UserDto> {@link UserDto}
      * @throws RepositoryException if an error occurs during db access
      */
@@ -50,6 +50,7 @@ public class UserDao {
 
     /**
      * Return the user found with given id
+     *
      * @param id : int. The user's id
      * @return Optional<UserDto> {@code Optional}
      * @throws RepositoryException if an error occurs during db access
@@ -82,6 +83,7 @@ public class UserDao {
 
     /**
      * Insert a new user in the database
+     *
      * @param user the user to insert
      * @return int. The user's id
      * @throws RepositoryException if an error occurs during database insertion
@@ -112,6 +114,7 @@ public class UserDao {
 
     /**
      * Updates the existing user in the database
+     *
      * @param user {@link UserDto} the user to insert
      * @return int the amount of lines affected
      * @throws RepositoryException if an error occurs during update
@@ -137,6 +140,7 @@ public class UserDao {
 
     /**
      * Saves the user in the database (or updates)
+     *
      * @param user the user {@link UserDto} to save
      * @return int the id of the user
      * @throws IllegalArgumentException if given user is empty
@@ -184,6 +188,7 @@ public class UserDao {
 
     /**
      * Deletes the user in the database
+     *
      * @param id the id of the user to delete
      * @throws RepositoryException if the user was not found or an error occurred
      */

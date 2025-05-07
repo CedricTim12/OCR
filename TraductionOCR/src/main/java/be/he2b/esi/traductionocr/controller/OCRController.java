@@ -140,4 +140,13 @@ public class OCRController implements PropertyChangeListener{
     public void downloadLanguage (String lang){
         this.facade.downloadLanguage(lang);
     }
+
+    //Languages
+    public LanguageDto getLanguageByName(String name){
+        return this.facade.getLanguageByName(name);
+    }
+
+    public List<LanguageDto> getAllLanguages(){
+        return this.facade.getAllLanguages();
+    }
 }

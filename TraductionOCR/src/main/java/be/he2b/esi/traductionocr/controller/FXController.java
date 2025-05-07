@@ -3,7 +3,6 @@ package be.he2b.esi.traductionocr.controller;
 import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
-import be.he2b.esi.traductionocr.repository.LanguageDao;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -26,7 +25,6 @@ import java.util.List;
 
 public class FXController implements PropertyChangeListener {
     private final OCRController controller = new OCRController(this);
-    private final LanguageDao languageDao = new LanguageDao();
     private static int userId;
 
     private OCRApplication app;
@@ -49,7 +47,7 @@ public class FXController implements PropertyChangeListener {
     }
 
     public void initialize() {
-        List<LanguageDto> languages = languageDao.findAll();
+        List<LanguageDto> languages = controller.getAllLanguages();
         List<String> languagesNames = controller.getLanguageNames(languages);
 
         this.choiceLangFrom.getItems().setAll(languagesNames);
@@ -114,8 +112,8 @@ public class FXController implements PropertyChangeListener {
         try {
             String selectedOriginName = choiceLangFrom.getValue();
             String selectedDestName = choiceLangTranslate.getValue();
-            LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
-            LanguageDto destLang = languageDao.findByName(selectedDestName).orElseThrow();
+            LanguageDto originLang = controller.getLanguageByName(selectedOriginName);
+            LanguageDto destLang = controller.getLanguageByName(selectedDestName);
 
             if(this.controller.isTrainedDataFound(originLang.ocrName())) {
                 this.buttonTranslate.setDisable(true);
@@ -305,7 +303,7 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private void checkOCRLang(){
         String selectedOriginName = choiceLangFrom.getValue();
-        LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
+        LanguageDto originLang = controller.getLanguageByName(selectedOriginName);
         try {
             if (!this.controller.isTrainedDataFound(originLang.ocrName()))
                 app.showErrorDialogAndDownloadLanguage(originLang.name());
@@ -319,7 +317,7 @@ public class FXController implements PropertyChangeListener {
      */
     public void downloadLanguage (){
         String selectedOriginName = choiceLangFrom.getValue();
-        LanguageDto originLang = languageDao.findByName(selectedOriginName).orElseThrow();
+        LanguageDto originLang = controller.getLanguageByName(selectedOriginName);
         try {
             this.controller.downloadLanguage(originLang.ocrName());
         }catch (RuntimeException e){

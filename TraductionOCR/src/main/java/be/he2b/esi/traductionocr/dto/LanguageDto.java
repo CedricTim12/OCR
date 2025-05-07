@@ -1,12 +1,12 @@
 package be.he2b.esi.traductionocr.dto;
 
 /**
- * Représente une langue utilisée pour l'OCR et/ou la traduction.
+ * Represents a language used for OCR and/or translation.
  *
- * @param id        l'identifiant unique de la langue
- * @param name      le nom lisible de la langue (ex: "Anglais")
- * @param ocrName   le nom utilisé par le moteur OCR (ex: "eng")
- * @param lectoName le nom utilisé par l'API de traduction Lecto (ex: "en")
+ * @param id        the unique identifier of the language
+ * @param name      the human-readable name of the language (e.g., "English")
+ * @param ocrName   the name used by the OCR engine (e.g., "eng")
+ * @param lectoName the name used by the Lecto translation API (e.g., "en")
  */
 public record LanguageDto(int id, String name, String ocrName, String lectoName) {
 }

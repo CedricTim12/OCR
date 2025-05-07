@@ -9,12 +9,12 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Le dépôt principal (repository) pour la gestion des fichiers traduits,
- * des utilisateurs et des langues. Il fournit une couche d'abstraction
- * entre la logique métier et la persistance des données.
+ * The main repository for managing translated files,
+ * users and languages. It provides an abstraction layer
+ * between business logic and data persistence.
  * <p>
- * Utilise des caches internes pour limiter les accès à la base de données
- * et améliorer les performances.
+ * Uses internal caches to limit database access
+ * and improve performance.
  */
 public class TraductionRepository {
 
@@ -28,8 +28,8 @@ public class TraductionRepository {
     private final Map<Integer, LanguageDto> languageCache;
 
     /**
-     * Constructeur par défaut. Initialise les DAO avec la connexion par défaut
-     * et charge les caches internes.
+     * Default constructor. Initializes DAOs with default connection
+     * and loads internal caches.
      */
     public TraductionRepository() {
         Connection connection = ConnectionManager.getConnection();
@@ -41,14 +41,15 @@ public class TraductionRepository {
         this.languageCache = new ConcurrentHashMap<>();
         loadFileCache();
         loadUserCache();
+        loadLanguageCache();
     }
 
     /**
-     * Constructeur alternatif, utile pour l'injection de dépendances (tests/unitaires).
+     * Alternative constructor, useful for dependency injection (unit tests).
      *
-     * @param translatedFileDao DAO pour les fichiers traduits
-     * @param userDao           DAO pour les utilisateurs
-     * @param languageDao       DAO pour les langues
+     * @param translatedFileDao DAO for translated files
+     * @param userDao           DAO for users
+     * @param languageDao       DAO for languages
      */
     public TraductionRepository(TranslatedFileDao translatedFileDao, UserDao userDao, LanguageDao languageDao) {
         this.translatedFileDao = Objects.requireNonNull(translatedFileDao, "translatedFileDao cannot be null");
@@ -59,27 +60,35 @@ public class TraductionRepository {
         this.languageCache = new ConcurrentHashMap<>();
         loadFileCache();
         loadUserCache();
+        loadLanguageCache();
     }
 
     /**
-     * Charge les fichiers traduits depuis la base de données dans le cache.
+     * Loads translated files from database into cache.
      */
     private void loadFileCache() {
         translatedFileDao.findAllTranslatedFiles().forEach(file -> fileCache.put(file.id(), file));
     }
 
     /**
-     * Charge les utilisateurs depuis la base de données dans le cache.
+     * Loads users from database into cache.
      */
     private void loadUserCache() {
         userDao.findAll().forEach(user -> userCache.put(user.id(), user));
     }
 
     /**
-     * Recherche un fichier traduit par son ID, utilise le cache si possible.
+     * Loads languages from database into cache.
+     */
+    private void loadLanguageCache() {
+        languageDao.findAll().forEach(lang -> languageCache.put(lang.id(), lang));
+    }
+
+    /**
+     * Finds a translated file by its ID, uses cache if possible.
      *
-     * @param id l'identifiant du fichier
-     * @return un {@code Optional} contenant le fichier trouvé ou vide
+     * @param id the file identifier
+     * @return an {@code Optional} containing the found file or empty
      */
     public Optional<TranslatedFileDto> findFileById(int id) {
         return Optional.ofNullable(fileCache.get(id)).or(() -> {
@@ -90,90 +99,115 @@ public class TraductionRepository {
     }
 
     /**
-     * Renvoie la liste de tous les fichiers traduits présents dans le cache.
+     * Returns all translated files present in cache.
      *
-     * @return la liste des fichiers
+     * @return the list of files
      */
     public List<TranslatedFileDto> findAllFiles() {
         return new ArrayList<>(fileCache.values());
     }
 
     /**
-     * Recherche un utilisateur par son identifiant.
+     * Finds a user by their identifier.
      *
-     * @param id l'identifiant de l'utilisateur
-     * @return un {@code Optional} contenant l'utilisateur trouvé ou vide
+     * @param id the user identifier
+     * @return an {@code Optional} containing the found user or empty
      */
     public Optional<UserDto> findUserById(int id) {
         return Optional.ofNullable(userCache.get(id)).or(() -> userDao.findById(id));
     }
 
     /**
-     * Recherche un fichier traduit par son nom.
+     * Finds a translated file by its name.
      *
-     * @param name le nom du fichier
-     * @return le DTO du fichier correspondant
+     * @param name the file name
+     * @return the corresponding file DTO
      */
     public TranslatedFileDto findTranslatedFileByName(String name) {
         return translatedFileDao.findTranslatedFileByName(name);
     }
 
     /**
-     * Récupère tous les fichiers traduits associés à un utilisateur.
+     * Gets all translated files associated with a user.
      *
-     * @param userId l'identifiant de l'utilisateur
-     * @return la liste des fichiers traduits
+     * @param userId the user identifier
+     * @return the list of translated files
      */
     public List<TranslatedFileDto> findFilesByUserId(int userId) {
         return translatedFileDao.findAllFilesByUserId(userId);
     }
 
     /**
-     * Renvoie tous les utilisateurs présents dans le cache.
+     * Returns all users present in cache.
      *
-     * @return la liste des utilisateurs
+     * @return the list of users
      */
     public List<UserDto> findAllUsers() {
         return new ArrayList<>(userCache.values());
     }
 
     /**
-     * Sauvegarde un fichier traduit et le met en cache s'il a été inséré avec succès.
+     * Finds a language by its name, checking the cache first, then the database if needed.
      *
-     * @param file le fichier à sauvegarder
-     * @return l'ID généré
+     * @param name the language name (case-insensitive)
+     * @return the matching {@code LanguageDto}
+     * @throws RepositoryException if the language is not found
+     */
+    public LanguageDto findLanguageByName(String name) {
+        return languageCache.values().stream()
+                .filter(dto -> dto.name().equalsIgnoreCase(name))
+                .findFirst()
+                .or(() -> {
+                    Optional<LanguageDto> optional = languageDao.findByName(name);
+                    optional.ifPresent(dto -> languageCache.put(dto.id(), dto));
+                    return optional;
+                })
+                .orElseThrow(() -> new RepositoryException("Language not found: " + name));
+    }
+
+    /**
+     * Returns all cached languages.
+     *
+     * @return list of {@code LanguageDto}
+     */
+    public List<LanguageDto> findAllLanguages() {
+        return new ArrayList<>(languageCache.values());
+    }
+
+    /**
+     * Saves a translated file and caches it if successfully inserted.
+     *
+     * @param file the file to save
+     * @return the generated ID
      */
     public int saveFile(TranslatedFileDto file) {
         int generatedId = translatedFileDao.saveTranslatedFile(file);
         if (generatedId != -1) {
             fileCache.put(generatedId, file);
             return generatedId;
-        }
-        else
+        } else
             throw new RepositoryException("Could not save file");
-
     }
 
     /**
-     * Sauvegarde un utilisateur et le met en cache s'il a été inséré avec succès.
+     * Saves a user and caches them if successfully inserted.
      *
-     * @param user l'utilisateur à sauvegarder
-     * @return l'ID généré
+     * @param user the user to save
+     * @return the generated ID
      */
     public int saveUser(UserDto user) {
         int generatedId = userDao.save(user);
         if (generatedId != -1) {
             userCache.put(generatedId, new UserDto(generatedId, user.name()));
             return generatedId;
-        }
-        else
+        } else
             throw new RepositoryException("Could not save user");
     }
 
     /**
-     * Supprime un fichier traduit par ID et le retire du cache.
+     * Deletes a translated file by ID and removes it from cache.
      *
-     * @param id l'identifiant du fichier
+     * @param id the file identifier
      */
     public void deleteFile(int id) {
         translatedFileDao.deleteTranslatedFile(id);
@@ -181,9 +215,9 @@ public class TraductionRepository {
     }
 
     /**
-     * Supprime un utilisateur par ID et le retire du cache.
+     * Deletes a user by ID and removes them from cache.
      *
-     * @param id l'identifiant de l'utilisateur
+     * @param id the user identifier
      */
     public void deleteUser(int id) {
         userDao.delete(id);
@@ -191,7 +225,7 @@ public class TraductionRepository {
     }
 
     /**
-     * Ferme la connexion à la base de données via le {@link ConnectionManager}.
+     * Closes the database connection via {@link ConnectionManager}.
      */
     public void close() {
         ConnectionManager.close();

@@ -56,8 +56,7 @@ public class User {
 
     public void createUser(String name) {
         UserDto user = new UserDto(0, name);
-        int generatedId = traductionRepository.saveUser(user);
-        this.id = generatedId;
+        this.id = traductionRepository.saveUser(user);
     }
 
     public int getId() {

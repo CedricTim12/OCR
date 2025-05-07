@@ -18,7 +18,7 @@ import org.json.JSONObject;
 
 public class Translation extends Thread {
 
-    private PropertyChangeSupport observable;
+    private final PropertyChangeSupport observable;
     private String toTranslate;
     private LanguageDto origin;
     private LanguageDto dest;

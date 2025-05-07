@@ -1,7 +1,6 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
-import be.he2b.esi.traductionocr.dto.UserDto;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -9,25 +8,25 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * DAO (Data Access Object) pour les opérations liées à la table {@code TranslatedFiles}.
- * Fournit des méthodes pour récupérer, insérer, mettre à jour et supprimer des fichiers traduits.
+ * DAO (Data Access Object) for operations related to the {@code TranslatedFiles} table.
+ * Provides methods to retrieve, insert, update, and delete translated files.
  */
 public class TranslatedFileDao {
     private final Connection connection;
 
     /**
-     * Crée une nouvelle instance de {@code TranslatedFileDao} avec une connexion à la base de données.
+     * Creates a new instance of {@code TranslatedFileDao} with a database connection.
      *
-     * @param connection la connexion à utiliser pour les opérations SQL
+     * @param connection the connection to use for SQL operations
      */
     public TranslatedFileDao(Connection connection) {
         this.connection = connection;
     }
 
     /**
-     * Récupère tous les fichiers traduits de la base de données.
+     * Retrieves all translated files from the database.
      *
-     * @return une liste de {@link TranslatedFileDto}
+     * @return a list of {@link TranslatedFileDto}
      */
     public List<TranslatedFileDto> findAllTranslatedFiles() {
         List<TranslatedFileDto> files = new ArrayList<>();
@@ -43,10 +42,10 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Recherche un fichier traduit par son ID d'utilisateur.
+     * Searches for a translated file by its user ID.
      *
-     * @param id l'identifiant de l'utilisateur
-     * @return un {@code Optional} contenant le fichier, ou vide si non trouvé
+     * @param id the user ID
+     * @return an {@code Optional} containing the file, or empty if not found
      */
     public Optional<TranslatedFileDto> findTranslatedFilesById(int id) {
         String sql = "SELECT * FROM TranslatedFiles WHERE user_id = ?";
@@ -64,10 +63,10 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Récupère tous les fichiers associés à un utilisateur donné.
+     * Retrieves all files associated with a given user.
      *
-     * @param userId l'identifiant de l'utilisateur
-     * @return une liste de fichiers traduits
+     * @param userId the user's ID
+     * @return a list of translated files
      */
     public List<TranslatedFileDto> findAllFilesByUserId(int userId) {
         String query = "SELECT * FROM TranslatedFiles WHERE user_id = ?";
@@ -85,11 +84,11 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Recherche un fichier traduit par son nom.
+     * Searches for a translated file by its name.
      *
-     * @param fileName le nom du fichier
-     * @return le fichier trouvé
-     * @throws RepositoryException si une erreur survient ou si le fichier n'existe pas
+     * @param fileName the file name
+     * @return the found file
+     * @throws RepositoryException if an error occurs or the file does not exist
      */
     public TranslatedFileDto findTranslatedFileByName(String fileName) {
         String query = "SELECT * FROM TranslatedFiles WHERE name = ?";
@@ -103,10 +102,10 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Sauvegarde un nouveau fichier traduit dans la base de données après validation.
+     * Saves a new translated file to the database after validation.
      *
-     * @param file le fichier à sauvegarder
-     * @return l'ID généré pour le fichier inséré
+     * @param file the file to save
+     * @return the generated ID for the inserted file
      */
     public int saveTranslatedFile(TranslatedFileDto file) {
         if (file.name() == null || file.name().trim().isEmpty()) {
@@ -126,9 +125,9 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Supprime un fichier traduit de la base de données.
+     * Deletes a translated file from the database.
      *
-     * @param id l'identifiant du fichier à supprimer
+     * @param id the ID of the file to delete
      */
     public void deleteTranslatedFile(int id) {
         String sql = "DELETE FROM TranslatedFiles WHERE id = ?";
@@ -143,10 +142,10 @@ public class TranslatedFileDao {
     // Méthodes utilitaires privées
 
     /**
-     * Vérifie si un nom de fichier existe déjà dans la base de données.
+     * Checks if a file name already exists in the database.
      *
-     * @param name le nom du fichier
-     * @return true si le nom existe, sinon false
+     * @param name the file name
+     * @return true if the name exists, false otherwise
      */
     private boolean fileNameExists(String name) {
         try (var stmt = connection.prepareStatement("SELECT COUNT(*) FROM TranslatedFiles WHERE name = ?")) {
@@ -162,10 +161,10 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Insère un nouveau fichier traduit dans la base de données.
+     * Inserts a new translated file into the database.
      *
-     * @param file le fichier à insérer
-     * @return l'ID généré
+     * @param file the file to insert
+     * @return the generated ID
      */
     private int insertTranslatedFile(TranslatedFileDto file) {
         String sql = """
@@ -194,10 +193,10 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Met à jour un fichier traduit existant dans la base de données.
+     * Updates an existing translated file in the database.
      *
-     * @param file le fichier à mettre à jour
-     * @return le nombre de lignes affectées
+     * @param file the file to update
+     * @return the number of affected rows
      */
     private int updateTranslatedFile(TranslatedFileDto file) {
         String sql = """
@@ -216,11 +215,11 @@ public class TranslatedFileDao {
     }
 
     /**
-     * Convertit une ligne de {@link ResultSet} en un {@link TranslatedFileDto}.
+     * Converts a {@link ResultSet} row into a {@link TranslatedFileDto}.
      *
-     * @param rs le result set positionné sur une ligne valide
-     * @return le DTO correspondant
-     * @throws SQLException en cas d'erreur d'accès aux données
+     * @param rs the result set positioned on a valid row
+     * @return the corresponding DTO
+     * @throws SQLException if a data access error occurs
      */
     private TranslatedFileDto mapRowToFile(ResultSet rs) throws SQLException {
         return new TranslatedFileDto(

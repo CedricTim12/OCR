@@ -8,24 +8,24 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * La classe {@code LanguageDao} gère l'accès aux données de la table.
- * Elle fournit des méthodes pour récupérer, insérer et rechercher des langues dans la base de données.
+ * The {@code LanguageDao} class manages data access to the table.
+ * It provides methods to retrieve, insert and search for languages in the database.
  */
 public class LanguageDao {
     private final Connection connection;
 
     /**
-     * Crée une instance de {@code LanguageDao} en établissant une connexion via {@link ConnectionManager}.
+     * Creates an instance of {@code LanguageDao} by establishing a connection via {@link ConnectionManager}.
      */
     public LanguageDao() {
         this.connection = ConnectionManager.getConnection();
     }
 
     /**
-     * Récupère toutes les langues stockées dans la base de données.
+     * Retrieves all languages stored in the database.
      *
-     * @return une liste de {@link LanguageDto} représentant les langues.
-     * @throws RepositoryException en cas d'erreur SQL.
+     * @return a list of {@link LanguageDto} representing the languages.
+     * @throws RepositoryException in case of SQL error.
      */
     public List<LanguageDto> findAll() {
         List<LanguageDto> languages = new ArrayList<>();
@@ -41,11 +41,11 @@ public class LanguageDao {
     }
 
     /**
-     * Recherche une langue par son nom.
+     * Searches for a language by its name.
      *
-     * @param name le nom de la langue recherchée.
-     * @return un {@link Optional} contenant la langue si elle existe, sinon vide.
-     * @throws RepositoryException en cas d'erreur SQL.
+     * @param name the name of the language to search for.
+     * @return an {@link Optional} containing the language if it exists, empty otherwise.
+     * @throws RepositoryException in case of SQL error.
      */
     public Optional<LanguageDto> findByName(String name) {
         String sql = "SELECT * FROM Languages WHERE name = ?";
@@ -63,11 +63,11 @@ public class LanguageDao {
     }
 
     /**
-     * Recherche une langue par son identifiant.
+     * Searches for a language by its identifier.
      *
-     * @param id l'identifiant de la langue.
-     * @return un {@link Optional} contenant la langue si elle existe, sinon vide.
-     * @throws RepositoryException en cas d'erreur SQL.
+     * @param id the language identifier.
+     * @return an {@link Optional} containing the language if it exists, empty otherwise.
+     * @throws RepositoryException in case of SQL error.
      */
     public Optional<LanguageDto> findById(int id) {
         String sql = "SELECT * FROM Languages WHERE id = ?";
@@ -85,11 +85,11 @@ public class LanguageDao {
     }
 
     /**
-     * Insère une nouvelle langue dans la base de données.
+     * Inserts a new language into the database.
      *
-     * @param language l'objet {@link LanguageDto} à insérer.
-     * @return l'identifiant auto-généré de la langue insérée.
-     * @throws RepositoryException en cas d'erreur SQL ou d'échec de l'insertion.
+     * @param language the {@link LanguageDto} object to insert.
+     * @return the auto-generated identifier of the inserted language.
+     * @throws RepositoryException in case of SQL error or insertion failure.
      */
     public int save(LanguageDto language) {
         String sql = "INSERT INTO Languages (name, ocrName, lectoName) VALUES (?, ?, ?)";
@@ -116,13 +116,18 @@ public class LanguageDao {
     }
 
     /**
-     * Convertit une ligne de {@link ResultSet} en objet {@link LanguageDto}.
+     * Converts a {@link ResultSet} row into a {@link LanguageDto} object.
      *
-     * @param rs le résultat de la requête SQL.
-     * @return un objet {@link LanguageDto} correspondant à la ligne.
-     * @throws SQLException en cas de problème d'accès aux colonnes.
+     * @param rs the SQL query result.
+     * @return a {@link LanguageDto} object corresponding to the row.
+     * @throws SQLException in case of column access issues.
      */
     private LanguageDto mapRowToLanguage(ResultSet rs) throws SQLException {
-        return new LanguageDto(rs.getInt("id"), rs.getString("name"), rs.getString("ocrName"), rs.getString("lectoName"));
+        return new LanguageDto(
+                rs.getInt("id"),
+                rs.getString("name"),
+                rs.getString("ocrName"),
+                rs.getString("lectoName")
+        );
     }
 }
