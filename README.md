@@ -123,10 +123,35 @@ Lors de la réalisation des tests fonctionnels, nous avons constatés les probl�
 ## Retrospective
 
 Nous avons constaté les différences suivantes entre le diagramme de classes imaginés au départ et l'implémentation réalisée : 
+Package par Package et classe par classe
+Utils:
+	- FileUtils s'est vu ajoutée tout un tas de nouvelles fonctionnalités nécessaires, tel le changement de dossier de travail, la lecture et suppression de fichier, ou encore l'ajout de fichier téléchargé
+	- L'énumération Languages a été transformée en table dans la base de données afin de faciliter l'ajout de nouvelles langues si nécessaire.
+		
+	Note: Concernant les langues, nous avons décider de ne pas avoir à disposition plus de langue qu'actuellement. En effet, l'OCR Tesseract et le système de traduction Lecto bien qu'ils respectent tout deux l'ISO 639, ils ne respectent pas la même révision, respectivement 1 et 2. L'association d'une langue Tesseract à une langue Lecto était un travail conséquent qui sortait du cadre de ce travail.
+	
+Repository: 
+	- UserDAO n'a pas eu de modification majeure
+	- UserRepository s'est vu changée en TraductionRepository afin de correspondre aux changements de la base de données, il a donc aussi reçu plusieurs nouvelles fonctions associées au fichiers traduits
+	- ConnectionManager est restée sensiblement identique
+	
+	Ont été ajouté: LanguageDao et TranslatedFileDao, de nouveau afin de correspondre aux changements de la base de données
+	Nous avons donc 3 Dao qui gère chacun une table de la base de données
+ 
+DTO: Comme ci dessus, en plus de UserDto, ont été ajoutés LanguageDto et TranslatedFileDto
+ 
+Model:
+	- User est restée sensiblement la même, bien que les méthodes elles sont passées par plusieurs itérations
+	- OCRScanner, à l'exception de quelques méthodes simples, est resté la même
+	- Translation, idem
+	- Facade s'est vue devenue gestionnaire des erreurs, interceptant les erreurs checked et les relançant en unchecked plus digérable pour l'interface utilisateur
 
-- ...
-
-
+Controlleur: 
+	- Controller renommée OCRController, elle à bien évidemment été ajoutée de tout un tas de méthodes pour la connexion entre la vue et le modèle
+			OCRController s'est vue aussi devenir observateur sur le scanneur OCR afin de lancer immédiatement la traduction du texte retourné par le scanneur OCR.
+	- FXController a été ajoutée et est en soit une vue. C'est le controlleur fxml qui possède donc toute les méthodes appelées par les vues fxml, et s'occupe aussi d'intercepter les erreurs unchecked et de les afficher à l'utilisateur.
+		FXController est aussi observateur sur Translation afin de recevoir directement le texte traduit lorsque Translation à une réponse de l'API de traduction.
+		
 ## SonarQube
 
 Un premier network docker
@@ -140,6 +165,6 @@ Exécuter les tests avec Jacoco qui génère un rapport utilisé par SQ
 
 Lancer l'analyse SQ avec la commande suivante.
 Adapter le dossier source (pwd avec le path complet de \traductionOCR)
-```docker run --rm --network sonar-network -v "${pwd}:/usr/src" -e SONAR_HOST_URL="http://sonarqube:9000" -e SONAR_TOKEN="sqa_fe00cdb97dc378e7bdb00bf68fb84ba42d2576ed" sonarsource/sonar-scanner-cli ```
+```docker run --rm --network sonar-network -v "${pwd}:/usr/src" -e SONAR_HOST_URL="http://sonarqube:9000" -e SONAR_TOKEN="${votre_token}" sonarsource/sonar-scanner-cli
 
 Consulter le rapport SQ sur http://localhost:9000 (s'assurer que le conteneur docker SQ tourne)

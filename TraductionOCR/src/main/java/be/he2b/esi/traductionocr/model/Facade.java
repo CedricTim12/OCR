@@ -2,6 +2,7 @@ package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
+import be.he2b.esi.traductionocr.repository.RepositoryException;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 
@@ -11,6 +12,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.NotDirectoryException;
+import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -59,7 +61,7 @@ public class Facade {
         try {
             FileUtils.writeTo(translation, name);
         } catch (IOException e) {
-            throw new RuntimeException("Could not save translation", e.getCause());
+            throw new RepositoryException("Could not save translation", e.getCause());
         }
     }
 
@@ -76,7 +78,7 @@ public class Facade {
         try {
             return this.user.getImagesToScan();
         } catch (IOException e) {
-            throw new RuntimeException("Could not get images", e.getCause());
+            throw new FileException("Could not get images", e.getCause());
         }
     }
 
@@ -101,17 +103,12 @@ public class Facade {
         this.translation.setDest(dest);
     }
 
-    public void runTranslation() {
-        this.translation.start();
-    }
-
     public TranslatedFileDto getTranslationByName(String name) {
         return traductionRepository.findTranslatedFileByName(name);
     }
 
     public void deleteTranslationByName(String name) {
         TranslatedFileDto translatedFileDto = traductionRepository.findTranslatedFileByName(name);
-
         traductionRepository.deleteFile(translatedFileDto.id());
     }
 
@@ -141,7 +138,7 @@ public class Facade {
         try {
             this.scanner.setFileToScan(imageName);
         } catch (FileNotFoundException e) {
-            throw new RuntimeException("Cannot set file to scan" + e);
+            throw new FileException("Cannot set file to scan" + e);
         }
     }
 
@@ -182,7 +179,7 @@ public class Facade {
         try {
             FileUtils.setImagesFolder(path + "/");
         } catch (NotDirectoryException e) {
-            throw new RuntimeException("Cannot update images folder", e.getCause());
+            throw new FileException("Cannot update images folder", e.getCause());
         }
     }
 
@@ -195,7 +192,7 @@ public class Facade {
         try {
             FileUtils.setTranslationsFolder(path + "/");
         } catch (NotDirectoryException e) {
-            throw new RuntimeException("Could not update translations folder", e.getCause());
+            throw new FileException("Could not update translations folder", e.getCause());
         }
     }
 
@@ -217,9 +214,9 @@ public class Facade {
         try {
             FileUtils.downloadOCRLanguage(lang);
         } catch (IOException e) {
-            throw new RuntimeException("Erreur lors du téléchargement du .traineddata ", e.getCause());
+            throw new FileException("Erreur lors du téléchargement du .traineddata ", e.getCause());
         } catch (URISyntaxException e) {
-            throw new RuntimeException("Erreur lors de l'écriture du nouveau fichier .traineddata", e.getCause());
+            throw new FileException("Erreur lors de l'écriture du nouveau fichier .traineddata", e.getCause());
         }
     }
 
@@ -232,7 +229,25 @@ public class Facade {
         try{
             return FileUtils.isTrainedDataFound(lang);
         } catch (URISyntaxException e) {
-            throw new RuntimeException("Erreur lors de l'ouverture du dossier ou fichier", e.getCause());
+            throw new FileException("Erreur lors de l'ouverture du dossier ou fichier", e.getCause());
+        }
+    }
+
+    public String readTranslationFile(String fileName){
+        try {
+            return FileUtils.readTranslationFile(fileName);
+        }
+        catch (IOException e){
+            throw new FileException("Erreur lors de la lecture de la traduction", e.getCause());
+        }
+    }
+
+    public void deleteFile(String fileName) {
+        try{
+            FileUtils.deleteFile(fileName);
+        }
+        catch (IOException e){
+            throw new FileException("Erreur lors de la suppression du fichier: " + fileName, e.getCause());
         }
     }
 

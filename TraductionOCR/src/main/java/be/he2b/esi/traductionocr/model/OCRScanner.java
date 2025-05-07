@@ -13,7 +13,7 @@ import java.nio.file.Path;
 
 
 public class OCRScanner extends Thread {
-    private static Path fileToScan;
+    private Path fileToScan;
     private final Tesseract tesseract;
     private final PropertyChangeSupport observable;
 
@@ -49,12 +49,13 @@ public class OCRScanner extends Thread {
      * Starts the OCR scan on the currently set image file. Fires a property change to observers with result of the scan
      * @throws RuntimeException After having caught a possible TesseractException from scanning the image
      */
+    @Override
     public void run() {
         try {
             String results = tesseract.doOCR(fileToScan.toFile());
             observable.firePropertyChange("resultOCR", null, results);
         } catch (TesseractException e) {
-            throw new RuntimeException("Erreur lors de l'exécution de l'OCR", e.getCause());
+            throw new FileException("Erreur lors de l'exécution de l'OCR", e.getCause());
         }
 
     }

@@ -3,7 +3,9 @@ package be.he2b.esi.traductionocr.controller;
 import be.he2b.esi.traductionocr.OCRApplication;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
-import be.he2b.esi.traductionocr.utils.FileUtils;
+import be.he2b.esi.traductionocr.model.FileException;
+import be.he2b.esi.traductionocr.repository.LanguageDao;
+import be.he2b.esi.traductionocr.repository.RepositoryException;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -31,7 +33,6 @@ public class FXController implements PropertyChangeListener {
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        System.out.println("FXController: propertyChange L22");
         Platform.runLater(()-> {
             this.buttonTranslate.setDisable(false);
             app.setRoot("result");
@@ -41,7 +42,7 @@ public class FXController implements PropertyChangeListener {
                 try {
                     newController.imageScanned.setImage(new Image(new FileInputStream(this.controller.getCurrentImageURL())));
                 } catch (FileNotFoundException e) {
-                    throw new RuntimeException(e);
+                    app.showErrorDialog(e.getMessage());
                 }
         });
     }
@@ -58,6 +59,11 @@ public class FXController implements PropertyChangeListener {
 
         this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
         this.controller.removeMissingTranslationsFromDb(userId);
+        try {
+            this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
+        }catch (FileException e){
+            this.app.showErrorDialog(e.getMessage());
+        }
         this.listViewTranslations.getItems().setAll(this.controller.getTranslations(userId));
     }
 
@@ -126,7 +132,7 @@ public class FXController implements PropertyChangeListener {
             else{
                 app.showErrorDialogAndDownloadLanguage(originLang.name());
             }
-        }catch (RuntimeException e){
+        }catch (FileException e){
             app.showErrorDialog(e.getMessage());
         }
     }
@@ -142,12 +148,11 @@ public class FXController implements PropertyChangeListener {
         if (selectedFile == null) {
             return;
         }
-
-        String imagePath = selectedFile.originalImage();
-        app.setRoot("result");
-        FXController newController = (FXController) app.getController();
         try {
-            String translatedText = FileUtils.readTranslationFile(selectedName);
+            String translatedText = this.controller.readTranslationFile(selectedName);
+            String imagePath = selectedFile.originalImage();
+            app.setRoot("result");
+            FXController newController = (FXController) app.getController();
             newController.labelTranslation.setText(translatedText);
         }catch (IOException e){
             throw new RuntimeException("Erreur de lecture du fichier traduit : ", e.getCause());
@@ -156,7 +161,7 @@ public class FXController implements PropertyChangeListener {
             newController.imageScanned.setImage(new Image(new FileInputStream(imagePath)));
             newController.labelScanned.setText("");
         } catch (IOException e) {
-            throw new RuntimeException("Erreur lors du chargement de la page de résultat", e.getCause());
+            app.showErrorDialog(e.getMessage());
         }
 
     }
@@ -175,19 +180,26 @@ public class FXController implements PropertyChangeListener {
 
         controller.deleteTranslation(trueName);
         try {
-            FileUtils.deleteFile(selectedName+".txt");
-        }catch (IOException e){
-            throw new RuntimeException("Erreur lors de l'écriture du fichier :", e);
+            this.controller.deleteFile(selectedName+".txt");
+        }catch (FileException e){
+            app.showErrorDialog(e.getMessage());
         }
 
         listViewTranslations.getItems().remove(selectedName);
 
     }
 
-
+    /**
+     * Loads the image in a window to be shown to the user
+     */
     @FXML
     private void loadPreview(){
-        String path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+        Object obj = this.listViewImagestoTranslate.getSelectionModel().getSelectedItem();
+        String path;
+        if(obj != null)
+             path = this.controller.getImage(this.listViewImagestoTranslate.getSelectionModel().getSelectedItem());
+        else
+            return;
         try {
             this.imagePreview.setImage(new Image(new FileInputStream(path)));
         } catch (FileNotFoundException e) {
@@ -208,7 +220,7 @@ public class FXController implements PropertyChangeListener {
             try {
                 this.controller.updateImagesFolder(selectedDir.toPath().toString());
                 this.listViewImagestoTranslate.getItems().setAll(this.controller.getImages());
-            }catch (RuntimeException e){
+            }catch (FileException e){
                 app.showErrorDialog(e.getMessage());
             }
         }
@@ -238,7 +250,7 @@ public class FXController implements PropertyChangeListener {
         if (selectedDir != null) {
             try {
                 this.controller.updateTranslationsFolder(selectedDir.toPath().toString());
-            }catch (RuntimeException e){
+            }catch (FileException e){
                 app.showErrorDialog(e.getMessage());
             }
         }
@@ -282,7 +294,7 @@ public class FXController implements PropertyChangeListener {
                     this.controller.getCurrentImageURL(),
                     this.labelTranslation.getText(),
                     userId);
-        }catch (RuntimeException e){
+        }catch (RepositoryException e){
             app.showErrorDialog(e.getMessage());
         }
     }
@@ -307,7 +319,7 @@ public class FXController implements PropertyChangeListener {
         try {
             if (!this.controller.isTrainedDataFound(originLang.ocrName()))
                 app.showErrorDialogAndDownloadLanguage(originLang.name());
-        }catch (RuntimeException e){
+        }catch (FileException e){
             app.showErrorDialog(e.getMessage());
         }
     }
@@ -320,7 +332,7 @@ public class FXController implements PropertyChangeListener {
         LanguageDto originLang = controller.getLanguageByName(selectedOriginName);
         try {
             this.controller.downloadLanguage(originLang.ocrName());
-        }catch (RuntimeException e){
+        }catch (FileException e){
             app.showErrorDialog(e.getMessage());
         }
     }

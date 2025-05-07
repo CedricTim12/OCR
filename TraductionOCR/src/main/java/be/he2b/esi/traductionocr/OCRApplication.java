@@ -4,18 +4,11 @@ import be.he2b.esi.traductionocr.controller.FXController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -23,12 +16,6 @@ import java.io.IOException;
 import java.util.Optional;
 
 public class OCRApplication extends Application {
-    @FXML
-    private Button buttonLogin;
-
-    @FXML
-    private Button buttonBack;
-
     private Scene scene;
 
     private FXMLLoader loader;
@@ -157,11 +144,4 @@ public class OCRApplication extends Application {
         launch();
     }
 }
-
-
-
-//todo: fix User. The added lines to the translatedfiles tables don't get a user_id
-
-//todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
-
 //todo: enregistrer sous json teste original et traduction?

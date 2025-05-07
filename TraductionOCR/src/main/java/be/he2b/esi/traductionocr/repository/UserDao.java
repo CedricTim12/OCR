@@ -156,10 +156,8 @@ public class UserDao {
             return existing.get().id();
         }
 
-        if (user.id() > 0 && findById(user.id()).isPresent()) {
-            if (update(user) > 0) {
+        if (user.id() > 0 && findById(user.id()).isPresent() && (update(user) > 0)) {
                 return user.id();
-            }
         }
 
         return insert(user);

@@ -118,7 +118,7 @@ public class TranslatedFileDao {
 
         boolean alreadyExists = fileNameExists(file.name());
         if (alreadyExists) {
-            throw new RuntimeException("Un fichier avec ce nom existe déjà.");
+            throw new RepositoryException("Un fichier avec ce nom existe déjà.");
         } else {
             return insertTranslatedFile(file);
         }
