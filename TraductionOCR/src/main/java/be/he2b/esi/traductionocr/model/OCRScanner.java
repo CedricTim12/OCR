@@ -13,7 +13,7 @@ import java.nio.file.Path;
 
 
 public class OCRScanner extends Thread {
-    private Path fileToScan;
+    private static Path fileToScan;
     private final Tesseract tesseract;
     private final PropertyChangeSupport observable;
 

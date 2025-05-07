@@ -154,16 +154,11 @@ public class FXController implements PropertyChangeListener {
             app.setRoot("result");
             FXController newController = (FXController) app.getController();
             newController.labelTranslation.setText(translatedText);
-        }catch (IOException e){
-            throw new RuntimeException("Erreur de lecture du fichier traduit : ", e.getCause());
-        }
-        try {
             newController.imageScanned.setImage(new Image(new FileInputStream(imagePath)));
             newController.labelScanned.setText("");
-        } catch (IOException e) {
-            app.showErrorDialog(e.getMessage());
+        }catch (FileException | IOException e){
+            app.showErrorDialog("Erreur de lecture du fichier traduit : " + e.getMessage());
         }
-
     }
 
     /**
@@ -294,6 +289,7 @@ public class FXController implements PropertyChangeListener {
                     this.controller.getCurrentImageURL(),
                     this.labelTranslation.getText(),
                     userId);
+            this.app.showConfirmDialog("Fichier sauvé!");
         }catch (RepositoryException e){
             app.showErrorDialog(e.getMessage());
         }
