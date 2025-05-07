@@ -140,6 +140,6 @@ Exécuter les tests avec Jacoco qui génère un rapport utilisé par SQ
 
 Lancer l'analyse SQ avec la commande suivante.
 Adapter le dossier source (pwd avec le path complet de \traductionOCR)
-```docker run --rm --network sonar-network -v "${pwd}:/usr/src" -e SONAR_HOST_URL="http://sonarqube:9000" -e SONAR_TOKEN="sqa_fe00cdb97dc378e7bdb00bf68fb84ba42d2576ed" sonarsource/sonar-scanner-cli ```
+```docker run --rm --network sonar-network -v "${pwd}:/usr/src" -e SONAR_HOST_URL="http://sonarqube:9000" -e SONAR_TOKEN="${votre_token}" sonarsource/sonar-scanner-cli
 
 Consulter le rapport SQ sur http://localhost:9000 (s'assurer que le conteneur docker SQ tourne)
