@@ -102,7 +102,6 @@ public class OCRController implements PropertyChangeListener{
 
     @Override
     public void propertyChange(PropertyChangeEvent evt) {
-        System.out.println("Dans OCRcontroller propertychange L80");
         this.facade.setToTranslate((String) evt.getNewValue());
         this.facade.translate();
     }

@@ -157,11 +157,4 @@ public class OCRApplication extends Application {
         launch();
     }
 }
-
-
-
-//todo: fix User. The added lines to the translatedfiles tables don't get a user_id
-
-//todo: ajouter bouton pour supprimer traduction (fichier et entrée dans la db)
-
 //todo: enregistrer sous json teste original et traduction?
