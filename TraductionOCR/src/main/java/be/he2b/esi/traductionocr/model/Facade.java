@@ -12,7 +12,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.nio.file.Files;
 import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -80,7 +79,7 @@ public class Facade {
         try {
             return this.user.getImagesToScan();
         } catch (IOException e) {
-            throw new FileException("Could not get images", e.getCause());
+            throw new FileException("Impossible de récupérer les images. ", e.getCause());
         }
     }
 
@@ -140,7 +139,7 @@ public class Facade {
         try {
             this.scanner.setFileToScan(imageName);
         } catch (FileNotFoundException e) {
-            throw new FileException("Cannot set file to scan" + e);
+            throw new FileException("Impossible de sélectionner le fichier à scanner. " + e);
         }
     }
 
@@ -181,7 +180,7 @@ public class Facade {
         try {
             FileUtils.setImagesFolder(path + "/");
         } catch (NotDirectoryException e) {
-            throw new FileException("Cannot update images folder", e.getCause());
+            throw new FileException("Impossible de mettre à jour le dossier images", e.getCause());
         }
     }
 
@@ -194,7 +193,7 @@ public class Facade {
         try {
             FileUtils.setTranslationsFolder(path + "/");
         } catch (NotDirectoryException e) {
-            throw new FileException("Could not update translations folder", e.getCause());
+            throw new FileException("Impossible de mettre à jour le dossier traduction", e.getCause());
         }
     }
 

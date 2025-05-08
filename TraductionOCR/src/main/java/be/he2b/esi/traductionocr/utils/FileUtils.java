@@ -120,7 +120,7 @@ public class FileUtils {
         if (isFolderFound(imagesFolder))
             FileUtils.imagesFolder = imagesFolder;
         else
-            throw new NotDirectoryException("Cannot set image folder to: " + imagesFolder);
+            throw new NotDirectoryException("Impossible de changer le dossier images. " + imagesFolder);
     }
 
     /**
@@ -131,7 +131,7 @@ public class FileUtils {
         if (isFolderFound(translationsFolder))
             FileUtils.translationsFolder = translationsFolder;
         else
-            throw new NotDirectoryException("Cannot set translations folder to: " + translationsFolder);
+            throw new NotDirectoryException("Impossible de changer le dossier de traduction. " + translationsFolder);
     }
 
 

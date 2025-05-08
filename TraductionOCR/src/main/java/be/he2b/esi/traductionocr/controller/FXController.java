@@ -160,7 +160,7 @@ public class FXController implements PropertyChangeListener {
             return;
         }
         try {
-            String translatedText = this.controller.readTranslationFile(selectedName);
+            String translatedText = this.controller.readTranslationFile(trueName);
             String imagePath = selectedFile.originalImage();
             app.setRoot("result");
             FXController newController = (FXController) app.getController();
@@ -186,7 +186,7 @@ public class FXController implements PropertyChangeListener {
 
         try {
             this.controller.deleteTranslation(trueName);
-            this.controller.deleteFile(selectedName+".txt");
+            this.controller.deleteFile(trueName +".txt");
         }catch (FileException e){
             app.showErrorDialog(e.getMessage());
         }

@@ -98,7 +98,7 @@ public class TranslatedFileDao {
             ResultSet rs = stmt.executeQuery();
             return mapRowToFile(rs);
         } catch (SQLException e) {
-            throw new RepositoryException("findTranslatedFileByName error", e);
+            throw new RepositoryException("Erreur lors de la récupération de la traduction. ", e);
         }
     }
 
@@ -136,7 +136,7 @@ public class TranslatedFileDao {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RepositoryException("deleteTranslatedFile error", e);
+            throw new RepositoryException("Erreur lors de la suppression d'une traduction. ", e);
         }
     }
 
@@ -188,31 +188,9 @@ public class TranslatedFileDao {
                 throw new RepositoryException("No rows were affected by the insert.", null);
             }
         } catch (SQLException e) {
-            throw new RepositoryException("insertTranslatedFile error", e);
+            throw new RepositoryException("Erreur lors de l'inerstion dans la base de données d'un fichier traduit. ", e);
         }
         return -1;
-    }
-
-    /**
-     * Updates an existing translated file in the database.
-     *
-     * @param file the file to update
-     * @return the number of affected rows
-     */
-    private int updateTranslatedFile(TranslatedFileDto file) {
-        String sql = """
-                UPDATE TranslatedFiles
-                SET name = ?, originalImage = ?
-                WHERE id = ?
-                """;
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, file.name());
-            stmt.setString(2, file.originalImage());
-            stmt.setInt(3, file.id());
-            return stmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new RepositoryException("updateTranslatedFile error", e);
-        }
     }
 
     /**

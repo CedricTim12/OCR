@@ -152,6 +152,10 @@ Controlleur:
 	- FXController a été ajoutée et est en soit une vue. C'est le controlleur fxml qui possède donc toute les méthodes appelées par les vues fxml, et s'occupe aussi d'intercepter les erreurs unchecked et de les afficher à l'utilisateur.
 		FXController est aussi observateur sur Translation afin de recevoir directement le texte traduit lorsque Translation à une réponse de l'API de traduction.
 		
+		
+Concernant la sauvegarde des fichiers, il serait préférable d'enregistrer sous un format json afin de aussi sauvé le texte scanné pour permettre d'afficher le texte scanné original sans rescanner avec l'OCR.
+
+
 ## SonarQube
 
 Un premier network docker

@@ -63,58 +63,6 @@ public class LanguageDao {
         return Optional.empty();
     }
 
-    /**
-     * Searches for a language by its identifier.
-     *
-     * @param id the language identifier.
-     * @return an {@link Optional} containing the language if it exists, empty otherwise.
-     * @throws RepositoryException in case of SQL error.
-     */
-    public Optional<LanguageDto> findById(int id) {
-        String sql = "SELECT * FROM Languages WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setInt(1, id);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(mapRowToLanguage(rs));
-                }
-            }
-        } catch (SQLException e) {
-            throw new RepositoryException("Erreur lors de la recherche de langue par ID", e);
-        }
-        return Optional.empty();
-    }
-
-    /**
-     * Inserts a new language into the database.
-     *
-     * @param language the {@link LanguageDto} object to insert.
-     * @return the auto-generated identifier of the inserted language.
-     * @throws RepositoryException in case of SQL error or insertion failure.
-     */
-    public int save(LanguageDto language) {
-        String sql = "INSERT INTO Languages (name, ocrName, lectoName) VALUES (?, ?, ?)";
-        try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setString(1, language.name());
-            stmt.setString(2, language.ocrName());
-            stmt.setString(3, language.lectoName());
-
-            int affectedRows = stmt.executeUpdate();
-            if (affectedRows == 0) {
-                throw new RepositoryException("Échec de l'insertion de la langue.", null);
-            }
-
-            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new RepositoryException("Échec de la récupération de l'ID généré après insertion.", null);
-                }
-            }
-        } catch (SQLException e) {
-            throw new RepositoryException("Erreur lors de l'insertion de la langue", e);
-        }
-    }
 
     /**
      * Converts a {@link ResultSet} row into a {@link LanguageDto} object.

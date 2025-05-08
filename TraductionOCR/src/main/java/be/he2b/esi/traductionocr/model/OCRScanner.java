@@ -35,7 +35,7 @@ public class OCRScanner extends Thread {
            fileToScan = FileUtils.getImage(imageName);
         }
         else
-            throw new FileNotFoundException("No File found: " + imageName);
+            throw new FileNotFoundException("Aucun fichier trouvé: " + imageName);
     }
 
     public boolean isFileFound(String imageName){
