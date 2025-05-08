@@ -73,7 +73,7 @@ class UserDaoTest {
     void shouldNotSaveUser_WhenNameIsEmpty() {
         UserDto invalidUser = new UserDto(0, "");
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        RepositoryException exception = assertThrows(RepositoryException.class, () -> {
             dao.save(invalidUser);
         });
         assertEquals("Le nom de l'utilisateur ne peut pas être vide.", exception.getMessage());

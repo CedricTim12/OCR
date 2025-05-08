@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -92,7 +93,7 @@ class TranslatedFileDaoTest {
     void shouldNotSaveFile_WhenNameIsEmpty() {
         TranslatedFileDto file = new TranslatedFileDto(125, 1, "", "testImage.png");
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        RepositoryException exception = assertThrows(RepositoryException.class, () -> {
             dao.saveTranslatedFile(file);
         });
         assertEquals("Le nom du fichier ne peut pas être vide.", exception.getMessage());
@@ -120,7 +121,7 @@ class TranslatedFileDaoTest {
     void shouldNotSaveFile_WhenNameContainsIllegalCharacters() {
         TranslatedFileDto file = new TranslatedFileDto(128, 1, "bad|name", "testImage.png");
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        RepositoryException exception = assertThrows(RepositoryException.class, () -> {
             dao.saveTranslatedFile(file);
         });
         assertEquals("Le nom du fichier contient des caractères interdits.", exception.getMessage());
