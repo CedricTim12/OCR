@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class FXController implements PropertyChangeListener {
@@ -248,6 +250,14 @@ public class FXController implements PropertyChangeListener {
     @FXML
     private void changeTranslationsFolder(){
         DirectoryChooser chooser = new DirectoryChooser();
+
+        if(!this.controller.isFolderFound(this.controller.getTranslationsFolder().toString())) {
+            try {
+                this.controller.createFolder(this.controller.getTranslationsFolder().toString());
+            }catch (FileException e){
+                this.app.showErrorDialog(e.getMessage());
+            }
+        }
         chooser.setInitialDirectory(this.controller.getTranslationsFolder());
         chooser.setTitle("Sélectionner un nouveau dossier pour les traductions");
         File selectedDir = chooser.showDialog(this.app.getStage());
@@ -265,6 +275,13 @@ public class FXController implements PropertyChangeListener {
      */
     @FXML
     private void openTranslationsFolder(){
+        if(!this.controller.isFolderFound(this.controller.getTranslationsFolder().toString())) {
+            try {
+                this.controller.createFolder(this.controller.getTranslationsFolder().toString());
+            }catch (FileException e){
+                this.app.showErrorDialog(e.getMessage());
+            }
+        }
         try {
             Desktop.getDesktop().open(new File(this.controller.getTranslationsFolder().toURI()));
         } catch (IOException e) {
@@ -349,6 +366,14 @@ public class FXController implements PropertyChangeListener {
         LanguageDto originLang = controller.getLanguageByName(selectedOriginName);
         try {
             this.controller.downloadLanguage(originLang.ocrName());
+        }catch (FileException e){
+            app.showErrorDialog(e.getMessage());
+        }
+    }
+
+    public void createFolder(String path){
+        try {
+            this.controller.createFolder(path);
         }catch (FileException e){
             app.showErrorDialog(e.getMessage());
         }

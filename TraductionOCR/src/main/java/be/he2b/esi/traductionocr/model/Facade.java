@@ -12,7 +12,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
 import java.nio.file.NotDirectoryException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -114,13 +116,16 @@ public class Facade {
 
     public void removeMissingTranslationsFromDb(int userId) {
         List<TranslatedFileDto> translationsInDb = traductionRepository.findFilesByUserId(userId);
-        List<String> translationFiles = FileUtils.getTranslationsFolderContent();
-
-        for (TranslatedFileDto file : translationsInDb) {
-            String actualFileName = file.name() + ".txt";
-            if (!translationFiles.contains(actualFileName)) {
-                traductionRepository.deleteFile(file.id());
+        try {
+            List<String> translationFiles = FileUtils.getTranslationsFolderContent();
+            for (TranslatedFileDto file : translationsInDb) {
+                String actualFileName = file.name() + ".txt";
+                if (!translationFiles.contains(actualFileName)) {
+                    traductionRepository.deleteFile(file.id());
+                }
             }
+        }catch (IOException e){
+            throw new FileException("Erreur fichiers : ", e.getCause());
         }
     }
 
@@ -257,4 +262,15 @@ public class Facade {
         return traductionRepository.findAllLanguages();
     }
 
+    public void createFolder(String path){
+        try {
+            FileUtils.createFolder(Path.of(path));
+        }catch (IOException e){
+            throw new FileException("Erreur lors de la création du dossier: ", e.getCause());
+        }
+    }
+
+    public boolean isFolderFound(String path){
+        return FileUtils.isFolderFound(path);
+    }
 }

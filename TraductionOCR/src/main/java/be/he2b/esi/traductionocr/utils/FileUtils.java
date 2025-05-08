@@ -183,7 +183,10 @@ public class FileUtils {
         }
     }
 
-    public static List<String> getTranslationsFolderContent(){
+    public static List<String> getTranslationsFolderContent() throws IOException {
+        if(!isFolderFound(imagesFolder)){
+            createFolder(Path.of(imagesFolder));
+        }
         List<String> translations = new ArrayList<>();
         File folder = Paths.get(translationsFolder).toFile();
         if (folder.isDirectory()) {
@@ -195,6 +198,10 @@ public class FileUtils {
             }
         }
         return translations;
+    }
+
+    public static void createFolder(Path path) throws IOException{
+        Files.createDirectory(path);
     }
 
 
