@@ -1,4 +1,4 @@
-package be.he2b.esi.traductionocr.model;
+package be.he2b.esi.traductionocr.exception;
 
 /**
  * Exception personnalisée utilisée pour encapsuler les erreurs de fichiers

@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.UserDto;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -148,7 +149,7 @@ public class UserDao {
      */
     public int save(UserDto user) {
         if (user.name() == null || user.name().trim().isEmpty()) {
-            throw new IllegalArgumentException("Le nom de l'utilisateur ne peut pas être vide.");
+            throw new RepositoryException("Le nom de l'utilisateur ne peut pas être vide.");
         }
 
         Optional<UserDto> existing = findByName(user.name());

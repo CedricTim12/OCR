@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.exception.FileException;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;

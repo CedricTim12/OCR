@@ -1,4 +1,4 @@
-package be.he2b.esi.traductionocr.repository;
+package be.he2b.esi.traductionocr.exception;
 
 /**
  * Custom exception used to encapsulate errors occurring

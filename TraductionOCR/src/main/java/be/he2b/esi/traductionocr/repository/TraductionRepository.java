@@ -3,6 +3,7 @@ package be.he2b.esi.traductionocr.repository;
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
 import be.he2b.esi.traductionocr.dto.UserDto;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
 
 import java.sql.Connection;
 import java.util.*;
@@ -186,7 +187,7 @@ public class TraductionRepository {
             fileCache.put(generatedId, file);
             return generatedId;
         } else
-            throw new RepositoryException("Could not save file");
+            throw new RepositoryException("Impossible de sauvé le fichier");
     }
 
     /**
@@ -212,6 +213,7 @@ public class TraductionRepository {
     public void deleteFile(int id) {
         translatedFileDao.deleteTranslatedFile(id);
         fileCache.remove(id);
+
     }
 
     /**

@@ -1,6 +1,7 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -109,11 +110,11 @@ public class TranslatedFileDao {
      */
     public int saveTranslatedFile(TranslatedFileDto file) {
         if (file.name() == null || file.name().trim().isEmpty()) {
-            throw new IllegalArgumentException("Le nom du fichier ne peut pas être vide.");
+            throw new RepositoryException("Le nom du fichier ne peut pas être vide.");
         }
 
         if (file.name().matches(".*[\\\\/:*?\"<>|].*")) {
-            throw new IllegalArgumentException("Le nom du fichier contient des caractères interdits.");
+            throw new RepositoryException("Le nom du fichier contient des caractères interdits.");
         }
 
         boolean alreadyExists = fileNameExists(file.name());

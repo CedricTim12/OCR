@@ -2,7 +2,8 @@ package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
 import be.he2b.esi.traductionocr.dto.TranslatedFileDto;
-import be.he2b.esi.traductionocr.repository.RepositoryException;
+import be.he2b.esi.traductionocr.exception.FileException;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
 import be.he2b.esi.traductionocr.repository.TraductionRepository;
 import be.he2b.esi.traductionocr.utils.FileUtils;
 
@@ -12,7 +13,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.NotDirectoryException;
-import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -59,7 +59,7 @@ public class Facade {
     public void saveTranslation(String name, String path, String translation, int id) {
         this.user.saveTranslation(name, path, id);
         try {
-            FileUtils.writeTo(translation, name);
+            FileUtils.writeTo(translation,id + "_" + name);
         } catch (IOException e) {
             throw new RepositoryException("Could not save translation", e.getCause());
         }
@@ -117,12 +117,9 @@ public class Facade {
         List<String> translationFiles = FileUtils.getTranslationsFolderContent();
 
         for (TranslatedFileDto file : translationsInDb) {
-            String[] parts = file.name().split("_", 2);
-            if (parts.length == 2) {
-                String actualFileName = parts[1] + ".txt";
-                if (!translationFiles.contains(actualFileName)) {
-                    traductionRepository.deleteFile(file.id());
-                }
+            String actualFileName = file.name() + ".txt";
+            if (!translationFiles.contains(actualFileName)) {
+                traductionRepository.deleteFile(file.id());
             }
         }
     }

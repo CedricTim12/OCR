@@ -1,5 +1,7 @@
 package be.he2b.esi.traductionocr.repository;
 
+import be.he2b.esi.traductionocr.exception.RepositoryException;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;

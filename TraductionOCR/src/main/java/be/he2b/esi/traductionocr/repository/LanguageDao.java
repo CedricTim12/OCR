@@ -1,6 +1,8 @@
 package be.he2b.esi.traductionocr.repository;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.exception.RepositoryException;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,12 +1,12 @@
 package be.he2b.esi.traductionocr.model;
 
 import be.he2b.esi.traductionocr.dto.LanguageDto;
+import be.he2b.esi.traductionocr.exception.HTTPException;
 import be.he2b.esi.traductionocr.repository.LanguageDao;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.net.http.*;
 import java.util.concurrent.atomic.AtomicReference;
