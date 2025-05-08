@@ -63,7 +63,7 @@ public class Facade {
         try {
             FileUtils.writeTo(translation,id + "_" + name);
         } catch (IOException e) {
-            throw new RepositoryException("Could not save translation", e.getCause());
+            throw new RepositoryException("Impossible de sauver la traduction", e.getCause());
         }
     }
 

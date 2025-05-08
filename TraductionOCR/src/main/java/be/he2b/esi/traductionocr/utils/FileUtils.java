@@ -35,6 +35,9 @@ public class FileUtils {
      * @param name the file name (no extension)
      */
     public static void writeTo(String results, String name) throws IOException{
+        if(!isFolderFound(translationsFolder)){
+            createFolder(Path.of(translationsFolder));
+        }
         Path filePath = new File(translationsFolder + name + ".txt").toPath().toAbsolutePath();
         Files.write(filePath, results.getBytes(), StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
     }
@@ -89,10 +92,10 @@ public class FileUtils {
                     images.add((file.getName()));
                 }
             } else {
-                throw new IOException("Could not list files in the images directory.");
+                throw new IOException("Impossible de lister les images dans le dossier");
             }
         } else {
-            throw new IOException("Images folder is not a folder");
+            throw new IOException("Le dossier image n'est pas un dossier");
         }
         return images;
     }
