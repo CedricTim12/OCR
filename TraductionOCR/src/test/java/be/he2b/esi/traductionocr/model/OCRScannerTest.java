@@ -23,7 +23,7 @@ class OCRScannerTest {
     @Test
     void testOCRRealImage() throws FileNotFoundException, URISyntaxException, InterruptedException {
         OCRScanner scanner = new OCRScanner();
-        scanner.setFileToScan("img_1.png");
+        scanner.setFileToScan("en_example.png");
         scanner.setLanguage(new LanguageDto(1, "English", "eng", "en"));
 
         AtomicReference<String> result = new AtomicReference<>();
@@ -47,9 +47,9 @@ class OCRScannerTest {
 
     @Test
     void testSetFileToScan_validFile_setsPath() throws FileNotFoundException {
-        scanner.setFileToScan("img_1.png");
+        scanner.setFileToScan("fr_example.png");
         String path = scanner.getImageURL();
-        assertTrue(path.endsWith("img_1.png"), "The path should end with the image name");
+        assertTrue(path.endsWith("fr_example.png"), "The path should end with the image name");
     }
 
     @Test
@@ -59,7 +59,7 @@ class OCRScannerTest {
 
     @Test
     void testIsFileFound_returnsTrueForExistingFile() {
-        assertTrue(scanner.isFileFound("img_1.png"));
+        assertTrue(scanner.isFileFound("fr_example.png"));
     }
 
     @Test

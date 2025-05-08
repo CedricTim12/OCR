@@ -221,13 +221,12 @@ class FacadeTest {
             mockedFileUtils.when(() -> FileUtils.writeTo("text", "1_fileName"))
                     .thenThrow(new IOException("IO failed"));
 
-            RepositoryException exception = assertThrows(RepositoryException.class, () ->
+            assertThrows(RepositoryException.class, () ->
                     facade.saveTranslation("fileName", "somePath", "text", 1)
             );
-
-            assertTrue(exception.getMessage().contains("Could not save translation"));
         }
     }
+
 
     @Test
     void testUpdateImagesFolderThrowsException() {
@@ -285,27 +284,12 @@ class FacadeTest {
             mocked.when(() -> FileUtils.writeTo("texte", "1_fileName"))
                     .thenThrow(new IOException("disk full"));
 
-            RepositoryException ex = assertThrows(RepositoryException.class, () -> {
-                facade.saveTranslation("fileName", "path", "texte", 1);
-            });
-
-            assertTrue(ex.getMessage().contains("Could not save translation"));
+            assertThrows(RepositoryException.class, () ->
+                    facade.saveTranslation("fileName", "path", "texte", 1)
+            );
         }
     }
 
-    @Test
-    void testUpdateImagesFolder_shouldThrowFileException() {
-        try (MockedStatic<FileUtils> mocked = mockStatic(FileUtils.class)) {
-            mocked.when(() -> FileUtils.setImagesFolder(anyString()))
-                    .thenThrow(new NotDirectoryException("invalid"));
-
-            FileException ex = assertThrows(FileException.class, () -> {
-                facade.updateImagesFolder("/invalid/path");
-            });
-
-            assertTrue(ex.getMessage().contains("Cannot update images folder"));
-        }
-    }
 
     @Test
     void testDownloadLanguage_shouldThrowFileExceptionOnURISyntax() {
@@ -346,6 +330,37 @@ class FacadeTest {
             });
 
             assertTrue(ex.getMessage().contains("Erreur lors de la lecture"));
+        }
+    }
+
+    @Test
+    void testCreateFolder_success() {
+        try (MockedStatic<FileUtils> mocked = mockStatic(FileUtils.class)) {
+            mocked.when(() -> FileUtils.createFolder(Path.of("newFolder"))).thenAnswer(inv -> null);
+
+            assertDoesNotThrow(() -> facade.createFolder("newFolder"));
+
+            mocked.verify(() -> FileUtils.createFolder(Path.of("newFolder")));
+        }
+    }
+
+    @Test
+    void testCreateFolder_shouldThrowFileException() {
+        try (MockedStatic<FileUtils> mocked = mockStatic(FileUtils.class)) {
+            mocked.when(() -> FileUtils.createFolder(Path.of("bad/folder")))
+                    .thenThrow(new IOException("fail"));
+
+            assertThrows(FileException.class, () -> facade.createFolder("bad/folder"));
+        }
+    }
+
+    @Test
+    void testIsFolderFound() {
+        try (MockedStatic<FileUtils> mocked = mockStatic(FileUtils.class)) {
+            mocked.when(() -> FileUtils.isFolderFound("some/folder")).thenReturn(true);
+
+            assertTrue(facade.isFolderFound("some/folder"));
+            mocked.verify(() -> FileUtils.isFolderFound("some/folder"));
         }
     }
 

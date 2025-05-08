@@ -371,15 +371,4 @@ public class FXController implements PropertyChangeListener {
         }
     }
 
-    public void createFolder(String path){
-        try {
-            this.controller.createFolder(path);
-        }catch (FileException e){
-            app.showErrorDialog(e.getMessage());
-        }
-    }
-
-
-
-
 }
